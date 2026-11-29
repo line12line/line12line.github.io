@@ -1,0 +1,1473 @@
+<!doctype html><html lang="uk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#244d3c"><title>Мій сад · Хмарна версія</title><link rel="icon" type="image/png" sizes="64x64" href="./favicon.svg?v=20261129"><link rel="shortcut icon" type="image/png" href="./favicon.svg?v=20261129"><link rel="apple-touch-icon" href="./favicon.svg?v=20261129"><style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#21392d;background:#f7f9f5}*{box-sizing:border-box}body{margin:0}.app{max-width:1120px;margin:auto;padding:24px 20px 72px}header{display:flex;align-items:center;gap:14px;margin-bottom:24px}h1{font-size:28px;letter-spacing:-1px;margin:0}.muted{color:#718277;font-size:13px}.spacer{flex:1}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}.primary{background:#265b44;color:#fff;border:0;border-radius:12px;padding:12px 16px;font-weight:600}.secondary{background:white;border:1px solid #dce7df;border-radius:12px;color:#265b44;padding:10px 14px}.iconbtn{background:none;border:0;font-size:24px;color:#345e4b}.weather{background:#e9f1ea;border-radius:18px;padding:18px 20px;margin:10px 0 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}.weather strong{display:block;margin-bottom:4px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.tile{min-width:0;cursor:pointer;position:relative}.thumb{height:180px;background:#e1eae0;border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#7c9b87;font-size:52px}.thumb img{height:100%;width:100%;object-fit:cover}.tile h3{font-size:15px;margin:10px 0 3px;overflow-wrap:anywhere}.tile small{color:#839289}.tile.dragging{opacity:.4}.tile.drop{outline:3px solid #7bac87;outline-offset:4px;border-radius:18px}.sectionhead{display:flex;gap:12px;align-items:center;margin:22px 0 12px}.sectionhead h2{margin:0;font-size:22px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{background:white;border:1px solid #e3eae4;border-radius:18px;padding:20px;margin:14px 0}.panel h2{font-size:17px;margin:0 0 16px}.monthrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.monthrow select{border:1px solid #dce7df;border-radius:9px;padding:9px;background:white}.task{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-top:1px solid #edf1ed}.task:first-child{border-top:0}.task input{width:18px;height:18px;accent-color:#265b44;margin-top:2px}.task label{flex:1}.task.done label{text-decoration:line-through;color:#829187}.analysis-actions{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 14px}.analysis-actions button{flex:1;min-width:160px}.draft-note{background:#edf5ef;border-radius:11px;padding:11px 13px;font-size:13px;margin:0 0 14px;color:#315f43}.draft-note.warn{background:#fff8e6;color:#74551a}.timeline-item{display:flex;gap:14px;align-items:center;border-top:1px solid #edf1ed;padding:12px 0;cursor:pointer}.timeline-item:first-child{border:0}.mini{height:72px;width:72px;flex-shrink:0;border-radius:11px;background:#edf2ed;object-fit:cover}.emptyimage{display:flex;align-items:center;justify-content:center;font-size:25px;color:#97a79a}.timeline-item strong{display:block}.status{font-size:15px;line-height:1.7;white-space:pre-wrap}.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:pointer}.field{display:grid;gap:5px;margin:12px 0}.field input,.field textarea,.field select{border:1px solid #dce7df;border-radius:10px;padding:11px;width:100%;background:#fff}.field textarea{min-height:125px;resize:vertical}.dialoglayer{position:fixed;inset:0;background:#0007;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px}.dialog{background:white;max-width:540px;width:100%;max-height:90vh;overflow:auto;border-radius:18px;padding:24px;box-shadow:0 20px 80px #0003}.dialog h2{margin:0 0 14px}.dialog .footer{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.chat{height:320px;border:1px solid #dce7df;border-radius:12px;padding:14px;overflow:auto;background:#fafcf9}.chatbubble{margin:12px 0;padding:11px 14px;border-radius:12px;background:#e7f0e8;white-space:pre-wrap}.chatbubble.mine{margin-left:12%;background:#d9ebdd}.chatbox{display:flex;gap:8px;margin-top:12px}.chatbox input{min-width:0;flex:1;border:1px solid #dce7df;border-radius:9px;padding:11px}.subtle{font-size:12px;color:#718277}.breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:16px}.breadcrumb button{background:none;border:0;color:#396e4c;font-weight:600}.notice{border:1px solid #e5e4cf;background:#fffdef;border-radius:12px;padding:13px;font-size:14px;line-height:1.5}.lightbox{position:fixed;inset:0;background:#000e;z-index:80;display:grid;place-items:center;padding:36px}.lightbox img{max-width:95vw;max-height:90vh;object-fit:contain}.lightbox button{position:absolute;right:18px;top:16px;color:white;background:none;border:0;font-size:32px}.hidden{display:none}.tag{display:inline-block;border-radius:30px;background:#edf5ef;color:#426e50;padding:4px 9px;font-size:12px}@media(max-width:740px){.app{padding:16px 15px 70px}h1{font-size:24px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.thumb{height:auto;aspect-ratio:1}.detail-grid{display:block}.weather{align-items:start;flex-direction:column}header{gap:8px}.photos{grid-template-columns:repeat(2,1fr)}.panel{padding:16px}} 
+/* Gallery-like botanical cards */
+.grid{column-gap:19px;row-gap:27px}
+.tile{min-width:0;isolation:isolate}
+.tile .thumb{height:auto;aspect-ratio:1/1;border-radius:20px;position:relative;background:#e5eee4;box-shadow:0 3px 16px rgba(23,53,37,.065)}
+.tile .thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .28s ease}
+.tile:hover .thumb img{transform:scale(1.025)}
+.tile h3{font-size:16.5px;line-height:1.34;font-weight:700;letter-spacing:-.12px;margin:11px 0 5px}
+.tile small{font-size:13px;color:#76877b}
+.tile .cover-pill{position:absolute;bottom:8px;left:9px;color:white;background:rgba(20,49,33,.68);padding:4px 7px;border-radius:8px;font-size:10px;font-weight:600;pointer-events:none}
+.tile .cover-credit{position:absolute;bottom:7px;right:8px;width:25px;height:25px;border-radius:50%;border:1px solid #ffffff8c;display:grid;place-items:center;background:rgba(20,49,33,.68);color:white;font-size:17px;text-decoration:none;z-index:3}
+.botanical-fallback{display:grid;place-items:center;width:100%;height:100%;font-size:69px;background:linear-gradient(145deg,#d5e2cf,#eaf0e6)}
+@media(max-width:740px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 14px}.tile .thumb{border-radius:19px}.tile h3{font-size:16px;line-height:1.3;margin-top:9px}.tile small{font-size:12px;line-height:1.4;display:block}.tile .cover-pill{left:7px;bottom:7px;font-size:9px;padding:3px 5px}.tile .cover-credit{bottom:6px;right:7px;width:23px;height:23px}}
+@media(prefers-reduced-motion:reduce){.tile .thumb img{transition:none}}
+
+/* Small corner action for replacing any card cover */
+.tile .thumb{position:relative}
+.tile .cover-plus{
+ position:absolute;z-index:5;top:9px;right:9px;
+ width:33px;height:33px;min-width:33px;
+ display:flex;align-items:center;justify-content:center;
+ border:1px solid rgba(255,255,255,.85);border-radius:50%;
+ background:rgba(255,255,255,.96);color:#22573d;
+ box-shadow:0 2px 9px rgba(0,0,0,.18);
+ font-size:24px;line-height:1;font-weight:400;
+ padding:0;cursor:pointer;transition:transform .15s ease;
+}
+.tile .cover-plus:hover{transform:scale(1.09)}
+.tile .cover-plus:focus-visible{outline:3px solid #2d8059;outline-offset:3px}
+.cover-options{display:grid;gap:10px;margin:17px 0}
+.cover-options .field{margin:0}
+.cover-options .secondary{justify-self:start}
+.cover-gallery-title{font-size:15px;margin:18px 0 9px}
+.cover-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.cover-choice{border:2px solid #dce7df;background:#f8faf8;border-radius:12px;overflow:hidden;padding:0;display:flex;flex-direction:column;align-items:stretch;text-align:left;color:#315d47}
+.cover-choice img,.cover-choice>span{width:100%;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;font-size:30px}
+.cover-choice small{font-size:11px;padding:6px}
+.cover-choice:hover{border-color:#347c56}
+#cover-feedback[hidden]{display:none}
+@media(max-width:740px){.tile .cover-plus{width:31px;height:31px;min-width:31px;top:7px;right:7px;font-size:22px}}
+
+/* Clickable garden wordmark: also keyboard accessible */
+header h1 a.brand-home{display:inline-flex;align-items:center;text-decoration:none;color:inherit;border-radius:5px;cursor:pointer}
+header h1 a.brand-home:hover{color:#265b44}
+header h1 a.brand-home:focus-visible{outline:3px solid #2e7857;outline-offset:4px}
+
+/* Real 7-day weather widget */
+.garden-weather{display:block;margin:10px 0 24px;padding:18px 19px;background:linear-gradient(135deg,#e7f1e8,#f1f6ee);border:1px solid #d8e7dc}
+.wx-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.wx-heading strong{font-size:17px;margin-bottom:3px}
+.wx-small{font-size:12px;color:#66816f}
+.wx-refresh{font-size:12px;color:#265b44;background:#ffffffb8;border:1px solid #c4d8cb;border-radius:10px;padding:8px 10px;white-space:nowrap}
+.wx-current{display:flex;align-items:center;gap:13px;margin:4px 0 16px}
+.wx-current-symbol{font-size:45px;line-height:1.2}
+.wx-main-temp{font-size:32px;line-height:1.2;font-weight:740;letter-spacing:-1.3px}
+.wx-condition{font-size:12px;color:#53745d}
+.wx-facts{margin-left:auto;display:grid;gap:6px;color:#557061;font-size:12px}
+.wx-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wx-day{background:#fff;border:1px solid #e0eae1;border-radius:13px;min-width:0;text-align:center;padding:9px 4px 11px;display:flex;flex-direction:column;gap:4px;align-items:center}
+.wx-dayname{font-size:11px;font-weight:650;color:#40634b;min-height:28px}
+.wx-dayicon{font-size:26px;line-height:1.1}
+.wx-desk{font-size:10px;color:#638071;min-height:27px;display:grid;place-items:center;line-height:1.15}
+.wx-tmax{font-size:17px;font-weight:720}
+.wx-tmin{font-size:12px;color:#82938a}
+.wx-rain{font-size:11px;color:#4b7884;white-space:nowrap;margin-top:4px}
+.wx-attribution{font-size:10px;color:#6f8575;margin-top:12px;line-height:1.45}
+.wx-attribution a{color:#34704d;text-decoration:underline;text-underline-offset:2px}
+.wx-updated{font-size:11px;margin-top:12px;color:#698472}
+.wx-message{font-size:13px;color:#52725d;padding:12px 0}
+.wx-mobile-range{display:none}
+@media(max-width:900px){.wx-days{grid-template-columns:repeat(3,minmax(0,1fr))}.wx-days>.wx-day:nth-child(n+7){display:none}.wx-desktop-range{display:none}.wx-mobile-range{display:inline}}
+@media(max-width:560px){.garden-weather{padding:15px 12px}.wx-days{gap:7px}.wx-dayname{font-size:10px}.wx-dayicon{font-size:22px}.wx-desk{font-size:9px}.wx-day{padding:8px 2px}.wx-facts{font-size:11px}}
+
+.actions-under-tiles{margin:22px 0 16px}
+.brand-home .brand-clover{display:block;width:1.15em;height:1.15em;object-fit:contain;flex:none;margin-right:.18em;vertical-align:middle}
+/* Drag-to-rearrange covers on desktop and touch screens */
+.grid .tile{touch-action:pan-y}
+.card-order-handle{
+ position:absolute;z-index:6;top:9px;left:9px;
+ width:33px;height:33px;display:grid;place-items:center;
+ padding:0;background:rgba(255,255,255,.95);color:#245b42;
+ border:1px solid #ffffffd9;border-radius:50%;
+ box-shadow:0 2px 10px #152c2340;
+ font-size:21px;line-height:1;cursor:grab;touch-action:none;
+ user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+}
+.card-order-handle:active{cursor:grabbing}
+.card-order-handle:focus-visible{outline:3px solid #348458;outline-offset:3px}
+.tile.dragging{opacity:.52}
+.tile.card-pointer-lift{z-index:30;opacity:.78;filter:drop-shadow(0 12px 22px #15352250);transition:none!important;will-change:transform}
+.tile.card-drop-before::before,.tile.card-drop-after::after{
+ content:'';position:absolute;z-index:25;top:0;bottom:0;width:5px;
+ background:#24804d;border-radius:12px;pointer-events:none;
+ box-shadow:0 0 0 2px #f2fff2;
+}
+.tile.card-drop-before::before{left:-8px}
+.tile.card-drop-after::after{right:-8px}
+.tile .thumb img{-webkit-user-drag:none;user-select:none}
+#card-order-note{position:fixed;z-index:200;bottom:20px;left:50%;transform:translateX(-50%);
+ background:#214c37;color:white;border-radius:12px;padding:11px 15px;
+ box-shadow:0 10px 30px #082b2038;font-size:13px;max-width:min(90vw,500px);line-height:1.45}
+#card-order-note.error{background:#8f3030}
+#card-order-note[hidden]{display:none}
+@media(max-width:740px){.card-order-handle{width:31px;height:31px;top:7px;left:7px;font-size:20px}}
+
+/* Transparent horticultural sources for each care program */
+.care-sources{margin-top:15px;padding:10px 12px;background:#f5f9f4;border:1px solid #dce6dd;border-radius:11px;font-size:13px}
+.care-sources summary{color:#285d42;font-weight:650;cursor:pointer;user-select:none}
+.care-sources .subtle{line-height:1.55;color:#637d68;margin:12px 0 7px}
+.care-sources ul{padding-left:20px;margin:6px 0 5px}
+.care-sources li{padding:3px 0}
+.care-sources a{color:#236344;text-decoration:underline;text-underline-offset:2px}
+
+/* Compact distinct care-work pictograms and editable task labels */
+.care-task{gap:10px;align-items:flex-start;position:relative}
+.care-task>input[type=checkbox]{flex:0 0 auto;min-width:17px;width:17px;height:17px;margin-top:9px;accent-color:#276044;cursor:pointer}
+.care-task-body{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0;cursor:pointer;line-height:1.48;font-size:14px}
+.care-task-symbols{line-height:1;display:block}
+.care-type-icons{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.care-work-icon{font-family:system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif;
+ font-size:16px;line-height:1;width:27px;height:27px;min-width:27px;
+ display:inline-flex;align-items:center;justify-content:center;
+ background:#f0f6ef;border:1px solid #dce9db;border-radius:9px;vertical-align:middle;
+ user-select:none;-webkit-user-select:none}
+.care-task-text{display:block;overflow-wrap:anywhere}
+.care-task-buttons{display:flex;align-items:center;gap:0;flex:0 0 auto;margin-top:1px}
+.care-edit-icon{width:29px;height:29px;min-width:29px;border:0;border-radius:8px;background:transparent;color:#52745d;
+ display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;padding:0}
+.care-edit-icon:hover{background:#e9f1e8}
+.care-remove-icon{width:29px;min-width:29px;height:29px;padding:0}
+
+
+
+
+
+
+
+.care-edit-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:13px 0;max-height:51vh;overflow-y:auto;padding:4px}
+.care-edit-choice{display:flex;gap:6px;align-items:center;border:1px solid #e0eae0;background:#fafcfa;border-radius:10px;padding:7px;cursor:pointer;font-size:12px;min-width:0;line-height:1.27}
+.care-edit-choice input{flex:0 0 auto;accent-color:#286247}
+.care-edit-choice .care-work-icon{flex-shrink:0}
+@media(max-width:580px){
+ .care-task{gap:7px}
+ .care-work-icon{font-size:15px;width:25px;height:25px;min-width:25px;border-radius:8px}
+ .care-edit-icon,.care-remove-icon{width:26px;min-width:26px;height:29px}
+ .care-task-body{font-size:13px;line-height:1.45}
+ .care-edit-types{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .care-edit-choice{font-size:11px}
+}
+
+/* Custom garden secateurs and NPK fertilizer sack pictograms */
+.care-work-icon .care-svg-icon{display:block;width:22px;height:22px;min-width:22px;flex:none}
+@media(max-width:580px){.care-work-icon .care-svg-icon{width:20px;height:20px;min-width:20px}}
+.care-panel-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:15px 0 12px}
+.care-panel-actions button{max-width:100%}
+
+/* Compact two-column home care overview. Expanded work spans both columns. */
+.home-work-calendar{background:#fff;border:1px solid #e2e9df;border-radius:17px;padding:16px 18px;margin:17px 0 24px;box-shadow:0 3px 15px rgba(35,66,43,.045)}
+.home-work-heading{display:flex;align-items:flex-start;gap:14px;margin-bottom:13px}
+.home-work-heading h2{font-size:19px;margin:0;color:#274c38;line-height:1.3;font-weight:750}
+.home-work-heading p{font-size:12px;color:#718272;margin:5px 0 0;line-height:1.35}
+.home-work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;align-items:start}
+.home-work-group{min-width:0;background:#f9fbf8;border:1px solid #e2eae1;border-radius:11px;overflow:hidden}
+.home-work-group[open]{grid-column:1 / -1;background:#fff;border-color:#cbdcca}
+.home-work-group summary{display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 12px;list-style:none;user-select:none;-webkit-user-select:none;min-height:47px}
+.home-work-group summary::-webkit-details-marker{display:none}
+.home-work-group summary:hover{background:#eff7ee}
+.home-work-group summary:focus-visible{outline:2px solid #3c8958;outline-offset:-3px;border-radius:11px}
+.home-work-group[open] summary{background:#f0f6ef;border-bottom:1px solid #e5eee3}
+.home-work-icon{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid #e0eadf;background:#f3f8f0;border-radius:9px;flex:0 0 30px;font-size:17px}
+.home-work-icon svg{display:block;width:24px;height:24px}
+.home-work-label{min-width:0;flex:1;color:#354e3c;font-size:13px;font-weight:670;line-height:1.3;overflow-wrap:break-word}
+.home-work-group.home-work-complete .home-work-label{color:#6b8d73}
+.home-work-group.home-work-complete .home-work-icon{background:#e6f2e8;border-color:#c9dfcf}
+.home-work-list{padding:2px 15px 10px 43px;display:flex;flex-direction:column;gap:0}
+.home-work-task{display:flex;align-items:flex-start;gap:10px;border-top:1px solid #eef2ed;padding:10px 0}
+.home-work-task:first-child{border-top:0}
+.home-work-checkbox{width:17px;height:17px;min-width:17px;flex:0 0 17px;accent-color:#387d4c;margin:3px 0 0;cursor:pointer}
+.home-work-task-body{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.home-work-plant{font:inherit;color:#246847;font-size:13px;font-weight:700;background:none;border:0;display:inline;text-align:left;padding:0;align-self:flex-start;cursor:pointer;line-height:1.35}
+.home-work-plant:hover{text-decoration:underline}
+.home-work-description{font-size:12px;line-height:1.5;color:#506052;cursor:pointer;overflow-wrap:anywhere}
+.home-work-task.is-done .home-work-description{text-decoration:line-through;color:#87968a}
+.home-work-task.is-done .home-work-plant{color:#7b9180}
+.home-work-empty{color:#718272;font-size:13px;padding:14px 0;grid-column:1/-1}
+@media(max-width:680px){
+.home-work-calendar{padding:12px 13px;margin:14px 0 20px;border-radius:13px}
+.home-work-heading h2{font-size:16px}
+.home-work-heading p{font-size:11px}
+.home-work-grid{grid-template-columns:1fr;gap:7px}
+.home-work-group summary{gap:9px;padding:9px 11px;min-height:43px}
+.home-work-label{font-size:12px}
+.home-work-list{padding:3px 12px 10px 13px}
+.home-work-icon{width:28px;height:28px;flex-basis:28px}
+.home-work-task{padding:9px 0;gap:9px}
+.home-work-plant{font-size:12px}
+.home-work-description{font-size:12px}
+}
+.home-work-heading{align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px}
+.home-care-heading-copy{min-width:0;flex:1}
+.home-ai-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:8px 13px;background:#eaf3ec;border:1px solid #9ec8a7;border-radius:12px;color:#22523b;font-size:13px;font-weight:720;line-height:1.2;white-space:nowrap;cursor:pointer;box-shadow:0 2px 6px rgba(35,83,57,.08);transition:background .16s,box-shadow .16s,transform .16s,border-color .16s}
+.home-ai-button:hover{background:#d9ecdf;border-color:#6aab7b;box-shadow:0 4px 12px rgba(35,83,57,.16);transform:translateY(-1px)}
+.home-ai-button:focus-visible{outline:3px solid #87ba92;outline-offset:3px}
+.home-ai-gpt{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;flex:0 0 29px;background:#22543e;color:#fff;border-radius:9px}
+.home-ai-gpt svg{display:block;width:23px;height:23px}
+.home-ai-chevron{font-size:16px;color:#468262}
+@media(max-width:680px){.home-work-heading{gap:9px;align-items:center}.home-care-heading-copy{flex:1 1 125px}.home-ai-button{min-height:39px;padding:7px 9px;gap:6px;font-size:11px;border-radius:10px}.home-ai-gpt{width:24px;height:24px;flex-basis:24px}.home-ai-gpt svg{width:20px;height:20px}.home-ai-chevron{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.home-ai-button{transition:none}.home-ai-button:hover{transform:none}}
+.wx-refresh-notice{font-size:12px;line-height:1.5;margin:8px 0 3px;padding:8px 11px;background:#eff6ef;border:1px solid #d5e6d5;border-radius:9px;color:#305a3d}
+.wx-refresh:disabled{opacity:.65;cursor:progress}
+.garden-footer{display:flex;justify-content:center;align-items:center;margin-top:34px;padding:25px 0 5px;border-top:1px solid #e0e9df}
+.garden-logout{font-size:13px;font-weight:600;color:#64786a;background:#fff;border:1px solid #dce6dd;border-radius:11px;padding:10px 24px;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.garden-logout:hover{background:#f0f5ef;border-color:#b6cdbd;color:#27563d}
+.garden-logout:focus-visible{outline:3px solid #89b69a;outline-offset:3px}
+@media(max-width:680px){.garden-footer{margin-top:25px;padding-top:20px}.garden-logout{min-height:42px}}
+.chat{max-height:52vh;overflow-y:auto;min-height:105px}.chatbubble.assistant{margin-left:0;margin-right:8%;background:#f0f4fa;border:1px solid #dfe8f1}.chatbox button:disabled{opacity:.65;cursor:wait}#chat-ai-feedback{margin-top:10px;font-size:12px;min-height:15px}
+.plant-latest{margin:10px 0 15px;padding:22px 24px;border-color:#d6e5d9;box-shadow:0 5px 20px rgba(31,74,44,.05)}
+.plant-latest-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.plant-latest-heading h2{margin:4px 0 0;font-size:20px;color:#28543b}
+.plant-latest-kicker{color:#718673;text-transform:uppercase;letter-spacing:.075em;font-size:10px;font-weight:750}
+.plant-latest-status{color:#283e31;font-size:15px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;margin:2px 0 18px}
+.plant-latest-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.plant-latest-photo{display:block;min-width:0;aspect-ratio:4/3;background:#eef3ee;border:1px solid #dce7dd;border-radius:12px;overflow:hidden;padding:0;cursor:zoom-in}
+.plant-latest-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .18s ease}
+.plant-latest-photo:hover img{transform:scale(1.045)}
+.plant-latest-photo:focus-visible{outline:3px solid #67a67c;outline-offset:3px}
+.plant-latest-empty{color:#748576;font-size:14px;margin:0}
+@media(max-width:740px){.plant-latest{padding:16px;margin:10px 0 13px}.plant-latest-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.plant-latest-heading h2{font-size:18px}.plant-latest-open{font-size:12px;padding:9px 11px}}
+
+#assessment-question-form[hidden]{display:none}
+#assessment-question-form{flex-wrap:wrap}
+#assessment-question-form input{flex:1 1 200px}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script></head><body><div class="app" id="app"></div><div id="overlay"></div><script>
+
+const CLOUD_URL='https://pzeiqlvwhdnynejehwki.supabase.co',PUBLIC_KEY='sb_publishable_ckI9d-yRNUPuDfFZVVxIyA_DIMZiWSM',BUCKET='plant-originals';
+const API_BASE=/\.vercel\.app$/.test(location.hostname)?'':'https://miy-sad-kolonshchyna.vercel.app';
+let cloudStamp=null,baseItems=new Map(),baseChats={},baseRest='{}';
+let api=null,account=null,writeChain=Promise.resolve(),photoLinks=new Map(),loginMode='login',cloudMessage='☁️ Хмара';
+function photoSrc(v){return typeof v==='string'&&v.startsWith('cloud:')?(photoLinks.get(v.slice(6))||''):v||''}
+/* Захист від перезапису між пристроями: зберігаємо лише якщо хмарна версія не змінилася; інакше зливаємо зміни по картках. */
+function restOf(v){const o={...(v||{})};delete o.items;delete o.chats;return JSON.stringify(o)}
+function setBase(data,stamp){cloudStamp=stamp||null;baseItems=new Map((data?.items||[]).map(x=>[x.id,JSON.stringify(x)]));baseChats=Object.fromEntries(Object.entries(data?.chats||{}).map(([k,v])=>[k,JSON.stringify(v)]));baseRest=restOf(data)}
+function mergeGarden(local,remote){
+ const rItems=new Map((remote.items||[]).map(x=>[x.id,x])),out=[],seen=new Set();
+ for(const x of local.items||[]){
+  seen.add(x.id);const lj=JSON.stringify(x),bj=baseItems.get(x.id),r=rItems.get(x.id);
+  if(r){out.push(lj===bj?r:x)}
+  else if(bj===undefined||lj!==bj)out.push(x);
+ }
+ for(const r of remote.items||[]){
+  if(seen.has(r.id))continue;const bj=baseItems.get(r.id);
+  if(bj===undefined||JSON.stringify(r)!==bj)out.push(r);
+ }
+ const chats={},lc=local.chats||{},rc=remote.chats||{};
+ for(const k of new Set([...Object.keys(lc),...Object.keys(rc)])){
+  const l=lc[k],r=rc[k],b=baseChats[k],lj=l===undefined?undefined:JSON.stringify(l);
+  if(l===undefined){if(r!==undefined&&(b===undefined||JSON.stringify(r)!==b))chats[k]=r}
+  else if(r===undefined){if(b===undefined||lj!==b)chats[k]=l}
+  else chats[k]=lj===b?r:l;
+ }
+ const rest=restOf(local)===baseRest?JSON.parse(restOf(remote)):JSON.parse(restOf(local));
+ return {...rest,items:out,chats};
+}
+async function cloudWrite(){
+ for(let attempt=0;attempt<4;attempt++){
+  const snapshot=JSON.parse(JSON.stringify(state));
+  const {data,error}=await api.rpc('save_garden_state',{p_data:snapshot,p_expected:cloudStamp});
+  if(error)throw error;
+  if(data?.ok){
+   setBase(snapshot,data.updated_at);
+   try{localStorage.setItem(KEY,JSON.stringify(snapshot))}catch{}
+   return;
+  }
+  if(data?.conflict){
+   const unchanged=JSON.stringify(state)===JSON.stringify(snapshot);
+   const merged=mergeGarden(unchanged?snapshot:state,data.data);
+   setBase(data.data,data.updated_at);
+   state=merged;
+   try{render()}catch(e){console.warn(e)}
+   cloudNotice('☁️ Підтягнуто зміни з іншого пристрою…');
+   continue;
+  }
+  throw Error('Невідома відповідь сервера при збереженні.');
+ }
+ throw Error('Не вдалося узгодити зміни з іншим пристроєм. Оновіть сторінку.');
+}
+async function checkCloudFresh(){
+ if(!account||!api||document.hidden)return;
+ try{
+  await writeChain;
+  const {data,error}=await api.from('garden_state').select('data,updated_at').eq('owner_id',account.id).maybeSingle();
+  if(error||!data||!data.updated_at||data.updated_at===cloudStamp)return;
+  if(new Date(data.updated_at)<=new Date(cloudStamp||0))return;
+  const merged=mergeGarden(state,data.data);
+  const needsSave=JSON.stringify(merged)!==JSON.stringify(data.data);
+  setBase(data.data,data.updated_at);state=merged;
+  try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}
+  try{render()}catch(e){console.warn(e)}
+  cloudNotice('☁️ Оновлено з іншого пристрою');
+  if(needsSave)save();
+ }catch(e){console.warn('Перевірка оновлень не вдалася:',e)}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkCloudFresh()});
+window.addEventListener('focus',()=>checkCloudFresh());
+function cloudNotice(t){cloudMessage=t;const n=document.querySelector('#cloud-state');if(n)n.textContent=t}
+function loginView(msg='', restoreEmail=''){
+ document.querySelector('#app').innerHTML='<header><h1><a class="brand-home" href="./"><img class="brand-clover" src="./favicon.svg?v=20261129" alt="" aria-hidden="true">Мій сад</a></h1></header><div class="panel" style="max-width:480px;margin:40px auto"><h2>Особистий сад · Вхід</h2><p class="muted">Ваш приватний архів рослин</p>'+
+ (msg?'<div class="notice">'+esc(msg)+'</div>':'')+
+ '<form onsubmit="loginSubmit(event)"><label class="field">Електронна пошта<input id="login-email" type="email" required autocomplete="email" value="'+esc(restoreEmail)+'"></label><label class="field">Пароль (від 6 символів)<input id="login-pass" type="password" required minlength="6" autocomplete="current-password"></label><button class="primary" style="width:100%">'+(loginMode==='signup'?'Створити обліковий запис':'Увійти')+'</button></form>'+
+ '<p style="margin-top:18px"><button class="secondary" onclick="toggleLoginMode()">'+(loginMode==='signup'?'Уже зареєстрований':'Перший вхід? Створити обліковий запис')+'</button></p>'+
+ (loginMode==='login'?'<p style="margin-top:12px"><button class="secondary" id="resend-confirmation" onclick="resendSignupConfirmation()">✉️ Повторно надіслати лист підтвердження</button></p>':'')+
+ '</div>';
+}
+async function resendSignupConfirmation(){
+ const email=document.querySelector('#login-email')?.value.trim();
+ if(!email){loginView('Спочатку введіть електронну пошту.',email||'');return;}
+ const btn=document.querySelector('#resend-confirmation');
+ if(btn){btn.disabled=true;btn.textContent='Надсилаю лист…';}
+ try{
+  const {error}=await api.auth.resend({
+   type:'signup',email,
+   options:{emailRedirectTo:'https://miy-sad-kolonshchyna.vercel.app/'}
+  });
+  if(error)throw error;
+  loginView('Якщо адреса очікує підтвердження, лист надіслано. Відкрийте найновіший лист і натисніть підтвердження.',email);
+ }catch(e){
+  loginView('Не вдалося надіслати лист: '+String(e.message||e)+'. Можливо, потрібно трохи зачекати через обмеження частоти надсилання.',email);
+ }
+}
+function toggleLoginMode(){loginMode=loginMode==='signup'?'login':'signup';loginView()}
+async function loginSubmit(e){
+ e.preventDefault();e.submitter.disabled=true;
+ const email=document.querySelector('#login-email').value.trim(),password=document.querySelector('#login-pass').value;
+ try{
+  if(loginMode==='signup'){
+   const {data,error}=await api.auth.signUp({email,password,options:{emailRedirectTo:location.origin}});
+   if(error)throw error;
+   if(data.session){await enterGarden(data.user)}
+   else{loginMode='login';loginView('Обліковий запис створено. Підтвердьте його через лист на електронній пошті, потім увійдіть.')}
+  }else{
+   const {data,error}=await api.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   await enterGarden(data.user);
+  }
+ }catch(err){loginView('Помилка входу: '+String(err.message||err),email)}
+}
+async function logoutGarden(){if(!confirm('Вийти з особистого саду?'))return;await writeChain;await api.auth.signOut();account=null;cloudStamp=null;baseItems=new Map();photoLinks.clear();loginMode='login';loginView()}
+async function startGardenCloud(){
+ const root=document.querySelector('#app');root.innerHTML='<header><h1><a class="brand-home" href="./"><img class="brand-clover" src="./favicon.svg?v=20261129" alt="" aria-hidden="true">Мій сад</a></h1></header><div class="notice">Підключаю приватне фотосховище…</div>';
+ if(!window.supabase?.createClient){root.innerHTML='<div class="notice">Бібліотека Supabase не завантажилася. Оновіть сторінку з доступом до інтернету.</div>';return}
+ try{
+  api=window.supabase.createClient(CLOUD_URL,PUBLIC_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  const {data,error}=await api.auth.getSession();if(error)throw error;
+  if(data.session?.user)await enterGarden(data.session.user);else loginView();
+ }catch(err){loginView('Помилка підключення: '+String(err.message||err))}
+}
+
+const APP_UPLOAD_MAX=3*1024*1024;
+async function uploadViaSite(file){
+ if(file.size>APP_UPLOAD_MAX)throw Error('Резервне завантаження підтримує фото до 3 МБ. Розмір цього файлу: '+(file.size/1048576).toFixed(1)+' МБ.');
+ const {data,error:sessionError}=await api.auth.getSession();
+ if(sessionError||!data.session?.access_token)throw Error('Сесія входу завершилася. Увійдіть знову.');
+ const raw=new Uint8Array(await file.arrayBuffer());
+ let binary='';
+ for(let i=0;i<raw.length;i+=32768)binary+=String.fromCharCode(...raw.subarray(i,i+32768));
+ let response;
+ try{response=await fetch(API_BASE+'/api/upload',{method:'POST',headers:{'content-type':'application/json','authorization':'Bearer '+data.session.access_token},body:JSON.stringify({name:file.name,mime:file.type||'image/jpeg',base64:btoa(binary)})});}
+ catch(e){throw Error('Немає зв’язку із сервером завантаження: '+String(e.message||e));}
+ let result;
+ try{result=await response.json()}catch{throw Error('Сервер завантаження повернув некоректну відповідь (HTTP '+response.status+').');}
+ if(!response.ok||!result.path)throw Error(result.error||'Помилка сервера (HTTP '+response.status+').');
+ return result;
+}
+async function addOriginal(file){
+ if(!account)throw Error('Спочатку увійдіть до застосунку');
+ if(!file||!file.type.startsWith('image/'))throw Error('Потрібен файл зображення.');
+ const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,12)||'jpg';
+ let path=account.id+'/'+crypto.randomUUID()+'.'+ext,signedUrl=null;
+ try{
+  const {data,error}=await api.storage.from(BUCKET).upload(path,file,{contentType:file.type||'application/octet-stream',upsert:false});
+  if(error)throw error;
+  path=data?.path||path;
+ }catch(firstError){
+  try{const result=await uploadViaSite(file);path=result.path;signedUrl=result.signedUrl||null;}
+  catch(fallbackError){throw Error('Фото не завантажено. Прямий спосіб: '+String(firstError.message||firstError)+'. Резервний: '+String(fallbackError.message||fallbackError));}
+ }
+ if(!signedUrl){
+  try{
+   const {data,error}=await api.storage.from(BUCKET).createSignedUrl(path,86400);
+   if(error)throw error;
+   signedUrl=data?.signedUrl||null;
+  }catch(signError){console.warn('Помилка створення тимчасового посилання до фото:',signError.message||signError);}
+ }
+ if(signedUrl)photoLinks.set(path,signedUrl);
+ return 'cloud:'+path;
+}
+function showPhotoError(form,e){
+ let msg=form.querySelector('[data-upload-error]');
+ if(!msg){msg=document.createElement('div');msg.setAttribute('data-upload-error','');msg.className='notice';msg.style.cssText='color:#9b2727;white-space:pre-wrap;margin:12px 0';form.insertBefore(msg,form.querySelector('.footer'));}
+ msg.textContent=String(e?.message||e);
+}
+function photoUploading(form,on){
+ let btn=form.querySelector('button.primary');if(!btn)return;
+ if(on){btn.dataset.oldLabel=btn.textContent;btn.disabled=true;btn.textContent='Завантажую фото…';}
+ else{btn.disabled=false;btn.textContent=btn.dataset.oldLabel||'Зберегти';}
+}
+async function persistVerified(){
+ if(!account)throw Error('Потрібно увійти до застосунку.');
+ await writeChain;
+ const snapshot=JSON.parse(JSON.stringify(state));
+ cloudNotice('☁️ Зберігаю…');
+ try{await cloudWrite()}catch(error){cloudNotice('⚠️ Не синхронізовано');throw error;}
+ cloudNotice('☁️ Збережено');
+}
+function updateCoverRange(existingCount){
+ const count=existingCount+((document.getElementById('recphotos')?.files||[]).length);
+ const idx=document.getElementById('coveridx');if(!idx)return;
+ idx.max=String(Math.max(1,count));
+ const lab=document.getElementById('cover-label');
+ if(lab)lab.textContent='Номер обкладинки (від 1 до '+Math.max(1,count)+')';
+ if(Number(idx.value)>Math.max(1,count))idx.value=String(Math.max(1,count));
+}
+
+function priorLocal(){
+ try{let v=JSON.parse(localStorage.getItem(KEY)||'null');if(!v?.items?.length)return null;
+ const ids=['fuji','folder1','wims','weigela'];
+ return v.items.some(x=>x.cover||x.records?.length||x.assessmentDraft?.photos?.length||Object.values(x.care||{}).some(c=>c.length)||!ids.includes(x.id))?v:null;
+ }catch{return null}
+}
+async function transferLocal(v){
+ const trans=async x=>{
+  if(typeof x!=='string'||!x.startsWith('data:image/'))return x;
+  const blob=await(await fetch(x)).blob(),ext=(blob.type.split('/')[1]||'jpeg').replace('jpeg','jpg');
+  return addOriginal(new File([blob],'old.'+ext,{type:blob.type}));
+ };
+ for(const x of v.items||[]){
+  x.cover=await trans(x.cover);
+  for(const r of x.records||[])r.photos=await Promise.all((r.photos||[]).map(trans));
+  if(x.assessmentDraft?.photos)x.assessmentDraft.photos=await Promise.all(x.assessmentDraft.photos.map(trans));
+ }
+ return v;
+}
+async function enterGarden(user){
+ account=user;
+ const {data,error}=await api.from('garden_state').select('data,updated_at').eq('owner_id',user.id).maybeSingle();
+ if(error)throw error;
+ if(data?.data && Array.isArray(data.data.items)){state=data.data;setBase(data.data,data.updated_at);}
+ else{
+  let local=priorLocal();
+  if(local&&confirm('Знайдено збережені в браузері дані. Перенести їх у приватну хмару?')){
+   document.querySelector('#app').innerHTML='<div class="notice">Переношу локальні фотографії у хмару…</div>';
+   state=await transferLocal(local);
+  }else state={items:[],chats:{general:[]}};
+  save();await writeChain;
+ }
+ if(!state.chats)state.chats={general:[]};
+ let paths=new Set(),add=v=>{if(typeof v==='string'&&v.startsWith('cloud:'))paths.add(v.slice(6))};
+ for(let x of state.items||[]){
+  add(x.cover);
+  for(let r of x.records||[])for(let p of r.photos||[])add(p);
+  for(let p of x.assessmentDraft?.photos||[])add(p);
+ }
+ const all=[...paths];for(let i=0;i<all.length;i+=20){
+  await Promise.all(all.slice(i,i+20).map(async path=>{
+   let {data}=await api.storage.from(BUCKET).createSignedUrl(path,86400);
+   if(data?.signedUrl)photoLinks.set(path,data.signedUrl);
+  }));
+ }
+ page={type:'home',id:null};render();
+}
+window.addEventListener('unhandledrejection',e=>{if(account){cloudNotice('⚠️ Помилка');alert('Помилка збереження: '+String(e.reason?.message||e.reason))}});
+
+const KEY='miy-sad-v1-local';const months=['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
+const uid=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();
+const defaults=()=>({items:[{id:'fuji',kind:'plant',name:'Яблуні Fuji · 4 дерева',parent:null,cover:null,records:[],care:{}},{id:'folder1',kind:'folder',name:'Гортензії',parent:null,cover:null},{id:'wims',kind:'plant',name:'Гортензії Wim’s Red',parent:'folder1',cover:null,records:[],care:{}},{id:'weigela',kind:'plant',name:'Вейгели All Summer Red',parent:null,cover:null,records:[],care:{}}],chats:{general:[]}});
+let state;try{state=JSON.parse(localStorage.getItem(KEY))||defaults()}catch{state=defaults()};let page={type:'home',id:null},month=new Date().getMonth(),dragId=null;
+const save=()=>{
+ try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}
+ if(!account)return;
+ const snapshot=JSON.parse(JSON.stringify(state)),userId=account.id;
+ cloudNotice('☁️ Синхронізація…');
+ writeChain=writeChain.catch(()=>{}).then(async()=>{
+  if(!account||account.id!==userId)return;
+  await cloudWrite();cloudNotice('☁️ Збережено');
+ }).catch(e=>{console.error(e);cloudNotice('⚠️ Не синхронізовано')});
+};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=id=>state.items.find(x=>x.id===id);const icon=x=>x.kind==='folder'?'📁':'🌿';
+const DEMO_COVER_URLS={"kolonshchyna-import-01":"https://botanicmarket.com.ua/content/images/9/800x800l80br10/tuia-zakhidna-brabant-brabant-48295828053767.jpg","kolonshchyna-import-02":"https://www.stauden-gaenge.de/cdn/shop/files/stauden-gange-staude-default-title-geranium-hybride-rozanne-blauer-storchschnabel-44060608364808.jpg?v=1779700611&width=1200","kolonshchyna-import-03":"https://e-c.storage.googleapis.com/res/3160dfbc-7a46-409d-b4f4-8adcbc770c8d/original","kolonshchyna-import-04":"https://www.burford.co.uk/cdn/shop/files/hydrangea_arborescens_incrediball_img_8573.jpg?v=1768581086","kolonshchyna-import-05":"https://cdn.pflanzmich.de/produkt/32006/Hydrangea-arborescens-Annabelle-94804-02.jpg","kolonshchyna-import-06":"https://cdn.dehner.de/is/150020/1f5d8ab6e918552177ec66a2b938c458f/c1/-/7223886_WE_DE_002_HortensieHydrangeaStrongAnabelle_Pixabay?quality=75&x=3840","kolonshchyna-import-07":"https://green-leaf.gr/cdn/shop/files/Hydrangea-_Pink-_-Rose_1.jpg?crop=center&height=1000&v=1729228597&width=1000","kolonshchyna-import-08":"https://www.flower-garden.pl/image/catalog/blog/top10-hortensji/polar-bear-2.jpg","kolonshchyna-import-09":"https://pitomnik.kiev.ua/images/virtuemart/product/gortenziya-metelchataya-vims-red-opisanie-i-zimostojkost-posadka-i-uhod.jpg","kolonshchyna-import-10":"https://www.aprilandashley.com/cdn/shop/files/PinkPiano_1_1800x1800.jpg?v=1771380847","kolonshchyna-import-11":"https://item-shopping.c.yimg.jp/i/n/rose-m_2l0061","kolonshchyna-import-12":"https://images.prom.ua/1870666907_w1280_h640_1870666907.jpg","kolonshchyna-import-13":"https://static.wixstatic.com/media/d185c1_a5b6d28d4f3748a498ec57d35244585e~mv2.jpg/v1/fill/w_1408%2Ch_1408%2Cal_c%2Cq_90%2Cenc_avif%2Cquality_auto/d185c1_a5b6d28d4f3748a498ec57d35244585e~mv2.jpg","kolonshchyna-import-14":"https://www.arundelarboretum.co.uk/cdn/shop/files/c583e395-3cc5-48ee-bf06-e26651b8ed20.jpg?v=1739200248&width=1200","kolonshchyna-import-15":"https://images.prom.ua/7032861001_w640_h640_7032861001.jpg","kolonshchyna-import-16":"https://cdn5.focus.bg/bazar/65/original/65c8f5c82977f6e27d5931a425ad2ba3.webp","kolonshchyna-import-17":"https://images.prom.ua/7098923319_w1280_h640_7098923319.jpg","kolonshchyna-import-18":"https://cloudfront-eu-central-1.images.arcpublishing.com/lpguideshopping/XA4J77DOLNBU3MRV7WDSDXB6E4.jpg","kolonshchyna-import-19":"https://i.erli.pl/ls9527.b7eec5.xl.jpg","kolonshchyna-import-20":"https://images.prom.ua/6889905067_w640_h640_6889905067.jpg","kolonshchyna-import-21":"https://media.hornbach.de/mp/detail/10d5a185-2149-48de-ae69-79a9d5bb2116?size=1400","kolonshchyna-import-22":"https://greenthumbgardencentre.com/cdn/shop/files/13689_800x.jpg?v=1754935510","kolonshchyna-import-23":"https://singtree.com/cdn/shop/products/CarexEverest26.jpg?v=1591583571&width=1445","kolonshchyna-import-24":"https://www.vanberkumnursery.com/wp-content/uploads/Heuchera-Silver-Scrolls.jpg"};
+function representativePhoto(x){
+ if(x?.kind==='plant')return DEMO_COVER_URLS[x.id]||null;
+ if(x?.kind!=='folder')return null;
+ const name=(x.name||'').toLowerCase();
+ const num=name.includes('гортензі')?'03':name.includes('троянд')?'12':
+ name.includes('плодов')||name.includes('фрукт')||name.includes('яблун')?'14':
+ name.includes('верб')?'17':name.includes('вейгел')?'22':
+ name.includes('газон')||name.includes('трава')?'20':'03';
+ const child=state.items.find(c=>c.parent===x.id&&DEMO_COVER_URLS[c.id]);
+ return child?DEMO_COVER_URLS[child.id]:DEMO_COVER_URLS['kolonshchyna-import-'+num];
+}
+function coverLoadFailed(img){
+ const tile=img.closest('.tile');
+ const id=tile?.getAttribute('data-cover-id')||'';
+ const num=id.slice(-2);
+ if(img.dataset.retry==='1'){
+  img.onerror=null;img.style.display='none';
+  const v=document.createElement('span');v.className='botanical-fallback';
+  v.textContent=({01:'🌲',02:'🌸',03:'💐',04:'💐',05:'💐',06:'💐',07:'💐',08:'💐',09:'💐',10:'🌹',11:'🌹',12:'🌹',13:'🍑',14:'🍎',15:'🍒',16:'🌳',17:'🌳',18:'🌳',19:'🌾',20:'☘️',21:'🌺',22:'🌺',23:'🌾',24:'🍁'})[num]||'🌿';
+  img.parentNode.insertBefore(v,img);return;
+ }
+ const backup=({01:'02',02:'21',03:'08',04:'06',05:'04',06:'04',07:'09',08:'03',09:'07',10:'12',11:'12',12:'11',13:'14',14:'15',15:'14',16:'18',17:'16',18:'16',19:'23',20:'19',21:'22',22:'21',23:'19',24:'23'})[num];
+ img.dataset.retry='1';
+ if(!backup){img.onerror=null;img.style.display='none';return}
+ img.src=DEMO_COVER_URLS['kolonshchyna-import-'+backup];
+}
+function photo(x){
+ const demo=representativePhoto(x);
+ const personal=!!(x?.cover&&x.coverPreference==='personal');
+ const source=personal?photoSrc(x.cover):demo;
+ if(source){
+  const img='<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="'+esc(personal?'Моє фото':('Ілюстративна фотографія: '+x.name))+'" src="'+esc(source)+'" onerror="coverLoadFailed(this)">';
+  const credit=personal?'':'<span class="cover-pill">Ілюстрація</span><a class="cover-credit" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer" title="Джерело демонстраційного фото" aria-label="Переглянути джерело фото" onclick="event.stopPropagation()">ⓘ</a>';
+  return img+credit;
+ }
+ return '<span class="botanical-fallback">'+icon(x||{kind:'plant'})+'</span>';
+}
+
+
+let gardenWeather=null,weatherError='',weatherBusy=null,weatherFetchedAt=0,weatherLastTry=0,weatherRefreshNotice='';
+function weatherIcon(code){
+ const c=String(code||'').toLowerCase();
+ if(c.includes('thunder'))return '⛈️';
+ if(c.includes('snow')||c.includes('sleet'))return '🌨️';
+ if(c.includes('rain')||c.includes('drizzle'))return '🌧️';
+ if(c.includes('fog'))return '🌫️';
+ if(c.includes('partlycloudy'))return '⛅';
+ if(c.includes('cloudy'))return '☁️';
+ if(c.includes('fair'))return '🌤️';
+ if(c.includes('clearsky'))return c.includes('night')?'🌙':'☀️';
+ return '🌤️';
+}
+function weatherDescription(code){
+ const c=String(code||'').toLowerCase();
+ if(c.includes('thunder'))return 'Гроза';
+ if(c.includes('snow'))return 'Сніг';
+ if(c.includes('sleet'))return 'Мокрий сніг';
+ if(c.includes('rain'))return 'Дощ';
+ if(c.includes('drizzle'))return 'Мряка';
+ if(c.includes('fog'))return 'Туман';
+ if(c.includes('partlycloudy'))return 'Мінлива хмарність';
+ if(c.includes('cloudy'))return 'Хмарно';
+ if(c.includes('fair'))return 'Малохмарно';
+ if(c.includes('clearsky'))return 'Ясно';
+ return 'Прогноз';
+}
+function wxDegree(value){return typeof value==='number'&&Number.isFinite(value)?(Math.round(value)>0?'+':'')+Math.round(value)+'°':'—';}
+function wxDay(date){try{return new Intl.DateTimeFormat('uk-UA',{timeZone:'Europe/Kyiv',weekday:'short',day:'numeric',month:'short'}).format(new Date(date+'T12:00:00Z'))}catch{return date}}
+function gardenWeatherHTML(){
+ const data=gardenWeather,days=data?.days||[],c=data?.current;
+ const title='<section class="weather garden-weather" id="garden-weather"><div class="wx-heading"><div><strong>Погода · Колонщина</strong><div class="wx-small"><span class="wx-desktop-range">Прогноз на 7 днів</span><span class="wx-mobile-range">Прогноз на 6 днів</span> · Київська область</div></div><button class="wx-refresh" type="button" onclick="loadGardenWeather(true)" '+(weatherBusy?'disabled':'')+' aria-label="Оновити прогноз">'+(weatherBusy?'↻ Оновлюю…':'↻ Оновити')+'</button></div>';
+ const attribution='<div class="wx-attribution">Джерело: <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</div></section>';
+ if(!data)return title+'<div class="wx-message">'+esc(weatherError||'Завантажую прогноз…')+'</div>'+attribution;
+ const first='<div class="wx-current"><div class="wx-current-symbol">'+weatherIcon(c?.symbol)+'</div><div><div class="wx-small">Найближчий прогноз</div><div class="wx-main-temp">'+wxDegree(c?.temperatureC)+'</div><div class="wx-condition">'+esc(weatherDescription(c?.symbol))+'</div></div><div class="wx-facts">'+
+ (typeof c?.windMps==='number'?'<div>💨 Вітер '+c.windMps.toFixed(1)+' м/с</div>':'')+
+ (typeof c?.humidityPct==='number'?'<div>💧 Вологість '+Math.round(c.humidityPct)+'%</div>':'')+'</div></div>';
+ const cards='<div class="wx-days">'+days.map((d,i)=>
+ '<div class="wx-day"><div class="wx-dayname">'+(i===0?'Сьогодні':esc(wxDay(d.date)))+'</div><div class="wx-dayicon">'+weatherIcon(d.symbol)+'</div><div class="wx-desk">'+esc(weatherDescription(d.symbol))+'</div>'+
+ '<div class="wx-tmax">'+wxDegree(d.maxC)+'</div><div class="wx-tmin">'+wxDegree(d.minC)+'</div><div class="wx-rain">💧 '+(typeof d.rainMm==='number'?d.rainMm.toLocaleString('uk-UA',{maximumFractionDigits:1})+' мм':'—')+'</div></div>'
+ ).join('')+'</div>';
+ return title+first+cards+(weatherRefreshNotice?'<div class="wx-refresh-notice" role="status" aria-live="polite">'+esc(weatherRefreshNotice)+'</div>':'')+attribution;
+}
+async function loadGardenWeather(force=false){
+ if(weatherBusy)return weatherBusy;
+ if(!force&&gardenWeather&&Date.now()-weatherFetchedAt<55*60*1000)return;
+ if(!force&&!gardenWeather&&Date.now()-weatherLastTry<3*60*1000)return;
+ weatherLastTry=Date.now();weatherError='';
+ weatherRefreshNotice=force?'Перевіряю актуальність прогнозу…':'';
+ const oldModelUpdate=gardenWeather?.updatedAt||null;
+ weatherBusy=(async()=>{
+  try{
+   const url=API_BASE+'/api/weather'+(force?'?refresh='+Date.now():'');
+   const response=await fetch(url,{cache:force?'no-store':'default'});
+   if(!response.ok)throw Error('HTTP '+response.status);
+   const data=await response.json();
+   if(!data?.current||!Array.isArray(data.days)||!data.days.length)throw Error('Порожній прогноз.');
+   gardenWeather=data;weatherFetchedAt=Date.now();weatherError='';
+   if(force){
+    const time=new Intl.DateTimeFormat('uk-UA',{timeZone:'Europe/Kyiv',hour:'2-digit',minute:'2-digit'}).format(new Date());
+    const unchanged=oldModelUpdate&&oldModelUpdate===data.updatedAt;
+    weatherRefreshNotice='Перевірено о '+time+'. '+(unchanged?'Прогноз актуальний.':oldModelUpdate?'Отримано нову версію прогнозу.':'Прогноз отримано.');
+   }
+  }catch(err){
+   console.error('Garden weather:',err);
+   weatherError='Прогноз тимчасово недоступний. Натисніть «Оновити», щоб спробувати ще раз.';
+   if(force)weatherRefreshNotice='Не вдалося перевірити оновлення. Показано останній доступний прогноз.';
+  }finally{
+   weatherBusy=null;
+   const node=document.getElementById('garden-weather');if(node)node.outerHTML=gardenWeatherHTML();
+  }
+ })();
+ const initial=document.getElementById('garden-weather');if(initial)initial.outerHTML=gardenWeatherHTML();
+ return weatherBusy;
+}
+
+function navbar(){return `<header><h1><a class="brand-home" href="./" onclick="event.preventDefault();closeDialog();go('home')"><img class="brand-clover" src="./favicon.svg?v=20261129" alt="" aria-hidden="true">Мій сад</a></h1></header>`}
+
+/* Зведений календар: один режим, за видами робіт; усі картки включно з папками */
+function gardenCurrentMonth(){
+ try{return Number(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Kyiv',month:'numeric'}).format(new Date()))-1}
+ catch{return new Date().getMonth()}
+}
+function homeWorkData(m){
+ const grouped=new Map();
+ let total=0,done=0;
+ for(const plant of state.items||[]){
+  if(plant.kind!=='plant')continue;
+  for(const task of plant.care?.[m]||[]){
+   const id=careTypesOf(task)[0];
+   if(!id)continue;
+   if(!grouped.has(id))grouped.set(id,{id,items:[],done:0,plants:new Set()});
+   const g=grouped.get(id);
+   g.items.push({plant,task});
+   g.plants.add(plant.id);
+   if(task.done){g.done++;done++}
+   total++;
+  }
+ }
+ const order=new Map(CARE_TYPE_ROWS.map((r,i)=>[r[0],i]));
+ return {total,done,groups:[...grouped.values()].sort((a,b)=>b.items.length-a.items.length||(order.get(a.id)??999)-(order.get(b.id)??999))};
+}
+function homeWorkCalendarHTML(){
+ const m=gardenCurrentMonth(),model=homeWorkData(m);
+ let groups=model.groups.map(g=>{
+  const type=CARE_TYPE_MAP[g.id];
+  const complete=g.done===g.items.length;
+  return '<details class="home-work-group '+(complete?'home-work-complete':'')+'" data-work-type="'+esc(g.id)+'">'+
+   '<summary><span class="home-work-icon" aria-hidden="true">'+careIconMarkup(type.icon)+'</span>'+
+    '<span class="home-work-label">'+esc(type.label)+'</span>'+
+    '</summary>'+
+   '<div class="home-work-list">'+g.items.map(({plant,task})=>{
+    const checkbox='homework-'+plant.id+'-'+task.id;
+    const action='homeWorkToggle('+JSON.stringify(plant.id)+','+m+','+JSON.stringify(task.id)+',this.checked)';
+    const open='go("plant",'+JSON.stringify(plant.id)+')';
+    return '<div class="home-work-task '+(task.done?'is-done':'')+'">'+
+     '<input class="home-work-checkbox" type="checkbox" id="'+esc(checkbox)+'" '+(task.done?'checked':'')+' aria-label="Виконано: '+esc(plant.name)+'" onchange="'+esc(action)+'">'+
+     '<div class="home-work-task-body">'+
+      '<button type="button" class="home-work-plant" onclick="'+esc(open)+'">'+esc(plant.name)+'</button>'+
+      '<label for="'+esc(checkbox)+'" class="home-work-description">'+esc(task.text)+'</label>'+
+     '</div></div>';
+   }).join('')+'</div></details>';
+ }).join('');
+ return '<section id="home-work-calendar" class="home-work-calendar" aria-label="Зведений календар робіт на поточний місяць">'+
+  '<div class="home-work-heading"><div class="home-care-heading-copy"><h2>Догляд · '+esc(months[m])+'</h2>'+
+  '<p>За видами робіт · натисніть категорію, щоб відкрити перелік</p></div>'+homeAiConsultationHTML()+
+  '</div><div class="home-work-grid">'+
+  (groups||'<div class="home-work-empty">На цей місяць завдань поки немає.</div>')+
+  '</div></section>';
+}
+function homeAiConsultationHTML(){
+ return '<button type="button" class="home-ai-button" onclick="chat(\'general\')" aria-label="Відкрити ШІ-консультацію про сад">'+
+ '<span class="home-ai-gpt" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round">'+
+ '<path d="M15.7 4.1c3.1-2.4 7.8-.5 8.2 3.6 4 .7 5.4 5.6 2.3 8.2 2 3.6-.5 7.7-4.6 7.8-.9 3.7-5.5 5.2-8.4 2.3-3.8 1.1-7-2.2-6.1-6.2-3.1-2.6-2.5-7.5 1.2-9.2-.4-4.2 3.6-7.2 7.5-5.8Z"/>'+
+ '<path d="M16 8.4 22.7 12v8l-6.7 3.7L9.3 20v-8L16 8.4Zm-6.7 3.6 6.7 4 6.7-4M16 16v7.7"/>'+
+ '</svg></span><span>ШІ-консультація</span><span class="home-ai-chevron" aria-hidden="true">↗</span></button>';
+}
+function homeWorkToggle(plantId,m,taskId,checked){
+ const task=get(plantId)?.care?.[m]?.find(t=>t.id===taskId);
+ if(!task)return;
+ task.done=Boolean(checked);
+ task.doneDate=checked?new Date().toLocaleDateString('uk-UA',{timeZone:'Europe/Kyiv'}):null;
+ save();
+ const section=document.getElementById('home-work-calendar');
+ if(!section)return;
+ for(const input of section.querySelectorAll('.home-work-checkbox')){
+  const row=input.closest('.home-work-task');
+  if(row)row.classList.toggle('is-done',input.checked);
+ }
+ for(const group of section.querySelectorAll('.home-work-group')){
+  const all=group.querySelectorAll('.home-work-checkbox');
+  const done=group.querySelectorAll('.home-work-checkbox:checked').length;
+  group.classList.toggle('home-work-complete',done===all.length);
+ }
+}
+
+function latestPlantStatusHTML(p){
+ const records=[...(p.records||[])].filter(r=>r&&r.date).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const r=records[0];
+ if(!r)return '<section class="plant-latest panel" aria-label="Останній статус"><div class="plant-latest-heading"><h2>Останній статус</h2></div><p class="plant-latest-empty">Спостережень поки немає. Завантажте фотографії, щоб створити перший статус.</p></section>';
+ const photos=Array.isArray(r.photos)?r.photos:[];
+ const gallery=photos.length?'<div class="plant-latest-gallery">'+photos.map((src,i)=>'<button class="plant-latest-photo" type="button" aria-label="Відкрити фото '+(i+1)+' від '+esc(r.date)+'" onclick="viewPhoto('+JSON.stringify(p.id)+','+JSON.stringify(r.id)+','+i+')"><img loading="lazy" alt="Фото рослини від '+esc(r.date)+', '+(i+1)+'" src="'+esc(photoSrc(src))+'"></button>').join('')+'</div>':'';
+ return '<section class="plant-latest panel" aria-label="Останній статус"><div class="plant-latest-heading"><div><h2>Статус · '+esc(r.date)+'</h2></div></div><div class="plant-latest-status">'+esc(r.status||'Текст статусу ще не додано.')+'</div>'+gallery+'</section>';
+}
+function render(){let a=document.getElementById('app');if(page.type==='home'&&!weatherBusy&&((gardenWeather&&Date.now()-weatherFetchedAt>55*60*1000)||(!gardenWeather&&Date.now()-weatherLastTry>3*60*1000))){Promise.resolve().then(()=>loadGardenWeather());}if(page.type==='home')a.innerHTML=navbar()+`${gardenWeatherHTML()}${homeWorkCalendarHTML()}`+tiles(null)+`<div class="actions actions-under-tiles"><button class="primary" onclick="addItem('plant')">＋ Рослина / група</button><button class="secondary" onclick="addItem('folder')">＋ Папка</button></div>`;else if(page.type==='folder'){let f=get(page.id);a.innerHTML=navbar()+`<div class="breadcrumb"><button onclick="go('home')">← Головна</button></div><div class="sectionhead"><h2>${esc(f.name)}</h2><button class="secondary" onclick="editItem('${f.id}')">Редагувати</button></div>`+tiles(f.id)+`<div class="actions actions-under-tiles"><button class="primary" onclick="addItem('plant','${f.id}')">＋ Рослина</button><button class="secondary" onclick="addItem('folder','${f.id}')">＋ Папка</button></div>`}else if(page.type==='plant'){let p=get(page.id);a.innerHTML=navbar()+`<div class="breadcrumb"><button onclick="go('${p.parent?'folder':'home'}','${p.parent||''}')">← Назад</button></div><div class="sectionhead"><h2>${esc(p.name)}</h2><span class="spacer"></span><button class="secondary" onclick="editItem('${p.id}')">Редагувати</button></div>${latestPlantStatusHTML(p)}<div class="analysis-actions">${p.assessmentDraft?.photos?.length?`<button class="primary" onclick="requestAssessment('${p.id}')">✨ Оцінити стан та динаміку</button>`:`<button class="primary" onclick="uploadAssessmentPhotos('${p.id}')">📷 Завантажити свіжі фото</button>`}</div><div class="detail-grid"><div class="panel"><div class="monthrow"><h2 style="margin:0;flex:1">Догляд · ${months[month]}</h2><select aria-label="Місяць" onchange="month=Number(this.value);render()">${months.map((m,i)=>`<option value="${i}" ${i===month?'selected':''}>${m}</option>`).join('')}</select></div>${taskHTML(p,month)}<div class="care-panel-actions"><button class="secondary" onclick="newTask('${p.id}',${month})">＋ Додати рекомендацію</button><button class="secondary" onclick="chat('${p.id}')">💬 ШІ-консультація</button></div><p class="subtle">Календар для Київщини: коригуйте роботи за погодою та фактичним станом рослини. Позначайте виконане й додавайте власні рекомендації.</p>${careSourcesHTML(p)}</div><div class="panel">${p.assessmentDraft?.photos?.length?`<div class="draft-note">Чернетка: ${p.assessmentDraft.photos.length} фото · ${esc(p.assessmentDraft.date)}. Фото ще не додані до історії. <button class="secondary" onclick="uploadAssessmentPhotos('${p.id}')">＋ Додати ще фото</button> <button class="secondary" onclick="saveAssessmentManually('${p.id}')">Зберегти зі статусом вручну</button></div>`:''}<h2>Історія спостережень</h2>${recordList(p)}</div></div>`}else if(page.type==='record'){let p=get(page.id),r=p.records.find(z=>z.id===page.record);a.innerHTML=navbar()+`<div class="breadcrumb"><button onclick="go('plant','${p.id}')">← ${esc(p.name)}</button></div><div class="sectionhead"><h2>${esc(r.date)}</h2><button class="secondary" onclick="editRecord('${p.id}','${r.id}')">Редагувати</button></div><div class="panel"><h2>Статус рослини</h2><div class="status">${esc(r.status||'Статус ще не додано.')}</div></div><div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2>Фотографії (${r.photos.length})</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" type="button" onclick="refreshRecordFromCloud('${p.id}','${r.id}')">↻ Оновити фото</button><button class="primary" type="button" id="record-add-button" onclick="document.getElementById('record-add-files').click()">📷 Додати фото</button></div></div><input type="file" accept="image/*" multiple style="display:none" id="record-add-files" onchange="uploadPhotosNow(event,'${p.id}','${r.id}')"><p class="subtle">Після вибору фото зберігаються автоматично. До 8 фотографій на статус.</p><div id="photo-upload-feedback" class="notice" style="display:none" role="status"></div><div class="photos">${r.photos.map((s,i)=>`<img alt="Фотографія спостереження" src="${photoSrc(s)}" onclick="viewPhoto('${p.id}','${r.id}',${i})">`).join('')}</div></div>`}
+ a.insertAdjacentHTML('beforeend','<footer class="garden-footer"><button type="button" class="garden-logout" onclick="logoutGarden()">Вийти</button></footer>');
+}
+function tiles(parent){let items=state.items.filter(x=>x.parent===parent);return `<div class="grid">${items.map(x=>`<article class="tile" data-cover-id="${x.id}" draggable="true" ondragstart="cardDragStart(event,'${x.id}')" ondragend="cardDragEnd(event)" ondragover="cardAllowDrop(event,'${x.id}')" ondragleave="cardLeaveDrop(event)" ondrop="cardDrop(event,'${x.id}')"><div class="thumb" onclick="go('${x.kind}','${x.id}')">${photo(x)}<button type="button" class="card-order-handle" title="Перетягнути картку" aria-label="Змінити місце картки ${esc(x.name)}" onpointerdown="beginCardPointerMove(event,'${x.id}')" onkeydown="handleCardMoveKey(event,'${x.id}')" onclick="event.preventDefault();event.stopPropagation()">⠿</button><button type="button" class="cover-plus" aria-label="Змінити обкладинку ${esc(x.name)}" title="Змінити обкладинку" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation();openCoverPicker('${x.id}')">+</button></div><h3 onclick="go('${x.kind}','${x.id}')">${esc(x.name)}</h3><small>${x.kind==='folder'?'Папка':(x.records?.length||0)+' спостережень'}</small><button class="iconbtn" aria-label="Редагувати" style="position:absolute;right:1px;bottom:0;font-size:17px" onclick="editItem('${x.id}')">⋯</button></article>`).join('')}</div>${items.length?'':'<div class="notice">Тут поки порожньо. Додайте рослину або папку.</div>'}<p class="subtle">Змінюйте порядок карток перетягуванням. На телефоні утримуйте значок ⠿ у кутку обкладинки та перетягніть картку в потрібний ряд. Для перенесення в папку скористайтеся редагуванням картки.</p>`}
+function go(type,id){page={type,id};render();scrollTo(0,0)}function dragStart(e,id){dragId=id;e.currentTarget.classList.add('dragging');e.dataTransfer.setData('text/plain',id)}function dragEnd(e){e.currentTarget.classList.remove('dragging');document.querySelectorAll('.drop').forEach(n=>n.classList.remove('drop'))}function allowDrop(e,id){if(get(id)?.kind==='folder'&&id!==dragId){e.preventDefault();e.currentTarget.classList.add('drop')}}function dropOn(e,id){e.preventDefault();e.currentTarget.classList.remove('drop');let from=get(dragId),to=get(id);if(from&&to?.kind==='folder'&&from.id!==to.id&&!isDescendant(to,from.id)){from.parent=to.id;save();render()}dragId=null}function isDescendant(node,ancestor){let cur=node;while(cur?.parent){if(cur.parent===ancestor)return true;cur=get(cur.parent)}return false}
+let touched=null;function startTouch(e,id){if(e.pointerType==='touch')touched={id,x:e.clientX,y:e.clientY,time:Date.now()}}function endTouch(e,id){if(!touched||touched.id!==id)return;const moved=Math.hypot(e.clientX-touched.x,e.clientY-touched.y);if(Date.now()-touched.time>550&&moved<30)editItem(id);touched=null}
+
+/* Botanical tile reorder: mouse drag, touch pointer, keyboard, atomic cloud save */
+let cardOrderBusy=false,cardPointer=null,cardMark=null,cardOrderMessageTimeout=null;
+function cardReorderMessage(msg,isError=false){
+ let el=document.getElementById('card-order-note');
+ if(!el){el=document.createElement('div');el.id='card-order-note';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el);}
+ el.textContent=msg;el.classList.toggle('error',!!isError);el.hidden=false;
+ clearTimeout(cardOrderMessageTimeout);
+ cardOrderMessageTimeout=setTimeout(()=>{if(el.isConnected)el.hidden=true;},3800);
+}
+function cardIdsInGroup(parent){
+ return state.items.filter(x=>x.parent===parent).map(x=>x.id);
+}
+function cardDropTarget(x,y,movingId){
+ const moving=get(movingId);
+ if(!moving)return null;
+ const tiles=[...document.querySelectorAll('.grid .tile')].filter(el=>{
+  const id=el.getAttribute('data-cover-id');
+  return id!==movingId&&get(id)?.parent===moving.parent;
+ });
+ if(!tiles.length)return null;
+ let tile=document.elementFromPoint(x,y)?.closest('.tile');
+ if(!tile||!tiles.includes(tile)){
+  let best=Infinity;
+  tile=null;
+  for(const el of tiles){
+   const rect=el.getBoundingClientRect();
+   const dx=x-Math.max(rect.left,Math.min(rect.right,x));
+   const dy=y-Math.max(rect.top,Math.min(rect.bottom,y));
+   const distance=dx*dx+dy*dy;
+   if(distance<best){best=distance;tile=el;}
+  }
+ }
+ if(!tile)return null;
+ const r=tile.getBoundingClientRect();
+ const after=y>r.bottom?true:y<r.top?false:x>r.left+r.width/2;
+ return {id:tile.getAttribute('data-cover-id'),after};
+}
+function cardShowTarget(target){
+ document.querySelectorAll('.tile.card-drop-before,.tile.card-drop-after').forEach(el=>{
+  el.classList.remove('card-drop-before','card-drop-after');
+ });
+ cardMark=target||null;
+ if(!target)return;
+ const item=[...document.querySelectorAll('.grid .tile')].find(el=>el.getAttribute('data-cover-id')===target.id);
+ if(item)item.classList.add(target.after?'card-drop-after':'card-drop-before');
+}
+function cardClearDrag(){
+ document.querySelectorAll('.tile.dragging,.tile.card-pointer-lift').forEach(el=>{
+  el.classList.remove('dragging','card-pointer-lift');
+  el.style.transform='';el.style.pointerEvents='';el.style.zIndex='';
+  el.draggable=true;
+ });
+ cardShowTarget(null);
+ dragId=null;
+}
+function cardDragStart(e,id){
+ if(cardOrderBusy){e.preventDefault();return;}
+ if(e.target?.closest?.('.cover-plus,.cover-credit,.card-order-handle,.iconbtn')){e.preventDefault();return;}
+ dragId=id;
+ e.currentTarget.classList.add('dragging');
+ if(e.dataTransfer){e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',id);}
+}
+function cardDragEnd(e){cardClearDrag();}
+function cardAllowDrop(e,id){
+ if(cardOrderBusy||!dragId||dragId===id)return;
+ e.preventDefault();
+ if(e.dataTransfer)e.dataTransfer.dropEffect='move';
+ cardShowTarget(cardDropTarget(e.clientX,e.clientY,dragId));
+}
+function cardLeaveDrop(e){
+ if(!e.currentTarget.contains(e.relatedTarget))cardShowTarget(null);
+}
+function cardDrop(e,id){
+ if(!dragId||cardOrderBusy)return;
+ e.preventDefault();e.stopPropagation();
+ const from=dragId,target=cardMark||cardDropTarget(e.clientX,e.clientY,from);
+ cardClearDrag();
+ if(target)moveCardBetween(from,target.id,target.after);
+}
+function reorderLocalSiblings(parent,ids){
+ const itemsById=new Map(state.items.filter(x=>x.parent===parent).map(x=>[x.id,x]));
+ let cursor=0;
+ state.items=state.items.map(x=>x.parent===parent?(itemsById.get(ids[cursor++])||x):x);
+}
+async function persistCardReorder(parent,ids){
+ if(cardOrderBusy)return;
+ cardOrderBusy=true;
+ const previous=[...state.items];
+ const previousY=window.scrollY;
+ try{
+  reorderLocalSiblings(parent,ids);
+  render();
+  window.scrollTo(0,previousY);
+  cardReorderMessage('Зберігаю розташування…');
+  await writeChain;
+  if(!account)throw Error('Увійдіть до застосунку.');
+  const {error}=await api.rpc('reorder_garden_cards',{p_parent_id:parent,p_order:ids});
+  if(error)throw error;
+  try{
+   const {data,error:refreshError}=await api.from('garden_state').select('data,updated_at').eq('owner_id',account.id).single();
+   if(!refreshError&&data?.data?.items?.length){state=data.data;setBase(data.data,data.updated_at);}
+  }catch(refreshErr){console.warn('Не вдалося оновити стан після переставляння:',refreshErr);}
+  try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}
+  cloudNotice('☁️ Збережено');
+  cardReorderMessage('Розташування карток збережено ✓');
+ }catch(err){
+  state.items=previous;
+  render();window.scrollTo(0,previousY);
+  cardReorderMessage('Не вдалося зберегти порядок: '+String(err.message||err),true);
+  console.error('Card order save error',err);
+ }finally{cardOrderBusy=false;}
+}
+function moveCardBetween(fromId,toId,after){
+ if(cardOrderBusy||!fromId||!toId||fromId===toId)return;
+ const moved=get(fromId),target=get(toId);
+ if(!moved||!target||moved.parent!==target.parent)return;
+ const order=cardIdsInGroup(moved.parent);
+ const next=order.filter(id=>id!==fromId);
+ const index=next.indexOf(toId);
+ if(index<0)return;
+ next.splice(index+(after?1:0),0,fromId);
+ if(next.join('\u001f')===order.join('\u001f'))return;
+ persistCardReorder(moved.parent,next);
+}
+function handleCardMoveKey(e,id){
+ if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+ e.preventDefault();e.stopPropagation();
+ if(cardOrderBusy)return;
+ const item=get(id);if(!item)return;
+ const list=cardIdsInGroup(item.parent),at=list.indexOf(id);
+ const grid=document.querySelector('.grid');
+ const cols=grid?Math.max(1,getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length):2;
+ const step=e.key==='ArrowUp'?-cols:e.key==='ArrowDown'?cols:e.key==='ArrowLeft'?-1:1;
+ const to=Math.max(0,Math.min(list.length-1,at+step));
+ if(to===at)return;
+ const after=to>at,other=list[to];
+ moveCardBetween(id,other,after);
+}
+function beginCardPointerMove(e,id){
+ if(cardOrderBusy||e.button>0)return;
+ e.preventDefault();e.stopPropagation();
+ const button=e.currentTarget,tile=button.closest('.tile');
+ if(!tile)return;
+ // Native HTML drag and our pointer drag must never compete.
+ tile.draggable=false;
+ cardPointer={id,button,tile,pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,
+  x:e.clientX,y:e.clientY,active:false,target:null,scrollFrame:null};
+ try{button.setPointerCapture(e.pointerId);}catch{}
+ window.addEventListener('pointermove',cardPointerMoved,{passive:false});
+ window.addEventListener('pointerup',cardPointerEnded);
+ window.addEventListener('pointercancel',cardPointerCanceled);
+}
+function cardPointerScroll(){
+ if(!cardPointer||!cardPointer.active)return;
+ const e=cardPointer;
+ const band=85,h=window.innerHeight;
+ let dy=e.y<band?-Math.ceil((band-e.y)/5):e.y>h-band?Math.ceil((e.y-(h-band))/5):0;
+ dy=Math.max(-22,Math.min(22,dy));
+ if(dy){
+  window.scrollBy(0,dy);
+  const target=cardDropTarget(e.x,e.y,e.id);
+  e.target=target;cardShowTarget(target);
+ }
+ e.scrollFrame=requestAnimationFrame(cardPointerScroll);
+}
+function cardPointerMoved(e){
+ const current=cardPointer;
+ if(!current||e.pointerId!==current.pointerId)return;
+ e.preventDefault();e.stopPropagation();
+ current.x=e.clientX;current.y=e.clientY;
+ const dx=e.clientX-current.startX,dy=e.clientY-current.startY;
+ if(!current.active&&Math.hypot(dx,dy)<5)return;
+ if(!current.active){
+  current.active=true;
+  current.tile.classList.add('card-pointer-lift');
+  current.tile.style.pointerEvents='none';
+  current.scrollFrame=requestAnimationFrame(cardPointerScroll);
+ }
+ current.tile.style.transform='translate3d('+dx+'px,'+dy+'px,0)';
+ current.target=cardDropTarget(e.clientX,e.clientY,current.id);
+ cardShowTarget(current.target);
+}
+function cardPointerCleanup(){
+ const p=cardPointer;
+ window.removeEventListener('pointermove',cardPointerMoved);
+ window.removeEventListener('pointerup',cardPointerEnded);
+ window.removeEventListener('pointercancel',cardPointerCanceled);
+ if(p){
+  if(p.scrollFrame)cancelAnimationFrame(p.scrollFrame);
+  try{p.button.releasePointerCapture(p.pointerId);}catch{}
+  p.tile.draggable=true;
+ }
+ cardPointer=null;
+ cardClearDrag();
+}
+function cardPointerEnded(e){
+ const p=cardPointer;
+ if(!p||e.pointerId!==p.pointerId)return;
+ e.preventDefault();e.stopPropagation();
+ const target=p.target||cardDropTarget(e.clientX,e.clientY,p.id),from=p.id,active=p.active;
+ cardPointerCleanup();
+ if(active&&target)moveCardBetween(from,target.id,target.after);
+}
+function cardPointerCanceled(e){
+ if(!cardPointer||e.pointerId!==cardPointer.pointerId)return;
+ cardPointerCleanup();
+}
+
+function overlay(html){document.getElementById('overlay').innerHTML=`<div class="dialoglayer" onclick="if(event.target===this)closeDialog()"><div class="dialog">${html}</div></div>`}function closeDialog(){document.getElementById('overlay').innerHTML=''};
+function addItem(kind,parent=page.type==='folder'?page.id:null){overlay(`<h2>${kind==='folder'?'Нова папка':'Нова рослина або група'}</h2><form onsubmit="createItem(event,'${kind}','${parent||''}')"><label class="field">Назва<input id="itemname" required autofocus placeholder="Ваша назва"></label><label class="field">Фото обкладинки<input id="itemphoto" type="file" accept="image/*"></label><div class="footer"><button type="button" class="secondary" onclick="closeDialog()">Скасувати</button><button class="primary">Створити</button></div></form>`)}
+async function readImage(file){return file?addOriginal(file):null}
+async function createItem(e,kind,parent){e.preventDefault();const name=document.getElementById('itemname').value.trim();if(!name)return;let cover=await readImage(document.getElementById('itemphoto').files[0]);state.items.push({id:uid(),kind,name,parent:parent||null,cover,...(kind==='plant'?{records:[],care:{}}:{})});save();closeDialog();render()}
+function editItem(id){let x=get(id);overlay(`<h2>Редагувати</h2><form onsubmit="updateItem(event,'${id}')"><label class="field">Назва<input id="itemname" required value="${esc(x.name)}"></label><label class="field">Нова обкладинка<input type="file" id="itemphoto" accept="image/*"></label><label class="field">Зображення картки<select id="covermode"><option value="demo" ${x.coverPreference!=='personal'?'selected':''}>Демонстраційне фото сорту</option><option value="personal" ${x.coverPreference==='personal'?'selected':''}>Моя фотографія</option></select></label><label class="field">Розташування<select id="itemparent"><option value="">Головна сторінка</option>${state.items.filter(v=>v.kind==='folder'&&v.id!==id&&!isDescendant(v,id)).map(f=>`<option value="${f.id}" ${x.parent===f.id?'selected':''}>${esc(f.name)}</option>`).join('')}</select></label><div class="footer"><button type="button" class="secondary" onclick="closeDialog()">Скасувати</button><button class="primary">Зберегти</button></div></form>`)}
+async function updateItem(e,id){e.preventDefault();let x=get(id);x.name=document.getElementById('itemname').value.trim();x.parent=document.getElementById('itemparent').value||null;let file=document.getElementById('itemphoto').files[0];if(file){x.cover=await readImage(file);x.coverPreference='personal';}else x.coverPreference=document.getElementById('covermode').value;save();closeDialog();render()}
+
+let coverGalleryChoices=[];
+let coverBusy=false;
+function coverFeedback(message,error=false){
+ const el=document.getElementById('cover-feedback');
+ if(el){
+  el.hidden=false;
+  el.style.color=error?'#a32929':'#28613e';
+  el.textContent=message;
+ }
+}
+async function openCoverPicker(id){
+ const x=get(id);
+ if(!x)return;
+ coverGalleryChoices=[];
+ overlay('<h2>Змінити обкладинку</h2><p class="muted">'+esc(x.name)+'</p>'+
+ '<p class="subtle">Обкладинка змінюється лише на картці рослини. Історія фотографій і статусів залишиться без змін.</p>'+
+ '<div class="cover-options">'+
+ '<label class="field">Завантажити власне фото<input id="cover-file" type="file" accept="image/*" onchange="chooseCoverFile(event,\''+id+'\')"></label>'+
+ '<button class="secondary" type="button" onclick="applyCoverChoice(\''+id+'\',\'demo\',null)">Повернути демонстраційне фото</button></div>'+
+ '<div id="cover-picker-gallery"><p class="subtle" id="cover-picker-loading">Шукаю фото серед ваших спостережень…</p></div>'+
+ '<div id="cover-feedback" class="notice" hidden role="status" aria-live="polite"></div>'+
+ '<div class="footer"><button type="button" class="secondary" onclick="closeDialog()">Закрити</button></div>');
+ try{
+  await writeChain;
+  let remote=x;
+  const {data,error}=await api.from('garden_state').select('data').eq('owner_id',account.id).single();
+  if(!error){
+   const found=data?.data?.items?.find(item=>item.id===id);
+   if(found)remote=found;
+  }
+  const entries=[],seen=new Set();
+  function add(path,date){
+   if(typeof path!=='string'||!path.startsWith('cloud:')||seen.has(path))return;
+   seen.add(path);entries.push({path,date});
+  }
+  for(const rec of remote.records||[])for(const path of rec.photos||[])add(path,rec.date||'');
+  if(remote.cover)add(remote.cover,'Власна обкладинка');
+  for(const rec of x.records||[])for(const path of rec.photos||[])add(path,rec.date||'');
+  if(x.cover)add(x.cover,'Власна обкладинка');
+  coverGalleryChoices=entries;
+  if(entries.length){
+   await Promise.all(entries.map(async v=>{
+    const path=v.path.slice(6);
+    if(photoLinks.get(path))return;
+    try{
+     const {data:link,error:linkErr}=await api.storage.from(BUCKET).createSignedUrl(path,86400);
+     if(!linkErr&&link?.signedUrl)photoLinks.set(path,link.signedUrl);
+    }catch(err){console.warn('Cannot show saved picture',err);}
+   }));
+  }
+  const target=document.getElementById('cover-picker-gallery');
+  if(!target)return;
+  target.innerHTML=entries.length?
+   '<h3 class="cover-gallery-title">Або виберіть із ваших спостережень</h3><div class="cover-choice-grid">'+
+   entries.map((v,i)=>'<button type="button" class="cover-choice" title="Обрати фото '+esc(v.date)+'" onclick="applyCoverChoice(\''+id+'\',\'personal\',coverGalleryChoices['+i+'].path)">'+
+      (photoSrc(v.path)?'<img src="'+esc(photoSrc(v.path))+'" alt="Фото '+esc(v.date)+'" loading="lazy">':'<span>📷</span>')+
+      '<small>'+esc(v.date||'Фото')+'</small></button>').join('')+
+   '</div>':
+   '<p class="subtle">У збережених спостереженнях ще немає фото. Ви можете завантажити нове вище.</p>';
+ }catch(err){
+  const target=document.getElementById('cover-picker-gallery');
+  if(target)target.innerHTML='<p class="subtle">Не вдалося отримати фото зі спостережень. Ви можете завантажити файл з пристрою.</p>';
+  console.error('cover picker',err);
+ }
+}
+async function chooseCoverFile(e,id){
+ const file=e.target.files?.[0];
+ if(!file)return;
+ e.target.value='';
+ if(coverBusy)return;
+ coverBusy=true;
+ const controls=[...document.querySelectorAll('.dialog button,.dialog input')];
+ controls.forEach(c=>c.disabled=true);
+ coverFeedback('Завантажую обкладинку…');
+ try{
+  const path=await addOriginal(file);
+  await commitCoverPreference(id,'personal',path);
+ }catch(err){
+  coverFeedback('Не вдалося зберегти обкладинку: '+String(err.message||err),true);
+  console.error('cover file upload',err);
+ }finally{
+  coverBusy=false;
+  controls.forEach(c=>{if(document.contains(c))c.disabled=false;});
+ }
+}
+async function applyCoverChoice(id,mode,path){
+ if(coverBusy)return;
+ coverBusy=true;
+ const controls=[...document.querySelectorAll('.dialog button,.dialog input')];
+ controls.forEach(c=>c.disabled=true);
+ coverFeedback('Зберігаю обкладинку…');
+ try{await commitCoverPreference(id,mode,path);}
+ catch(err){coverFeedback('Не вдалося змінити обкладинку: '+String(err.message||err),true);console.error('cover selection',err);}
+ finally{coverBusy=false;controls.forEach(c=>{if(document.contains(c))c.disabled=false;});}
+}
+async function commitCoverPreference(id,mode,path){
+ await writeChain;
+ if(!account||!api)throw Error('Увійдіть у застосунок.');
+ const {data,error}=await api.rpc('set_garden_card_cover',{
+  p_card_id:id,p_mode:mode,p_photo_path:mode==='personal'?path:null
+ });
+ if(error)throw error;
+ const x=get(id);
+ if(x){
+  if(mode==='personal')x.cover=path;
+  x.coverPreference=mode;
+ }
+ if(data?.cover&&mode==='personal'&&typeof data.cover==='string'&&data.cover.startsWith('cloud:')){
+  const storedPath=data.cover.slice(6);
+  if(!photoLinks.has(storedPath)){
+   const {data:link}=await api.storage.from(BUCKET).createSignedUrl(storedPath,86400);
+   if(link?.signedUrl)photoLinks.set(storedPath,link.signedUrl);
+  }
+ }
+ try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}
+ closeDialog();
+ render();
+ cloudNotice('☁️ Обкладинку збережено');
+}
+
+function recordList(p){return [...p.records].sort((a,b)=>b.date.localeCompare(a.date)).map(r=>`<div class="timeline-item" onclick="openRecordFromCloud('${p.id}','${r.id}')">${r.photos.length?`<img class="mini" src="${photoSrc(r.photos[r.coverIndex||0])}">`:'<div class="mini emptyimage">🌿</div>'}<div><strong>${esc(r.date)}</strong><span class="muted">${r.photos.length} фото · статус</span></div><span class="spacer"></span>›</div>`).join('')||'<p class="muted">Історія ще порожня. Додайте перше спостереження.</p>'}
+function uploadAssessmentPhotos(id){const p=get(id),draft=p.assessmentDraft;overlay(`<h2>Завантаження фото</h2><p class="muted">${esc(p.name)} · нове спостереження для оцінки динаміки</p><form onsubmit="stageAssessmentPhotos(event,'${id}')"><label class="field">Дата фотографування<input id="assessmentDate" type="date" required value="${draft?.date||new Date().toLocaleDateString('en-CA')}"></label><label class="field">Фото рослини (до 8 на спостереження)<input id="assessmentPhotos" type="file" accept="image/*" multiple required></label>${draft?.photos?.length?`<div class="draft-note">У чернетці вже є ${draft.photos.length} фото. Нові знімки буде додано до неї.</div>`:''}<p class="subtle">Оригінали фото завантажуються до приватного сховища Supabase.</p><div class="footer"><button class="secondary" type="button" onclick="closeDialog()">Скасувати</button><button class="primary">Додати фото</button></div></form>`)}
+async function stageAssessmentPhotos(e,id){
+ e.preventDefault();
+ const p=get(id),form=e.target,input=document.getElementById('assessmentPhotos'),files=[...input.files],date=document.getElementById('assessmentDate').value;
+ if(!files.length)return;
+ const draft=p.assessmentDraft,currentCount=draft?.date===date?(draft.photos?.length||0):0;
+ if(files.length+currentCount>8){showPhotoError(form,Error('До одного спостереження можна прикріпити не більше 8 фото.'));return;}
+ if(draft?.photos?.length&&draft.date!==date&&!confirm('Для іншої дати буде створено нову чернетку. Замінити попередню?'))return;
+ photoUploading(form,true);
+ try{
+  const photos=[];
+  for(const file of files)photos.push(await readImage(file));
+  p.assessmentDraft=draft?.date===date?{date,photos:[...draft.photos,...photos]}:{date,photos};
+  try{await persistVerified();}
+  catch(err){p.assessmentDraft=draft;throw err;}
+  closeDialog();render();
+ }catch(err){showPhotoError(form,err);}
+ finally{if(document.contains(form))photoUploading(form,false);}
+}
+
+function plainAssessmentText(value){
+ return String(value??'')
+  .replace(/\r\n?/g,'\n')
+  .replace(/^[ \t]{0,3}#{1,6}[ \t]+/gm,'')
+  .replace(/\*\*([^\n]+?)\*\*/g,'$1')
+  .replace(/__([^\n]+?)__/g,'$1')
+  .replace(/(^|[\s(])\*([^*\n]+)\*(?=$|[\s.,;:!?))])/g,'$1$2')
+  .replace(/`([^`\n]+)`/g,'$1')
+  .replace(/^[ \t]*[-*_]{3,}[ \t]*$/gm,'')
+  .replace(/^[ \t]*\*[ \t]+/gm,'• ')
+  .replace(/\n{3,}/g,'\n\n').trim();
+}
+
+function assessmentActionsHTML(id){
+ return '<div class="footer" style="flex-wrap:wrap"><button type="button" class="secondary" id="assessment-question-button">Задати запитання</button><button type="button" class="primary" id="assessment-publish-button">Опублікувати статус</button></div>';
+}
+function showAssessment(id,ask=false){
+ const p=get(id),draft=p?.assessmentDraft;
+ if(!draft?.assessmentText)return;
+ overlay('<h2>Оцінка стану та динаміки</h2><p class="muted">'+esc(p.name)+' · '+esc(draft.date)+' · '+draft.photos.length+' фото</p>'+
+ '<div class="status">'+esc(draft.assessmentText)+'</div>'+
+ '<div id="assessment-discussion">'+(draft.discussion||[]).map(m=>'<div class="chatbubble '+(m.role==='user'?'mine':'assistant')+'">'+esc(m.text)+'</div>').join('')+'</div>'+
+ '<div id="assessment-ai-feedback" class="muted" role="status" aria-live="polite"></div>'+
+ '<form class="chatbox" id="assessment-question-form"'+(ask?'':' hidden')+'><input id="assessment-question-input" placeholder="Запитання щодо цієї оцінки" maxlength="1000" required><button type="submit" class="primary">Надіслати</button></form>'+
+ assessmentActionsHTML(id));
+ document.getElementById('assessment-question-button').addEventListener('click',()=>{
+  const form=document.getElementById('assessment-question-form');form.hidden=false;
+  document.getElementById('assessment-question-input').focus();
+ });
+ document.getElementById('assessment-publish-button').addEventListener('click',()=>commitAssessmentAI(id));
+ document.getElementById('assessment-question-form').addEventListener('submit',event=>sendAssessmentQuestion(event,id));
+ if(ask)document.getElementById('assessment-question-input').focus();
+}
+async function requestAssessment(id){
+ const p=get(id),draft=p?.assessmentDraft;
+ if(!draft?.photos?.length){alert('Спочатку завантажте фотографії.');return}
+ if(draft.assessmentText){showAssessment(id);return;}
+ overlay('<h2>Оцінити стан та динаміку · GPT-5.4</h2><p class="muted">'+esc(p.name)+' · '+esc(draft.date)+' · '+draft.photos.length+' фото</p>'+
+ '<div id="assessment-ai-feedback" class="notice" role="status">Порівнюю фото та історію за останні 6 місяців. Запит може тривати довше, якщо архів великий.</div>'+
+ '<div class="footer"><button class="secondary" onclick="closeDialog()">Закрити</button><button type="button" class="secondary" id="assessment-manual-button">Ввести статус вручну</button></div>');
+ document.getElementById('assessment-manual-button').addEventListener('click',()=>saveAssessmentManually(id));
+ try{
+  const answer=await gardenAIRequest({mode:'assessment',plantId:id});
+  if(p.assessmentDraft!==draft)return;
+  const text=plainAssessmentText(answer.text);
+  if(!text)throw Error('ШІ повернув порожню оцінку. Спробуйте ще раз.');
+  draft.assessmentText=text;draft.discussion=[];save();
+  if(document.getElementById('assessment-manual-button'))showAssessment(id);
+ }catch(err){const n=document.getElementById('assessment-ai-feedback');if(n)n.textContent='Помилка аналізу: '+String(err.message||err)}
+}
+// Keep the latest clarifications when fitting the context into the existing chat API.
+function assessmentContext(draft,budget=2600){
+ const discussion=(draft.discussion||[]).map(m=>(m.role==='user'?'Користувач: ':'ШІ: ')+m.text).join('\n');
+ const recent=discussion.slice(-Math.min(1600,Math.floor(budget*.6)));
+ const available=budget-recent.length,text=draft.assessmentText;
+ const assessment=text.length<=available?text:text.slice(0,Math.floor(available*.5))+'\n[частину оцінки пропущено]\n'+text.slice(-Math.floor(available*.45));
+ return 'Оцінка:\n'+assessment+'\nУточнення:\n'+recent;
+}
+const assessmentOperations=new Set();
+function assessmentBusy(on,message){
+ const note=document.getElementById('assessment-ai-feedback');if(note)note.textContent=message||'';
+ for(const el of document.querySelectorAll('#assessment-question-button,#assessment-publish-button,#assessment-question-form input,#assessment-question-form button'))el.disabled=on;
+}
+async function sendAssessmentQuestion(event,id){
+ event.preventDefault();
+ const p=get(id),draft=p?.assessmentDraft,field=document.getElementById('assessment-question-input'),question=field?.value.trim();
+ if(!draft?.assessmentText||!question||assessmentOperations.has(id))return;
+ assessmentOperations.add(id);assessmentBusy(true,'Готую відповідь…');
+ try{
+  const message='Відповідай українською на запитання про наведену оцінку рослини. Враховуй уточнення користувача. Не вигадуй видимих ознак; якщо даних недостатньо, скажи про це. Пиши звичайним текстом без Markdown.\n'+assessmentContext(draft,2400)+'\nЗапитання: '+question.slice(0,1000);
+  const answer=await gardenAIRequest({mode:'chat',plantId:id,message});
+  const text=plainAssessmentText(answer.text);if(!text)throw Error('Отримано порожню відповідь. Спробуйте ще раз.');
+  if(p.assessmentDraft!==draft)return;
+  const at=new Date().toISOString();
+  const messages=[{role:'user',text:question,at},{role:'assistant',text,at}];
+  draft.discussion??=[];draft.discussion.push(...messages);delete draft.summaryText;
+  state.chats[id]??=[];state.chats[id].push(...messages);save();
+  if(document.getElementById('assessment-question-form'))showAssessment(id,true);
+ }catch(err){assessmentBusy(false,'Помилка: '+String(err.message||err));}
+ finally{assessmentOperations.delete(id);assessmentBusy(false,document.getElementById('assessment-ai-feedback')?.textContent);}
+}
+async function commitAssessmentAI(id){
+ const p=get(id),draft=p?.assessmentDraft;
+ if(!draft?.photos?.length||!draft.assessmentText||assessmentOperations.has(id))return;
+ assessmentOperations.add(id);assessmentBusy(true,'Готую коротке резюме й публікую статус…');
+ let record=null,previousCover=p.cover;
+ try{
+  if(!draft.summaryText){
+   const message='Створи лише підсумковий статус рослини для історії спостережень. Рівно один короткий абзац, 3–5 речень, 60–100 слів, українською. Без заголовків, списків, Markdown, вступів і запитань. Узагальни наведену оцінку з урахуванням уточнень користувача; виправлені ним факти мають пріоритет. Зазнач лише підтверджені стан і динаміку; не вигадуй діагнозів, змін або проведених обробок. Невизначеність збережи. Не додавай нових рекомендацій.\nДата спостереження: '+draft.date+'\n'+assessmentContext(draft,3000);
+   const answer=await gardenAIRequest({mode:'chat',plantId:id,message});
+   const summary=plainAssessmentText(answer.text).replace(/\s+/g,' ').trim();
+   if(!summary||summary.split(/\s+/).length>140)throw Error('Не вдалося отримати коротке резюме. Спробуйте опублікувати ще раз.');
+   draft.summaryText=summary;
+  }
+  if(p.assessmentDraft!==draft)return;
+  record={id:uid(),date:draft.date,status:draft.summaryText,photos:[...draft.photos],coverIndex:0};
+  p.records.push(record);if(!p.cover)p.cover=draft.photos[0];delete p.assessmentDraft;
+  try{await persistVerified();}
+  catch(err){p.records=p.records.filter(r=>r!==record);p.assessmentDraft=draft;p.cover=previousCover;throw err;}
+  if(document.getElementById('assessment-publish-button'))closeDialog();render();
+ }catch(err){assessmentBusy(false,'Статус не опубліковано: '+String(err.message||err));}
+ finally{assessmentOperations.delete(id);assessmentBusy(false,document.getElementById('assessment-ai-feedback')?.textContent);}
+}
+function saveAssessmentManually(id){let p=get(id),draft=p.assessmentDraft;if(!draft?.photos?.length)return;overlay(`<h2>Зберегти спостереження</h2><p class="muted">${esc(draft.date)} · ${draft.photos.length} фото</p><form onsubmit="commitAssessmentManual(event,'${id}')"><label class="field">Підсумковий абзац статусу<textarea id="assessmentStatus" placeholder="Статус можна дописати пізніше"></textarea></label><div class="footer"><button type="button" class="secondary" onclick="closeDialog()">Скасувати</button><button class="primary">Зберегти фото та статус</button></div></form>`)}
+function commitAssessmentManual(e,id){e.preventDefault();const p=get(id),d=p.assessmentDraft;if(!d?.photos?.length)return;p.records.push({id:uid(),date:d.date,status:document.getElementById('assessmentStatus').value.trim(),photos:d.photos,coverIndex:0});if(!p.cover)p.cover=d.photos[0];delete p.assessmentDraft;save();closeDialog();render()}
+function addRecord(id){overlay(`<h2>Нове спостереження</h2><form onsubmit="createRecord(event,'${id}')"><label class="field">Дата<input required id="recdate" type="date" value="${new Date().toLocaleDateString('en-CA')}"></label><label class="field">Підсумковий абзац статусу<textarea id="recstatus" placeholder="Лише абзац статусу рослини, без консультаційного діалогу"></textarea></label><label class="field">Фотографії<input id="recphotos" type="file" accept="image/*" multiple></label><div class="footer"><button type="button" class="secondary" onclick="closeDialog()">Скасувати</button><button class="primary">Зберегти</button></div></form><p class="subtle">Оригінали фото завантажуються до приватного сховища Supabase.</p>`)}
+async function createRecord(e,id){
+ e.preventDefault();
+ const p=get(id),form=e.target,files=[...document.getElementById('recphotos').files];
+ if(files.length>8){showPhotoError(form,Error('В одному спостереженні допускається до 8 фото.'));return;}
+ photoUploading(form,true);
+ try{
+  const photos=[];
+  for(const file of files)photos.push(await readImage(file));
+  const record={id:uid(),date:document.getElementById('recdate').value,status:document.getElementById('recstatus').value.trim(),photos,coverIndex:0};
+  const previousCover=p.cover;
+  p.records.push(record);
+  if(!p.cover&&photos.length)p.cover=photos[0];
+  try{await persistVerified();}
+  catch(err){p.records.pop();p.cover=previousCover;throw err;}
+  closeDialog();render();
+ }catch(err){showPhotoError(form,err);}
+ finally{if(document.contains(form))photoUploading(form,false);}
+}
+
+function editRecord(id,rid){let r=get(id).records.find(x=>x.id===rid);overlay(`<h2>Редагувати статус</h2><form onsubmit="updateRecord(event,'${id}','${rid}')"><label class="field">Дата<input id="recdate" type="date" required value="${r.date}"></label><label class="field">Абзац статусу<textarea id="recstatus">${esc(r.status)}</textarea></label><label class="field">Додати фотографії<input id="recphotos" type="file" multiple accept="image/*" onchange="uploadPhotosNow(event,'${id}','${rid}')"></label><p class="subtle">Фото додаються до цього статусу одразу після вибору. Кнопка «Зберегти» змінює лише дату, текст та обкладинку.</p><div id="photo-upload-feedback" class="notice" style="display:none" role="status"></div><label class="field"><span id="cover-label">Номер обкладинки (від 1 до ${Math.max(1,r.photos.length)})</span><input type="number" id="coveridx" min="1" max="${Math.max(1,r.photos.length)}" value="${(r.coverIndex||0)+1}"></label><div class="footer"><button type="button" class="secondary" onclick="closeDialog()">Скасувати</button><button class="primary">Зберегти</button></div></form>`)}
+async function updateRecord(e,id,rid){
+ e.preventDefault();
+ const form=e.target,p=get(id),r=p?.records?.find(x=>x.id===rid);
+ if(!r){showPhotoError(form,Error('Не знайдено спостереження.'));return;}
+ if(document.getElementById('recphotos')?.files.length){
+  showPhotoError(form,Error('Фото завантажуються автоматично після вибору. Дочекайтеся завершення перед збереженням тексту.'));
+  return;
+ }
+ photoUploading(form,true);
+ try{
+  const date=document.getElementById('recdate').value,status=document.getElementById('recstatus').value.trim();
+  const coverIndex=Math.max(0,Number(document.getElementById('coveridx').value)-1||0);
+  await writeChain;
+  const {data:result,error}=await api.rpc('update_garden_record_metadata',{p_plant_id:id,p_record_id:rid,p_date:date,p_status:status,p_cover_index:coverIndex});
+  if(error)throw error;
+  Object.assign(r,result);
+  try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}
+  closeDialog();
+  await refreshRecordFromCloud(id,rid,true);
+ }catch(err){showPhotoError(form,err);console.error('updateRecord',err);}
+ finally{if(document.contains(form))photoUploading(form,false);}
+}
+
+async function uploadPhotosNow(e,id,rid){
+ const input=e.target,files=[...input.files];
+ if(!files.length)return;
+ const plant=get(id),record=plant?.records?.find(x=>x.id===rid),form=input.closest('form');
+ const note=()=>document.getElementById('photo-upload-feedback');
+ const message=(txt,isError=false)=>{
+  let target=note();
+  if(!target&&form){target=document.createElement('div');target.id='photo-upload-feedback';target.className='notice';form.insertBefore(target,form.querySelector('.footer'));}
+  if(target){target.style.display='block';target.style.color=isError?'#a72c2c':'#235d46';target.textContent=txt;}
+ };
+ if(!record){message('Статус не знайдено. Оновіть сторінку.',true);input.value='';return;}
+ const controls=[...document.querySelectorAll('#record-add-button, .dialog button.primary')];
+ const originals=controls.map(el=>el.textContent);
+ input.disabled=true;controls.forEach(el=>{el.disabled=true;el.textContent='Завантажую…';});
+ try{
+  await writeChain;
+  const {data:cloud,error:fetchErr}=await api.from('garden_state').select('data').eq('owner_id',account.id).single();
+  if(fetchErr)throw fetchErr;
+  const remotePlant=cloud.data.items.find(x=>x.id===id);
+  const remote=remotePlant?.records?.find(x=>x.id===rid);
+  if(!remote)throw Error('Не знайдено спостереження на сервері.');
+  const current=remote.photos||[];
+  if(current.length+files.length>8){
+   await refreshRecordFromCloud(id,rid,true);
+   throw Error('У цьому статусі вже '+current.length+' із 8 фотографій. Для додаткових знімків створіть ще одне спостереження з тією самою датою.');
+  }
+  const newPaths=[];
+  for(let i=0;i<files.length;i++){
+   message('Завантажую фото '+(i+1)+' із '+files.length+'…');
+   newPaths.push(await addOriginal(files[i]));
+  }
+  message('Прив’язую фотографії до статусу…');
+  const {data:result,error:appendErr}=await api.rpc('append_garden_record_photos',{p_plant_id:id,p_record_id:rid,p_photo_paths:newPaths});
+  if(appendErr)throw appendErr;
+  record.photos=result.photos;
+  plant.cover=result.cover;
+  try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}
+  await refreshRecordFromCloud(id,rid,true);
+  message('✓ Збережено '+newPaths.length+' фото. У цьому статусі '+result.photos.length+' фотографій.');
+ }catch(err){
+  message('Помилка додавання фото: '+String(err.message||err),true);
+  console.error('uploadPhotosNow',err);
+ }finally{
+  const currentInput=document.getElementById(input.id);
+  if(currentInput){currentInput.disabled=false;currentInput.value='';}
+  controls.forEach((el,i)=>{if(document.contains(el)){el.disabled=false;el.textContent=originals[i];}});
+  const addBtn=document.getElementById('record-add-button');if(addBtn){addBtn.disabled=false;addBtn.textContent='📷 Додати фото';}
+ }
+}
+
+
+async function refreshRecordFromCloud(id,rid,quiet=false){
+ const notice=()=>document.getElementById('photo-upload-feedback');
+ const show=(text,error=false)=>{
+  const target=notice();if(target){target.style.display='block';target.style.color=error?'#aa2727':'#245c46';target.textContent=text;}
+ };
+ try{
+  await writeChain;
+  if(!account||!api)throw Error('Спочатку увійдіть.');
+  const {data,error}=await api.from('garden_state').select('data').eq('owner_id',account.id).single();
+  if(error)throw error;
+  const remotePlant=data?.data?.items?.find(x=>x.id===id);
+  const remoteRecord=remotePlant?.records?.find(x=>x.id===rid);
+  if(!remoteRecord)throw Error('Цей запис відсутній у хмарній базі.');
+  const localPlant=get(id),localRecord=localPlant?.records?.find(x=>x.id===rid);
+  if(!localRecord)throw Error('Не знайдено запису в поточному вікні.');
+  localRecord.photos=Array.isArray(remoteRecord.photos)?[...remoteRecord.photos]:[];
+  localRecord.date=remoteRecord.date;
+  localRecord.status=remoteRecord.status;
+  localRecord.coverIndex=remoteRecord.coverIndex||0;
+  localPlant.cover=remotePlant.cover||null;
+  const refs=new Set(localRecord.photos);
+  if(localPlant.cover)refs.add(localPlant.cover);
+  const errors=[];
+  await Promise.all([...refs].filter(x=>typeof x==='string'&&x.startsWith('cloud:')).map(async imageRef=>{
+   const path=imageRef.slice(6);
+   const {data:link,error:e}=await api.storage.from(BUCKET).createSignedUrl(path,86400);
+   if(e||!link?.signedUrl)errors.push(e?.message||'Не вдалося підписати '+path.slice(-12));
+   else photoLinks.set(path,link.signedUrl);
+  }));
+  if(page.type==='record'&&page.id===id&&page.record===rid)render();
+  else if(page.type==='plant'&&page.id===id)render();
+  if(!quiet)show('Хмару оновлено: '+localRecord.photos.length+' фото.'+(errors.length?' Не вдалося відкрити '+errors.length+' посилань.':''));
+  if(errors.length)console.warn('Проблеми з URL фотографій:',errors);
+  try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}
+  return localRecord;
+ }catch(err){
+  if(!quiet)show('Не вдалося оновити фотографії: '+String(err.message||err),true);
+  console.error('refreshRecordFromCloud',err);
+  throw err;
+ }
+}
+function openRecordFromCloud(id,rid){
+ page={type:'record',id,record:rid};
+ render();window.scrollTo(0,0);
+ refreshRecordFromCloud(id,rid).catch(()=>{});
+}
+window.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='visible'&&account&&page.type==='record')
+  refreshRecordFromCloud(page.id,page.record,true).catch(()=>{});
+});
+
+
+function careSourcesHTML(p){
+ const list=Array.isArray(p.careSources)?p.careSources.filter(s=>s&&typeof s.title==='string'&&typeof s.url==='string'&&/^https:\/\/[a-z0-9.-]+\//i.test(s.url)):[];
+ if(!list.length)return '';
+ return '<details class="care-sources"><summary>Фахові джерела рекомендацій ('+list.length+')</summary>'+
+ '<p class="subtle">Календар орієнтований на Київщину. Терміни залежать від погоди, стану рослини та ґрунту. Препарати — тільки за потреби і з дотриманням чинної української реєстрації та етикетки.</p>'+
+ '<ul>'+list.map(s=>'<li><a target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+esc(s.title)+'</a></li>').join('')+'</ul>'+
+ '</details>';
+}
+
+
+const CARE_TYPE_ROWS=[["sanitary","secateurs","Санітарна обрізка"],["form","🌳","Формувальна та омолоджувальна обрізка"],["deadhead","🥀","Відцвілі суцвіття й пасинкування"],["recharge","🪣","Вологозарядний полив"],["fertilizer","fertilizer-bag","Мінеральні й органічні добрива"],["foliar","🍃","Позакореневі підживлення"],["protection","🛡️","Захист від хвороб і шкідників"],["weeding","🧤","Прополювання бур’янів"],["soilwork","⛏️","Розпушування та аерація"],["mulch","🪵","Мульчування ґрунту"],["lawn","☘️","Посів, підсів і стрижка газону"],["harvest","🍎","Збір урожаю"],["cleanup","🧹","Прибирання листя й решток"],["winter","❄️","Зимові укриття"],["rodents","🐇","Захист від гризунів та зайців"],["thinning","🍏","Проріджування зав’язі"]];
+const CARE_TYPE_MAP=Object.fromEntries(CARE_TYPE_ROWS.map(row=>[row[0],{key:row[0],icon:row[1],label:row[2]}]));
+
+function careIconMarkup(icon){
+ if(icon==='secateurs')return '<svg class="care-svg-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">'+
+  '<path d="M16.5 15.4C12 11 9 8 4.2 6.8c4.8-2 10.3 1.1 14.2 7.1" fill="#cbd6cf" stroke="#446a55" stroke-width="1.6"/>'+
+  '<path d="M17.1 15.7C19 8.7 24.3 5.3 28.7 5c-1 6.7-5.4 12-11 12.6" fill="#e1e7e3" stroke="#446a55" stroke-width="1.6"/>'+
+  '<circle cx="17" cy="16.2" r="2.1" fill="#d6a34d" stroke="#3b6249" stroke-width="1.3"/>'+
+  '<path d="M15.7 18.3 10.6 23.9M18.6 18.4l4.7 5.3" stroke="#547d56" stroke-width="2.6"/>'+
+  '<ellipse cx="8.2" cy="26" rx="4.1" ry="3.3" stroke="#3e7949" stroke-width="2.4"/>'+
+  '<ellipse cx="25" cy="26" rx="4.1" ry="3.3" stroke="#3e7949" stroke-width="2.4"/>'+
+  '</svg>';
+ if(icon==='fertilizer-bag')return '<svg class="care-svg-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">'+
+  '<path d="M9 5h14l-1.3 5H10.3z" fill="#d2bea2" stroke="#7c6548" stroke-width="1.2"/>'+
+  '<path d="M10 10h12l3.6 17.2c.2 1.4-.9 2.8-2.8 2.8H9.3c-1.8 0-3-1.4-2.7-2.9z" fill="#ead6ae" stroke="#8c704e" stroke-width="1.4" stroke-linejoin="round"/>'+
+  '<path d="M9 10h14" stroke="#8c704e" stroke-width="1.6"/>'+
+  '<rect x="9.1" y="14.1" width="13.8" height="9.5" rx="3.1" fill="#53945e"/>'+
+  '<text x="16" y="20.4" font-family="Arial,sans-serif" font-size="6.8" font-weight="800" text-anchor="middle" fill="white">NPK</text>'+
+  '<circle cx="12" cy="26.5" r="1" fill="#88643a"/><circle cx="16" cy="27.3" r="1" fill="#88643a"/><circle cx="20" cy="26.3" r="1" fill="#88643a"/>'+
+  '</svg>';
+ return esc(icon);
+}
+function careOptionMark(row){
+ if(row[0]==='sanitary')return 'Секатор · ';
+ if(row[0]==='fertilizer')return 'NPK · ';
+ return row[1]+' ';
+}
+
+function careTypesOf(task){
+ const keys=Array.isArray(task?.types)?task.types:[];
+ const valid=[...new Set(keys.filter(k=>CARE_TYPE_MAP[k]))];
+ return valid;
+}
+function taskCareIcons(task){
+ const values=careTypesOf(task).map(id=>CARE_TYPE_MAP[id]);
+ if(!values.length)return '';
+ return '<span class="care-type-icons" aria-label="'+esc(values.map(c=>c.label).join(', '))+'">'+
+  values.map(c=>'<span class="care-work-icon" role="img" title="'+esc(c.label)+'" aria-label="'+esc(c.label)+'">'+careIconMarkup(c.icon)+'</span>').join('')+
+  '</span>';
+}
+function careTypeSelect(id,selected){
+ return '<select id="'+esc(id)+'" required>'+
+  '<option value="" '+(!selected?'selected':'')+' disabled>Виберіть вид роботи</option>'+
+  CARE_TYPE_ROWS.map(row=>'<option value="'+row[0]+'" '+(selected===row[0]?'selected':'')+'>'+esc(careOptionMark(row))+esc(row[2])+'</option>').join('')+
+  '</select>';
+}
+function taskHTML(p,m){
+ const tasks=(p.care?.[m]||[]).filter(t=>!Array.isArray(t.types)||!t.types.length||careTypesOf(t).length);
+ const html=tasks.length?tasks.map(t=>{
+   const id='care-checkbox-'+p.id+'-'+m+'-'+t.id;
+   const icons=taskCareIcons(t);
+   return '<div class="task care-task '+(t.done?'done':'')+'">'+
+    '<input type="checkbox" id="'+esc(id)+'" '+(t.done?'checked':'')+' onchange="toggleTask(\''+p.id+'\','+m+',\''+t.id+'\',this.checked)" aria-label="Позначити виконання">'+
+    '<label class="care-task-body" for="'+esc(id)+'"><span class="care-task-symbols">'+icons+'</span>'+
+    '<span class="care-task-text">'+esc(t.text)+'</span>'+
+    (t.done?'<span class="subtle">Виконано: '+esc(t.doneDate||'дата не вказана')+'</span>':'')+'</label>'+
+    '<div class="care-task-buttons">'+
+     '<button type="button" class="care-edit-icon" title="Змінити вид роботи" aria-label="Змінити вид роботи" onclick="editTaskTypes(\''+p.id+'\','+m+',\''+t.id+'\')">✎</button>'+
+     '<button type="button" class="iconbtn care-remove-icon" title="Видалити рекомендацію" aria-label="Видалити рекомендацію" onclick="removeTask(\''+p.id+'\','+m+',\''+t.id+'\')">×</button>'+
+    '</div></div>';
+  }).join(''):
+  '<p class="notice">План цього місяця ще не заповнений. Додайте рекомендацію, обравши її вид.</p>';
+ return html;
+}
+function newTask(id,m){
+ overlay('<h2>Нова рекомендація · '+esc(months[m])+'</h2>'+
+  '<form onsubmit="createTask(event,\''+id+'\','+m+')">'+
+  '<label class="field">Вид роботи'+careTypeSelect('tasktype','')+'</label>'+
+  '<label class="field">Рекомендована робота<input required id="taskname" maxlength="600" placeholder="Наприклад, внести добриво за рекомендацією"></label>'+
+  '<div class="footer"><button type="button" class="secondary" onclick="closeDialog()">Скасувати</button><button class="primary">Додати</button></div></form>');
+}
+function createTask(e,id,m){
+ e.preventDefault();
+ const text=document.getElementById('taskname')?.value.trim();
+ const type=document.getElementById('tasktype')?.value;
+ if(!text||!CARE_TYPE_MAP[type])return;
+ const plant=get(id);
+ if(!plant)return;
+ plant.care??={};
+ plant.care[m]??=[];
+ plant.care[m].push({id:uid(),text,types:[type],done:false});
+ save();closeDialog();render();
+}
+function editTaskTypes(id,m,tid){
+ const task=get(id)?.care?.[m]?.find(x=>x.id===tid);if(!task)return;
+ const chosen=new Set(careTypesOf(task));
+ overlay('<h2>Змінити вид роботи</h2><p class="subtle">'+esc(task.text)+'</p>'+
+  '<form onsubmit="saveTaskTypes(event,\''+id+'\','+m+',\''+tid+'\')">'+
+  '<p class="subtle">Можна вибрати кілька категорій для однієї рекомендації.</p>'+
+  '<div class="care-edit-types">'+CARE_TYPE_ROWS.map(row=>
+    '<label class="care-edit-choice"><input type="checkbox" name="care-type-edit" value="'+row[0]+'" '+(chosen.has(row[0])?'checked':'')+'><span class="care-work-icon" aria-hidden="true">'+careIconMarkup(row[1])+'</span><span>'+esc(row[2])+'</span></label>'
+   ).join('')+'</div>'+
+  '<div class="footer"><button type="button" class="secondary" onclick="closeDialog()">Скасувати</button><button class="primary">Зберегти види робіт</button></div></form>');
+}
+function saveTaskTypes(e,id,m,tid){
+ e.preventDefault();
+ const selected=[...document.querySelectorAll('input[name="care-type-edit"]:checked')].map(el=>el.value).filter(key=>CARE_TYPE_MAP[key]);
+ if(!selected.length){alert('Оберіть щонайменше один вид роботи.');return;}
+ const task=get(id)?.care?.[m]?.find(x=>x.id===tid);if(!task)return;
+ task.types=[...new Set(selected)];
+ save();closeDialog();render();
+}
+function toggleTask(id,m,tid,v){
+ const task=get(id)?.care?.[m]?.find(t=>t.id===tid);
+ if(!task)return;
+ task.done=v;task.doneDate=v?new Date().toLocaleDateString('uk-UA'):null;
+ save();render();
+}
+function removeTask(id,m,tid){
+ if(!confirm('Видалити рекомендацію?'))return;
+ const plant=get(id);if(!plant?.care?.[m])return;
+ plant.care[m]=plant.care[m].filter(x=>x.id!==tid);
+ save();render();
+}
+function chat(id){
+ const p=id==='general'?null:get(id),label=p?p.name:'Загальні питання садівництва',history=state.chats[id]||[];
+ overlay('<h2>ШІ-консультація · GPT-5.4</h2><p class="muted">'+esc(label)+'</p>'+
+ '<div class="chat" id="chatlog">'+history.map(x=>'<div class="chatbubble '+(x.role==='assistant'?'assistant':'mine')+'">'+esc(x.text)+'</div>').join('')+'</div>'+
+ '<div id="chat-ai-feedback" role="status" aria-live="polite" class="muted"></div>'+
+ '<form class="chatbox" id="garden-ai-chat-form"><input id="chatinput" placeholder="Ваше запитання" maxlength="4000" required><button type="submit" class="primary" id="chat-send">Надіслати</button></form>'+
+ '<div class="footer"><button class="secondary" onclick="closeDialog()">Закрити</button></div>');
+ const form=document.getElementById('garden-ai-chat-form');
+ if(form)form.addEventListener('submit',event=>{event.preventDefault();sendMessage(event,id);});
+ const log=document.getElementById('chatlog');if(log)log.scrollTop=log.scrollHeight;
+}
+async function gardenAIRequest(body){
+ const session=await api.auth.getSession();
+ const token=session?.data?.session?.access_token;
+ if(!token)throw Error('Увійдіть до «Мій сад» повторно.');
+ const response=await fetch(API_BASE+'/api/ai',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(body)});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw Error(data.error||'Помилка GPT-5.4 ('+response.status+').');
+ return data;
+}
+async function sendMessage(event,id){
+ event?.preventDefault();
+ const field=document.getElementById('chatinput'),button=document.getElementById('chat-send'),note=document.getElementById('chat-ai-feedback');
+ const message=field?.value.trim();if(!message||button?.disabled)return;
+ button.disabled=true;field.disabled=true;if(note)note.textContent='GPT-5.4 готує відповідь…';
+ try{
+  const answer=await gardenAIRequest({mode:'chat',plantId:id==='general'?null:id,message});
+  state.chats[id]??=[];
+  state.chats[id].push({role:'user',text:message,at:new Date().toISOString()});
+  state.chats[id].push({role:'assistant',text:answer.text,at:new Date().toISOString()});
+  save();chat(id);
+ }catch(err){
+  if(note)note.textContent='Помилка: '+String(err.message||err);
+  if(button)button.disabled=false;
+  if(field)field.disabled=false;
+ }
+}
+function viewPhoto(id,rid,i){const r=get(id).records.find(x=>x.id===rid);document.getElementById('overlay').innerHTML=`<div class="lightbox" onclick="if(event.target===this)closeDialog()"><button onclick="closeDialog()">×</button><img alt="Оригінальне фото" src="${photoSrc(r.photos[i])}"></div>`}
+
+startGardenCloud();
+</script></body></html>

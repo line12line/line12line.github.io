@@ -1,0 +1,20 @@
+name: "Мій сад: пінг Supabase"
+# Безкоштовний проєкт Supabase призупиняється після ~7 днів без запитів.
+# Цей процес робить невеликий запит до бази кожні 2 дні.
+on:
+  schedule:
+    - cron: "17 4 */2 * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Запит до бази «Мій сад»
+        env:
+          URL: https://pzeiqlvwhdnynejehwki.supabase.co
+          KEY: sb_publishable_ckI9d-yRNUPuDfFZVVxIyA_DIMZiWSM
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" "$URL/rest/v1/garden_state?select=updated_at&limit=1" -H "apikey: $KEY")
+          echo "Відповідь Supabase: $code"
+          test "$code" = "200"
