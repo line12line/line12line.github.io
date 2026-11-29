@@ -372,9 +372,25 @@ async function uploadViaSite(file){
  if(!response.ok||!result.path)throw Error(result.error||'Помилка сервера (HTTP '+response.status+').');
  return result;
 }
-async function addOriginal(file){
+/* Автоматичне стискання фото перед завантаженням: до 1600 px (обкладинки 900 px), WebP. */
+async function compressPhoto(file,max=1600,quality=0.8){
+ try{
+  const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
+  const k=Math.min(1,max/Math.max(bmp.width,bmp.height));
+  const w=Math.max(1,Math.round(bmp.width*k)),h=Math.max(1,Math.round(bmp.height*k));
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  const g=cv.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(bmp,0,0,w,h);bmp.close?.();
+  let blob=await new Promise(r=>cv.toBlob(r,'image/webp',quality));
+  if(!blob||blob.type!=='image/webp')blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.85));
+  if(!blob||(blob.size>=file.size&&k===1))return file;
+  const ext=blob.type==='image/webp'?'webp':'jpg';
+  return new File([blob],(file.name||'photo').replace(/\.[^.]*$/,'')+'.'+ext,{type:blob.type});
+ }catch(e){console.warn('Не вдалося стиснути фото, завантажую оригінал:',e);return file;}
+}
+async function addOriginal(file,opts={}){
  if(!account)throw Error('Спочатку увійдіть до застосунку');
  if(!file||!file.type.startsWith('image/'))throw Error('Потрібен файл зображення.');
+ file=await compressPhoto(file,opts.max||1600,opts.quality||0.8);
  const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,12)||'jpg';
  let path=account.id+'/'+crypto.randomUUID()+'.'+ext,signedUrl=null;
  try{
@@ -909,9 +925,10 @@ function cardPointerCanceled(e){
 function overlay(html){document.getElementById('overlay').innerHTML=`<div class="dialoglayer" onclick="if(event.target===this)closeDialog()"><div class="dialog">${html}</div></div>`}function closeDialog(){document.getElementById('overlay').innerHTML=''};
 function addItem(kind,parent=page.type==='folder'?page.id:null){overlay(`<h2>${kind==='folder'?'Нова папка':'Нова рослина або група'}</h2><form onsubmit="createItem(event,'${kind}','${parent||''}')"><label class="field">Назва<input id="itemname" required autofocus placeholder="Ваша назва"></label><label class="field">Фото обкладинки<input id="itemphoto" type="file" accept="image/*"></label><div class="footer"><button type="button" class="secondary" onclick="closeDialog()">Скасувати</button><button class="primary">Створити</button></div></form>`)}
 async function readImage(file){return file?addOriginal(file):null}
-async function createItem(e,kind,parent){e.preventDefault();const name=document.getElementById('itemname').value.trim();if(!name)return;let cover=await readImage(document.getElementById('itemphoto').files[0]);state.items.push({id:uid(),kind,name,parent:parent||null,cover,...(kind==='plant'?{records:[],care:{}}:{})});save();closeDialog();render()}
+async function readCover(file){return file?addOriginal(file,{max:900,quality:0.78}):null}
+async function createItem(e,kind,parent){e.preventDefault();const name=document.getElementById('itemname').value.trim();if(!name)return;let cover=await readCover(document.getElementById('itemphoto').files[0]);state.items.push({id:uid(),kind,name,parent:parent||null,cover,...(kind==='plant'?{records:[],care:{}}:{})});save();closeDialog();render()}
 function editItem(id){let x=get(id);overlay(`<h2>Редагувати</h2><form onsubmit="updateItem(event,'${id}')"><label class="field">Назва<input id="itemname" required value="${esc(x.name)}"></label><label class="field">Нова обкладинка<input type="file" id="itemphoto" accept="image/*"></label><label class="field">Зображення картки<select id="covermode"><option value="demo" ${x.coverPreference!=='personal'?'selected':''}>Демонстраційне фото сорту</option><option value="personal" ${x.coverPreference==='personal'?'selected':''}>Моя фотографія</option></select></label><label class="field">Розташування<select id="itemparent"><option value="">Головна сторінка</option>${state.items.filter(v=>v.kind==='folder'&&v.id!==id&&!isDescendant(v,id)).map(f=>`<option value="${f.id}" ${x.parent===f.id?'selected':''}>${esc(f.name)}</option>`).join('')}</select></label><div class="footer"><button type="button" class="secondary" onclick="closeDialog()">Скасувати</button><button class="primary">Зберегти</button></div></form>`)}
-async function updateItem(e,id){e.preventDefault();let x=get(id);x.name=document.getElementById('itemname').value.trim();x.parent=document.getElementById('itemparent').value||null;let file=document.getElementById('itemphoto').files[0];if(file){x.cover=await readImage(file);x.coverPreference='personal';}else x.coverPreference=document.getElementById('covermode').value;save();closeDialog();render()}
+async function updateItem(e,id){e.preventDefault();let x=get(id);x.name=document.getElementById('itemname').value.trim();x.parent=document.getElementById('itemparent').value||null;let file=document.getElementById('itemphoto').files[0];if(file){x.cover=await readCover(file);x.coverPreference='personal';}else x.coverPreference=document.getElementById('covermode').value;save();closeDialog();render()}
 
 let coverGalleryChoices=[];
 let coverBusy=false;
@@ -988,7 +1005,7 @@ async function chooseCoverFile(e,id){
  controls.forEach(c=>c.disabled=true);
  coverFeedback('Завантажую обкладинку…');
  try{
-  const path=await addOriginal(file);
+  const path=await addOriginal(file,{max:900,quality:0.78});
   await commitCoverPreference(id,'personal',path);
  }catch(err){
   coverFeedback('Не вдалося зберегти обкладинку: '+String(err.message||err),true);
