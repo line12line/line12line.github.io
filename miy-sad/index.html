@@ -1501,7 +1501,15 @@ async function sendMessage(event,id){
  event?.preventDefault();
  const field=document.getElementById('chatinput'),button=document.getElementById('chat-send'),note=document.getElementById('chat-ai-feedback');
  const message=field?.value.trim();if(!message||button?.disabled)return;
- button.disabled=true;field.disabled=true;if(note)note.textContent='GPT-5.4 готує відповідь…';
+ button.disabled=true;field.disabled=true;if(note)note.textContent='';
+ /* Питання з'являється у вікні одразу, а поки ШІ думає — показуємо «готує відповідь…». */
+ const log=document.getElementById('chatlog');let mine=null,wait=null;
+ if(log){
+  mine=document.createElement('div');mine.className='chatbubble mine';mine.textContent=message;log.appendChild(mine);
+  wait=document.createElement('div');wait.className='chatbubble assistant';wait.style.opacity='.6';wait.textContent='GPT-5.4 готує відповідь…';log.appendChild(wait);
+  log.scrollTop=log.scrollHeight;
+ }
+ field.value='';
  try{
   const answer=await gardenAIRequest({mode:'chat',plantId:id==='general'?null:id,message});
   state.chats[id]??=[];
@@ -1509,9 +1517,10 @@ async function sendMessage(event,id){
   state.chats[id].push({role:'assistant',text:answer.text,at:new Date().toISOString()});
   save();chat(id);
  }catch(err){
+  wait?.remove();mine?.remove();
   if(note)note.textContent='Помилка: '+String(err.message||err);
   if(button)button.disabled=false;
-  if(field)field.disabled=false;
+  if(field){field.disabled=false;if(!field.value)field.value=message;}
  }
 }
 function viewPhoto(id,rid,i){const r=get(id).records.find(x=>x.id===rid);document.getElementById('overlay').innerHTML=`<div class="lightbox" onclick="if(event.target===this)closeDialog()"><button onclick="closeDialog()">×</button><img alt="Оригінальне фото" src="${photoSrc(r.photos[i])}"></div>`}
