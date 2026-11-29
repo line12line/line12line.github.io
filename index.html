@@ -406,7 +406,7 @@ function route(){let v=(location.hash||"#initiatives").slice(1);if(!VIEWS.includ
   $("#cta").toggleAttribute("aria-current",v==="submit");if(v==="submit")$("#cta").setAttribute("aria-current","page");
   document.querySelectorAll("nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   document.querySelectorAll("#menu a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  if(v!=="initiatives")scrollTo(0,0);
+  if(v!=="initiatives"&&v!==window.__lastView)scrollTo(0,0);window.__lastView=v;
   if(v==="initiatives")requestAnimationFrame(drawMetro);}
 
 addEventListener("hashchange",route);
@@ -562,7 +562,7 @@ renderAll();route();
   try{myId=user?await user.id():null;isOwner=!!(user&&await user.isOwner());canEd=!!(user&&await user.canEdit())}catch(x){}
   if(!myId)return;
   db.doc("site/admins").onSnapshot(s=>{const d=s&&s.data?clone(s.data()):null;admins={owner:(d&&d.owner)||null,ids:Array.isArray(d&&d.ids)?d.ids:[]};
-    if(isOwner&&admins.owner!==myId){admins.owner=myId;saveAdmins("Ви — власник сайту")}
+    if(isOwner&&!admins.owner){admins.owner=myId;saveAdmins("Ви — власник сайту")}
     applyRole();renderAdmins()},()=>{applyRole()});
   db.doc("submissions/"+myId).onSnapshot(s=>{const d=s&&s.data?clone(s.data()):null;myItems=(d&&d.items)||[];renderMine()},()=>{});
   db.doc("reviews/"+myId).onSnapshot(s=>{const d=s&&s.data?clone(s.data()):null;reviews[myId]=d||{};renderMine()},()=>{});
