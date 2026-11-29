@@ -1468,7 +1468,10 @@ function chat(id){
  '<div class="footer"><button class="secondary" onclick="closeDialog()">Закрити</button></div>');
  const form=document.getElementById('garden-ai-chat-form');
  if(form)form.addEventListener('submit',event=>{event.preventDefault();sendMessage(event,id);});
- const log=document.getElementById('chatlog');if(log)log.scrollTop=log.scrollHeight;
+ const log=document.getElementById('chatlog');
+ if(log){const last=log.lastElementChild;
+  if(last&&last.classList.contains('assistant')){log.scrollTop=0;log.scrollTop=Math.max(0,last.getBoundingClientRect().top-log.getBoundingClientRect().top-8);}
+  else log.scrollTop=log.scrollHeight;}
 }
 async function gardenAIRequest(body){
  const session=await api.auth.getSession();
