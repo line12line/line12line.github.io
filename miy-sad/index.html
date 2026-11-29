@@ -303,6 +303,18 @@ async function checkCloudFresh(){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkCloudFresh()});
 window.addEventListener('focus',()=>checkCloudFresh());
+/* Показ відповідей ШІ без службових символів Markdown (#, **, таблиці). */
+function aiText(t){
+ const lines=String(t??'').replace(/[^]*/g,'').split('\n').filter(l=>!(/\|/.test(l)&&/^\s*\|?\s*:?-{3,}/.test(l)));
+ return lines.map(l=>{
+  const h=/^\s*#{1,6}\s+/.test(l);
+  l=l.replace(/^\s*#{1,6}\s+/,'');
+  if(/^\s*\|.*\|\s*$/.test(l))l=l.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim()).filter(Boolean).join(' — ');
+  l=l.replace(/^(\s*)[-*]\s+/,'$1• ').replace(/^\s*>\s?/,'');
+  const e=esc(l).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/__(.+?)__/g,'<strong>$1</strong>').replace(/(^|[\s(])\*(?!\s)([^*\n]+?)\*(?=[\s).,;:!?]|$)/g,'$1<em>$2</em>').replace(/\*\*/g,'').replace(/`([^`]+)`/g,'$1');
+  return h?'<strong>'+e+'</strong>':e;
+ }).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
 function cloudNotice(t){cloudMessage=t;const n=document.querySelector('#cloud-state');if(n)n.textContent=t}
 function loginView(msg='', restoreEmail=''){
  document.querySelector('#app').innerHTML='<header><h1><a class="brand-home" href="./"><img class="brand-clover" src="./favicon.svg?v=20261129" alt="" aria-hidden="true">Мій сад</a></h1></header><div class="panel" style="max-width:480px;margin:40px auto"><h2>Особистий сад · Вхід</h2><p class="muted">Ваш приватний архів рослин</p>'+
@@ -1091,8 +1103,8 @@ function showAssessment(id,ask=false){
  const p=get(id),draft=p?.assessmentDraft;
  if(!draft?.assessmentText)return;
  overlay('<h2>Оцінка стану та динаміки</h2><p class="muted">'+esc(p.name)+' · '+esc(draft.date)+' · '+draft.photos.length+' фото</p>'+
- '<div class="status">'+esc(draft.assessmentText)+'</div>'+
- '<div id="assessment-discussion">'+(draft.discussion||[]).map(m=>'<div class="chatbubble '+(m.role==='user'?'mine':'assistant')+'">'+esc(m.text)+'</div>').join('')+'</div>'+
+ '<div class="status">'+aiText(draft.assessmentText)+'</div>'+
+ '<div id="assessment-discussion">'+(draft.discussion||[]).map(m=>'<div class="chatbubble '+(m.role==='user'?'mine':'assistant')+'">'+(m.role==='user'?esc(m.text):aiText(m.text))+'</div>').join('')+'</div>'+
  '<div id="assessment-ai-feedback" class="muted" role="status" aria-live="polite"></div>'+
  '<form class="chatbox" id="assessment-question-form"'+(ask?'':' hidden')+'><input id="assessment-question-input" placeholder="Запитання щодо цієї оцінки" maxlength="1000" required><button type="submit" class="primary">Надіслати</button></form>'+
  assessmentActionsHTML(id));
@@ -1450,7 +1462,7 @@ function removeTask(id,m,tid){
 function chat(id){
  const p=id==='general'?null:get(id),label=p?p.name:'Загальні питання садівництва',history=state.chats[id]||[];
  overlay('<h2>ШІ-консультація · GPT-5.4</h2><p class="muted">'+esc(label)+'</p>'+
- '<div class="chat" id="chatlog">'+history.map(x=>'<div class="chatbubble '+(x.role==='assistant'?'assistant':'mine')+'">'+esc(x.text)+'</div>').join('')+'</div>'+
+ '<div class="chat" id="chatlog">'+history.map(x=>'<div class="chatbubble '+(x.role==='assistant'?'assistant':'mine')+'">'+(x.role==='assistant'?aiText(x.text):esc(x.text))+'</div>').join('')+'</div>'+
  '<div id="chat-ai-feedback" role="status" aria-live="polite" class="muted"></div>'+
  '<form class="chatbox" id="garden-ai-chat-form"><input id="chatinput" placeholder="Ваше запитання" maxlength="4000" required><button type="submit" class="primary" id="chat-send">Надіслати</button></form>'+
  '<div class="footer"><button class="secondary" onclick="closeDialog()">Закрити</button></div>');
