@@ -489,13 +489,28 @@ async function enterGarden(user){
   for(let r of x.records||[])for(let p of r.photos||[])add(p);
   for(let p of x.assessmentDraft?.photos||[])add(p);
  }
- const all=[...paths];for(let i=0;i<all.length;i+=20){
-  await Promise.all(all.slice(i,i+20).map(async path=>{
-   let {data}=await api.storage.from(BUCKET).createSignedUrl(path,86400);
-   if(data?.signedUrl)photoLinks.set(path,data.signedUrl);
-  }));
- }
+ /* Швидкий старт: посилання з кешу, спершу лише обкладинки (одним запитом), решта фото — у фоні. */
+ try{const c=JSON.parse(localStorage.getItem(LINKS_KEY)||'null');if(c&&c.owner===user.id&&Date.now()-c.t<20*3600*1000)for(const [k,v] of Object.entries(c.links||{}))if(paths.has(k))photoLinks.set(k,v);}catch{}
+ const covers=new Set();for(const x of state.items||[])if(typeof x.cover==='string'&&x.cover.startsWith('cloud:'))covers.add(x.cover.slice(6));
+ await signPaths([...covers].filter(p=>!photoLinks.has(p)));
  page={type:'home',id:null};render();
+ const rest=[...paths].filter(p=>!photoLinks.has(p));
+ if(rest.length)signPaths(rest).then(()=>{if(!document.querySelector('.overlay,.dialog'))try{render()}catch{}}).catch(e=>console.warn('Фонове підписування фото:',e));
+}
+const LINKS_KEY='miy-sad-signed-links';
+async function signPaths(list){
+ for(let i=0;i<list.length;i+=300){
+  const chunk=list.slice(i,i+300);
+  try{
+   const {data,error}=await api.storage.from(BUCKET).createSignedUrls(chunk,86400);
+   if(error)throw error;
+   for(const d of data||[])if(d?.signedUrl&&d.path)photoLinks.set(d.path,d.signedUrl);
+  }catch(e){
+   console.warn('Пакетне підписування не вдалося, підписую по одному:',e);
+   await Promise.all(chunk.map(async path=>{const {data}=await api.storage.from(BUCKET).createSignedUrl(path,86400);if(data?.signedUrl)photoLinks.set(path,data.signedUrl);}));
+  }
+ }
+ try{localStorage.setItem(LINKS_KEY,JSON.stringify({owner:account?.id,t:Date.now(),links:Object.fromEntries(photoLinks)}))}catch{}
 }
 window.addEventListener('unhandledrejection',e=>{if(account){cloudNotice('⚠️ Помилка');alert('Помилка збереження: '+String(e.reason?.message||e.reason))}});
 
