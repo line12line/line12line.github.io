@@ -526,7 +526,7 @@ async function renderAdmins(){if(!isAdmin||!user)return;
   $("#adminList").innerHTML=ids.map(id=>{const nm=(ps[id]&&ps[id].name)||"Користувач";const own=id===admins.owner;
     return `<div class="catrow" style="grid-template-columns:minmax(0,1fr) auto"><div><strong></strong> <span class="meta">${own?"власник":""}${id===myId?(own?" · ви":"ви"):""}</span></div>${own?"":`<button class="btn danger sm" type="button" data-rm="${esc(id)}">Прибрати</button>`}</div>`}).join("");
   [...$("#adminList").querySelectorAll("strong")].forEach((el,i)=>el.textContent=(ps[ids[i]]&&ps[ids[i]].name)||"Користувач");}
-async function saveAdmins(msg){try{await db.doc("site/admins").set({owner:admins.owner,ids:admins.ids});toast(msg)}catch(x){toast("Не вдалося зберегти")}}
+async function saveAdmins(msg){try{await db.doc("site/team").set({owner:admins.owner,ids:admins.ids});toast(msg)}catch(x){toast("Не вдалося зберегти")}}
 $("#adminList").addEventListener("click",async e=>{const b=e.target.closest("[data-rm]");if(!b)return;
   if(b.dataset.rm===myId&&!b.dataset.armed){b.dataset.armed=1;b.textContent="Ви втратите доступ. Ще раз?";return}
   admins.ids=admins.ids.filter(i=>i!==b.dataset.rm);await saveAdmins("Адміністратора прибрано");applyRole();renderAdmins()});
@@ -561,7 +561,7 @@ renderAll();route();
   try{assets=await claude.use("assets")}catch(x){assets=null}
   try{myId=user?await user.id():null;isOwner=!!(user&&await user.isOwner());canEd=!!(user&&await user.canEdit())}catch(x){}
   if(!myId)return;
-  db.doc("site/admins").onSnapshot(s=>{const d=s&&s.data?clone(s.data()):null;admins={owner:(d&&d.owner)||null,ids:Array.isArray(d&&d.ids)?d.ids:[]};
+  db.doc("site/team").onSnapshot(s=>{const d=s&&s.data?clone(s.data()):null;admins={owner:(d&&d.owner)||null,ids:Array.isArray(d&&d.ids)?d.ids:[]};
     if(isOwner&&!admins.owner){admins.owner=myId;saveAdmins("Ви — власник сайту")}
     applyRole();renderAdmins()},()=>{applyRole()});
   db.doc("submissions/"+myId).onSnapshot(s=>{const d=s&&s.data?clone(s.data()):null;myItems=(d&&d.items)||[];renderMine()},()=>{});

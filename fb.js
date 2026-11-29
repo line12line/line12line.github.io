@@ -109,7 +109,7 @@ async function boot() {
         const b = writeBatch(fs);
         b.set(doc(fs, "site", "content"), seed.content);
         b.set(doc(fs, "site", "photos"), { map: seed.photos });
-        b.set(doc(fs, "site", "admins"), { owner: u.uid, ids: [] });
+        b.set(doc(fs, "site", "team"), { owner: u.uid, ids: [] });
         await b.commit();
       }
     } catch (e) { console.warn("seed failed", e); }
