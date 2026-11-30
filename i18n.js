@@ -13,7 +13,7 @@
   var EN = lang === "en";
 
   var UI_EN = {
-    "12 лінія": "12th Line",
+    "12 лінія": "Line 12",
     "Громадська ініціатива\nрозвитку села Колонщина,\nа також сіл нашого старостату: Березівка, Марʼянівка, Миколаївка.\nМакарівська ОТГ, Київська область":
       "Civic initiative\nfor the development of Kolonshchyna village\nand the other villages of our starosta district: Berezivka, Marianivka, Mykolaivka.\nMakariv territorial community, Kyiv region",
     "На головну": "Home",
