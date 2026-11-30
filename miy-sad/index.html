@@ -231,6 +231,8 @@ header h1 a.brand-home:focus-visible{outline:3px solid #2e7857;outline-offset:4p
 #assessment-question-form[hidden]{display:none}
 #assessment-question-form{flex-wrap:wrap}
 #assessment-question-form input{flex:1 1 200px}
+body.readonly [onclick*="addItem("],body.readonly [onclick*="editItem("],body.readonly [onclick*="chat("],body.readonly [onclick*="uploadAssessmentPhotos("],body.readonly [onclick*="applyCoverChoice("],body.readonly [onclick*="requestAssessment("],body.readonly [onclick*="newTask("],body.readonly [onclick*="saveAssessmentManually("],body.readonly [onclick*="editRecord("],body.readonly [onclick*="refreshRecordFromCloud("],body.readonly [onclick*="logoutGarden("],body.readonly [onclick*="openCoverPicker("],body.readonly [onclick*="editTaskTypes("],body.readonly [onclick*="removeTask("],body.readonly [onchange*="uploadPhotosNow("],body.readonly [onchange*="toggleTask("],body.readonly .edit-hint,body.readonly .card-order-handle,body.readonly .cover-plus{display:none!important}
+#owner-login{position:fixed;right:14px;bottom:14px;z-index:50;background:#fff;border:1px solid #dce7df;border-radius:12px;padding:9px 13px;color:#265b44;font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 16px #0001}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script></head><body><div class="app" id="app"></div><div id="overlay"></div><script>
 
 const CLOUD_URL='https://pzeiqlvwhdnynejehwki.supabase.co',PUBLIC_KEY='sb_publishable_ckI9d-yRNUPuDfFZVVxIyA_DIMZiWSM',BUCKET='plant-originals';
@@ -364,7 +366,7 @@ async function startGardenCloud(){
  try{
   api=window.supabase.createClient(CLOUD_URL,PUBLIC_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   const {data,error}=await api.auth.getSession();if(error)throw error;
-  if(data.session?.user)await enterGarden(data.session.user);else loginView();
+  if(data.session?.user)await enterGarden(data.session.user);else await enterPublic();
  }catch(err){loginView('Помилка підключення: '+String(err.message||err))}
 }
 
@@ -470,6 +472,7 @@ async function transferLocal(v){
  return v;
 }
 async function enterGarden(user){
+ document.body.classList.remove('readonly');document.getElementById('owner-login')?.remove();
  account=user;
  const {data,error}=await api.from('garden_state').select('data,updated_at').eq('owner_id',user.id).maybeSingle();
  if(error)throw error;
@@ -498,6 +501,23 @@ async function enterGarden(user){
  if(rest.length)signPaths(rest).then(()=>{if(!document.querySelector('.overlay,.dialog'))try{render()}catch{}}).catch(e=>console.warn('Фонове підписування фото:',e));
 }
 const LINKS_KEY='miy-sad-signed-links';
+/* Відкритий перегляд без пароля: сад видно всім, редагування й ШІ — лише після входу власника. */
+async function enterPublic(){
+ try{
+  const {data,error}=await api.rpc('get_public_garden');
+  if(error)throw error;
+  if(!data?.data||!Array.isArray(data.data.items))throw Error('Сад порожній.');
+  account=null;state=data.data;if(!state.chats)state.chats={general:[]};
+  document.body.classList.add('readonly');
+  if(!document.getElementById('owner-login')){const b=document.createElement('button');b.id='owner-login';b.type='button';b.textContent='🔑 Вхід для власника';b.onclick=()=>{document.body.classList.remove('readonly');b.remove();loginView();};document.body.appendChild(b);}
+  const paths=new Set(),add=v=>{if(typeof v==='string'&&v.startsWith('cloud:'))paths.add(v.slice(6))};
+  const covers=[];for(const x of state.items){if(typeof x.cover==='string'&&x.cover.startsWith('cloud:'))covers.push(x.cover.slice(6));add(x.cover);for(const r of x.records||[])for(const p of r.photos||[])add(p);}
+  await signPaths(covers);
+  page={type:'home',id:null};render();
+  const rest=[...paths].filter(p=>!photoLinks.has(p));
+  if(rest.length)signPaths(rest).then(()=>{if(!document.querySelector('.dialog'))try{render()}catch{}}).catch(()=>{});
+ }catch(e){console.warn('Відкритий перегляд недоступний:',e);loginView();}
+}
 async function signPaths(list){
  for(let i=0;i<list.length;i+=300){
   const chunk=list.slice(i,i+300);
@@ -737,7 +757,7 @@ function latestPlantStatusHTML(p){
 function render(){let a=document.getElementById('app');if(page.type==='home'&&!weatherBusy&&((gardenWeather&&Date.now()-weatherFetchedAt>55*60*1000)||(!gardenWeather&&Date.now()-weatherLastTry>3*60*1000))){Promise.resolve().then(()=>loadGardenWeather());}if(page.type==='home')a.innerHTML=navbar()+`${gardenWeatherHTML()}${homeWorkCalendarHTML()}`+tiles(null)+`<div class="actions actions-under-tiles"><button class="primary" onclick="addItem('plant')">＋ Рослина / група</button><button class="secondary" onclick="addItem('folder')">＋ Папка</button></div>`;else if(page.type==='folder'){let f=get(page.id);a.innerHTML=navbar()+`<div class="breadcrumb"><button onclick="go('home')">← Головна</button></div><div class="sectionhead"><h2>${esc(f.name)}</h2><button class="secondary" onclick="editItem('${f.id}')">Редагувати</button></div>`+tiles(f.id)+`<div class="actions actions-under-tiles"><button class="primary" onclick="addItem('plant','${f.id}')">＋ Рослина</button><button class="secondary" onclick="addItem('folder','${f.id}')">＋ Папка</button></div>`}else if(page.type==='plant'){let p=get(page.id);a.innerHTML=navbar()+`<div class="breadcrumb"><button onclick="go('${p.parent?'folder':'home'}','${p.parent||''}')">← Назад</button></div><div class="sectionhead"><h2>${esc(p.name)}</h2><span class="spacer"></span><button class="secondary" onclick="editItem('${p.id}')">Редагувати</button></div>${latestPlantStatusHTML(p)}<div class="analysis-actions">${p.assessmentDraft?.photos?.length?`<button class="primary" onclick="requestAssessment('${p.id}')">✨ Оцінити стан та динаміку</button>`:`<button class="primary" onclick="uploadAssessmentPhotos('${p.id}')">📷 Завантажити свіжі фото</button>`}</div><div class="detail-grid"><div class="panel"><div class="monthrow"><h2 style="margin:0;flex:1">Догляд · ${months[month]}</h2><select aria-label="Місяць" onchange="month=Number(this.value);render()">${months.map((m,i)=>`<option value="${i}" ${i===month?'selected':''}>${m}</option>`).join('')}</select></div>${taskHTML(p,month)}<div class="care-panel-actions"><button class="secondary" onclick="newTask('${p.id}',${month})">＋ Додати рекомендацію</button><button class="secondary" onclick="chat('${p.id}')">💬 ШІ-консультація</button></div><p class="subtle">Календар для Київщини: коригуйте роботи за погодою та фактичним станом рослини. Позначайте виконане й додавайте власні рекомендації.</p>${careSourcesHTML(p)}</div><div class="panel">${p.assessmentDraft?.photos?.length?`<div class="draft-note">Чернетка: ${p.assessmentDraft.photos.length} фото · ${esc(p.assessmentDraft.date)}. Фото ще не додані до історії. <button class="secondary" onclick="uploadAssessmentPhotos('${p.id}')">＋ Додати ще фото</button> <button class="secondary" onclick="saveAssessmentManually('${p.id}')">Зберегти зі статусом вручну</button></div>`:''}<h2>Історія спостережень</h2>${recordList(p)}</div></div>`}else if(page.type==='record'){let p=get(page.id),r=p.records.find(z=>z.id===page.record);a.innerHTML=navbar()+`<div class="breadcrumb"><button onclick="go('plant','${p.id}')">← ${esc(p.name)}</button></div><div class="sectionhead"><h2>${esc(r.date)}</h2><button class="secondary" onclick="editRecord('${p.id}','${r.id}')">Редагувати</button></div><div class="panel"><h2>Статус рослини</h2><div class="status">${esc(r.status||'Статус ще не додано.')}</div></div><div class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2>Фотографії (${r.photos.length})</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" type="button" onclick="refreshRecordFromCloud('${p.id}','${r.id}')">↻ Оновити фото</button><button class="primary" type="button" id="record-add-button" onclick="document.getElementById('record-add-files').click()">📷 Додати фото</button></div></div><input type="file" accept="image/*" multiple style="display:none" id="record-add-files" onchange="uploadPhotosNow(event,'${p.id}','${r.id}')"><p class="subtle">Після вибору фото зберігаються автоматично. До 8 фотографій на статус.</p><div id="photo-upload-feedback" class="notice" style="display:none" role="status"></div><div class="photos">${r.photos.map((s,i)=>`<img alt="Фотографія спостереження" src="${photoSrc(s)}" onclick="viewPhoto('${p.id}','${r.id}',${i})">`).join('')}</div></div>`}
  a.insertAdjacentHTML('beforeend','<footer class="garden-footer"><button type="button" class="garden-logout" onclick="logoutGarden()">Вийти</button></footer>');
 }
-function tiles(parent){let items=state.items.filter(x=>x.parent===parent);return `<div class="grid">${items.map(x=>`<article class="tile" data-cover-id="${x.id}" draggable="true" ondragstart="cardDragStart(event,'${x.id}')" ondragend="cardDragEnd(event)" ondragover="cardAllowDrop(event,'${x.id}')" ondragleave="cardLeaveDrop(event)" ondrop="cardDrop(event,'${x.id}')"><div class="thumb" onclick="go('${x.kind}','${x.id}')">${photo(x)}<button type="button" class="card-order-handle" title="Перетягнути картку" aria-label="Змінити місце картки ${esc(x.name)}" onpointerdown="beginCardPointerMove(event,'${x.id}')" onkeydown="handleCardMoveKey(event,'${x.id}')" onclick="event.preventDefault();event.stopPropagation()">⠿</button><button type="button" class="cover-plus" aria-label="Змінити обкладинку ${esc(x.name)}" title="Змінити обкладинку" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation();openCoverPicker('${x.id}')">+</button></div><h3 onclick="go('${x.kind}','${x.id}')">${esc(x.name)}</h3><small>${x.kind==='folder'?'Папка':(x.records?.length||0)+' спостережень'}</small><button class="iconbtn" aria-label="Редагувати" style="position:absolute;right:1px;bottom:0;font-size:17px" onclick="editItem('${x.id}')">⋯</button></article>`).join('')}</div>${items.length?'':'<div class="notice">Тут поки порожньо. Додайте рослину або папку.</div>'}<p class="subtle">Змінюйте порядок карток перетягуванням. На телефоні утримуйте значок ⠿ у кутку обкладинки та перетягніть картку в потрібний ряд. Для перенесення в папку скористайтеся редагуванням картки.</p>`}
+function tiles(parent){let items=state.items.filter(x=>x.parent===parent);return `<div class="grid">${items.map(x=>`<article class="tile" data-cover-id="${x.id}" draggable="true" ondragstart="cardDragStart(event,'${x.id}')" ondragend="cardDragEnd(event)" ondragover="cardAllowDrop(event,'${x.id}')" ondragleave="cardLeaveDrop(event)" ondrop="cardDrop(event,'${x.id}')"><div class="thumb" onclick="go('${x.kind}','${x.id}')">${photo(x)}<button type="button" class="card-order-handle" title="Перетягнути картку" aria-label="Змінити місце картки ${esc(x.name)}" onpointerdown="beginCardPointerMove(event,'${x.id}')" onkeydown="handleCardMoveKey(event,'${x.id}')" onclick="event.preventDefault();event.stopPropagation()">⠿</button><button type="button" class="cover-plus" aria-label="Змінити обкладинку ${esc(x.name)}" title="Змінити обкладинку" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation();openCoverPicker('${x.id}')">+</button></div><h3 onclick="go('${x.kind}','${x.id}')">${esc(x.name)}</h3><small>${x.kind==='folder'?'Папка':(x.records?.length||0)+' спостережень'}</small><button class="iconbtn" aria-label="Редагувати" style="position:absolute;right:1px;bottom:0;font-size:17px" onclick="editItem('${x.id}')">⋯</button></article>`).join('')}</div>${items.length?'':'<div class="notice">Тут поки порожньо. Додайте рослину або папку.</div>'}<p class="subtle edit-hint">Змінюйте порядок карток перетягуванням. На телефоні утримуйте значок ⠿ у кутку обкладинки та перетягніть картку в потрібний ряд. Для перенесення в папку скористайтеся редагуванням картки.</p>`}
 function go(type,id){page={type,id};render();scrollTo(0,0)}function dragStart(e,id){dragId=id;e.currentTarget.classList.add('dragging');e.dataTransfer.setData('text/plain',id)}function dragEnd(e){e.currentTarget.classList.remove('dragging');document.querySelectorAll('.drop').forEach(n=>n.classList.remove('drop'))}function allowDrop(e,id){if(get(id)?.kind==='folder'&&id!==dragId){e.preventDefault();e.currentTarget.classList.add('drop')}}function dropOn(e,id){e.preventDefault();e.currentTarget.classList.remove('drop');let from=get(dragId),to=get(id);if(from&&to?.kind==='folder'&&from.id!==to.id&&!isDescendant(to,from.id)){from.parent=to.id;save();render()}dragId=null}function isDescendant(node,ancestor){let cur=node;while(cur?.parent){if(cur.parent===ancestor)return true;cur=get(cur.parent)}return false}
 let touched=null;function startTouch(e,id){if(e.pointerType==='touch')touched={id,x:e.clientX,y:e.clientY,time:Date.now()}}function endTouch(e,id){if(!touched||touched.id!==id)return;const moved=Math.hypot(e.clientX-touched.x,e.clientY-touched.y);if(Date.now()-touched.time>550&&moved<30)editItem(id);touched=null}
 
@@ -797,7 +817,7 @@ function cardClearDrag(){
  dragId=null;
 }
 function cardDragStart(e,id){
- if(cardOrderBusy){e.preventDefault();return;}
+ if(cardOrderBusy||!account){e.preventDefault();return;}
  if(e.target?.closest?.('.cover-plus,.cover-credit,.card-order-handle,.iconbtn')){e.preventDefault();return;}
  dragId=id;
  e.currentTarget.classList.add('dragging');
@@ -1342,7 +1362,7 @@ async function refreshRecordFromCloud(id,rid,quiet=false){
 function openRecordFromCloud(id,rid){
  page={type:'record',id,record:rid};
  render();window.scrollTo(0,0);
- refreshRecordFromCloud(id,rid).catch(()=>{});
+ if(account)refreshRecordFromCloud(id,rid).catch(()=>{});
 }
 window.addEventListener('visibilitychange',()=>{
  if(document.visibilityState==='visible'&&account&&page.type==='record')
