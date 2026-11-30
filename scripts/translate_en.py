@@ -5,7 +5,8 @@
 через DeepL і записує i18n/en.json. Уже перекладене не перекладається вдруге.
 
 Ручні виправлення перекладу: i18n/en-overrides.json, формат
-{"український текст повністю": "English text"} — вони завжди мають пріоритет над DeepL.
+{"український текст повністю": "English text"} або {"ключ перекладу": "English text"}
+— вони завжди мають пріоритет над DeepL.
 
 Змінна середовища DEEPL_KEY — ключ DeepL API (безкоштовний ключ закінчується на ":fx").
 """
@@ -28,12 +29,25 @@ MAX_CHARS = 200_000  # запобіжник: не витратити місяч�
 
 # Виправлення типових скорочень після DeepL (лише цілі слова).
 FIXES = [
-    (r"\b([Cc])ivic initiative", lambda m: ("C" if m.group(1) == "C" else "c") + "ommunity initiative"),
     (r"\bOTG\b", "territorial community"),
     (r"\bOTH\b", "territorial community"),
     (r"\bKOVA\b", "Kyiv Regional Military Administration"),
     (r"\bKODA\b", "Kyiv Regional State Administration"),
     (r"\bFAP\b", "rural health post"),
+    (r"\b([Cc])ivic initiative", lambda m: ("C" if m.group(1) == "C" else "c") + "ommunity initiative"),
+    # Єдині назви по всьому сайту
+    (r"[“\"]?\b(?:12 Lines|12th Line|Line 12|12 Line)\b[”\"]?(?= team)", "Line 12"),
+    (r"\b12 Lines\b", "Line 12"),
+    (r"\bKolonshchina\b", "Kolonshchyna"),
+    (r"\bKolonshchyn(?:sky|skyi|ska)? (Lyceum|Starosta District)", r"Kolonshchyna \1"),
+    (r"\bKolonshchyna [Aa]dministrative [Dd]istrict", "Kolonshchyna Starosta District"),
+    (r"\b(?:the )?[Hh]igh [Ss]chool\b", "the lyceum"),
+    (r"\bGarbarov[eo]? Lake\b", "Harbarove Lake"),
+    (r"\b(?:Avenue|Alley) of Remembrance\b|\bMemorial (?:Walkway|Avenue)\b", "Memorial Alley"),
+    (r"\bfuture Avenue\b", "future Memorial Alley"),
+    (r"\b(?:Cultural|Culture) Center\b", "House of Culture"),
+    (r"\b(?:the )?[Mm]ayor of Makariv\b|\b(?:the )?Makariv (?:town mayor|village head|settlement head)\b|\bthe head of the Makariv settlement\b", "the head of the Makariv community"),
+    (r"\bMakariv (?:Town|Village|town|village) Council\b", "Makariv Settlement Council"),
 ]
 
 
@@ -156,6 +170,8 @@ def main():
         k = hk(s)
         if s in ovr and ovr[s]:
             new[k] = ovr[s]
+        elif k in ovr and ovr[k]:
+            new[k] = ovr[k]
         elif k in old:
             new[k] = old[k]
         else:

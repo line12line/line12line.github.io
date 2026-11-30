@@ -7,10 +7,9 @@
   var KEY = "lang";
   var qs = new URLSearchParams(location.search);
   var q = (qs.get("lang") || "").toLowerCase();
-  var lang = "uk";
-  try { lang = localStorage.getItem(KEY) || "uk"; } catch (e) {}
-  if (q === "en" || q === "uk" || q === "ua") { lang = q === "en" ? "en" : "uk"; try { localStorage.setItem(KEY, lang); } catch (e) {} }
-  var EN = lang === "en";
+  // Мова визначається лише посиланням: без ?lang=en сайт завжди українською.
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  var EN = q === "en";
 
   var UI_EN = {
     "12 лінія": "Line 12",
@@ -149,7 +148,6 @@
   }
 
   function setLang(l) {
-    try { localStorage.setItem(KEY, l); } catch (e) {}
     var u = new URL(location.href);
     if (l === "en") u.searchParams.set("lang", "en"); else u.searchParams.delete("lang");
     location.replace(u.toString());
