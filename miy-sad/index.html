@@ -231,7 +231,7 @@ header h1 a.brand-home:focus-visible{outline:3px solid #2e7857;outline-offset:4p
 #assessment-question-form[hidden]{display:none}
 #assessment-question-form{flex-wrap:wrap}
 #assessment-question-form input{flex:1 1 200px}
-body.readonly [onclick*="addItem("],body.readonly [onclick*="editItem("],body.readonly [onclick*="chat("],body.readonly [onclick*="uploadAssessmentPhotos("],body.readonly [onclick*="applyCoverChoice("],body.readonly [onclick*="requestAssessment("],body.readonly [onclick*="newTask("],body.readonly [onclick*="saveAssessmentManually("],body.readonly [onclick*="editRecord("],body.readonly [onclick*="refreshRecordFromCloud("],body.readonly [onclick*="logoutGarden("],body.readonly [onclick*="openCoverPicker("],body.readonly [onclick*="editTaskTypes("],body.readonly [onclick*="removeTask("],body.readonly [onchange*="uploadPhotosNow("],body.readonly [onchange*="toggleTask("],body.readonly .edit-hint,body.readonly .card-order-handle,body.readonly .cover-plus{display:none!important}
+body.readonly [onclick*="addItem("],body.readonly [onclick*="editItem("],body.readonly [onclick*="applyCoverChoice("],body.readonly [onclick*="requestAssessment("],body.readonly [onclick*="newTask("],body.readonly [onclick*="saveAssessmentManually("],body.readonly [onclick*="editRecord("],body.readonly [onclick*="refreshRecordFromCloud("],body.readonly [onclick*="logoutGarden("],body.readonly [onclick*="openCoverPicker("],body.readonly [onclick*="editTaskTypes("],body.readonly [onclick*="removeTask("],body.readonly [onchange*="uploadPhotosNow("],body.readonly [onchange*="toggleTask("],body.readonly .edit-hint,body.readonly .card-order-handle,body.readonly .cover-plus{display:none!important}
 #owner-login{position:fixed;right:14px;bottom:14px;z-index:50;background:#fff;border:1px solid #dce7df;border-radius:12px;padding:9px 13px;color:#265b44;font:inherit;font-size:14px;cursor:pointer;box-shadow:0 4px 16px #0001}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script></head><body><div class="app" id="app"></div><div id="overlay"></div><script>
 
@@ -501,6 +501,33 @@ async function enterGarden(user){
  if(rest.length)signPaths(rest).then(()=>{if(!document.querySelector('.overlay,.dialog'))try{render()}catch{}}).catch(e=>console.warn('Фонове підписування фото:',e));
 }
 const LINKS_KEY='miy-sad-signed-links';
+/* Відвідувачі без входу: фото й нові спостереження — у сад власника через захищені функції бази, ШІ — з денним лімітом. */
+function visitorId(){let v=null;try{v=localStorage.getItem('miy-sad-visitor')}catch{}if(!v){v=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());try{localStorage.setItem('miy-sad-visitor',v)}catch{}}return v}
+async function visitorUpload(file){
+ if(!file||!file.type.startsWith('image/'))throw Error('Потрібен файл зображення.');
+ const small=await compressPhoto(file,1600,0.8);
+ if(small.size>6*1024*1024)throw Error('Фото завелике навіть після стискання.');
+ const path=OWNER_UID+'/pub-'+crypto.randomUUID()+'.webp';
+ const {error}=await api.storage.from(BUCKET).upload(path,small,{contentType:small.type||'image/webp',upsert:false});
+ if(error)throw error;
+ try{const {data}=await api.storage.from(BUCKET).createSignedUrl(path,86400);if(data?.signedUrl)photoLinks.set(path,data.signedUrl);}catch{}
+ return 'cloud:'+path;
+}
+const OWNER_UID='253d4be1-3aa6-4b9d-be85-e87ce789593b';
+function visitorAddRecord(id){const p=get(id);overlay(`<h2>Нове спостереження</h2><p class="muted">${esc(p.name)}</p><form onsubmit="visitorCreateRecord(event,'${id}')"><label class="field">Дата<input required id="recdate" type="date" value="${new Date().toLocaleDateString('en-CA')}"></label><label class="field">Фото (до 8)<input id="recphotos" type="file" accept="image/*" multiple></label><label class="field">Коментар (необов'язково)<textarea id="recstatus" maxlength="3000" placeholder="Що ви помітили?"></textarea></label><div class="footer"><button type="button" class="secondary" onclick="closeDialog()">Скасувати</button><button class="primary">Додати</button></div></form><p class="subtle">Фото автоматично зменшуються перед завантаженням.</p>`)}
+async function visitorCreateRecord(e,id){
+ e.preventDefault();const form=e.target,files=[...document.getElementById('recphotos').files];
+ if(files.length>8){showPhotoError(form,Error('Не більше 8 фото.'));return;}
+ photoUploading(form,true);
+ try{
+  const photos=[];for(const f of files)photos.push(await visitorUpload(f));
+  const {data,error}=await api.rpc('public_add_record',{p_visitor:visitorId(),p_plant_id:id,p_date:document.getElementById('recdate').value,p_note:document.getElementById('recstatus').value,p_photos:photos});
+  if(error)throw error;
+  const p=get(id);p.records=p.records||[];p.records.push(data);if(!p.cover&&photos.length)p.cover=photos[0];
+  closeDialog();render();
+ }catch(err){showPhotoError(form,err);}
+ finally{if(document.contains(form))photoUploading(form,false);}
+}
 /* Відкритий перегляд без пароля: сад видно всім, редагування й ШІ — лише після входу власника. */
 async function enterPublic(){
  try{
@@ -1098,7 +1125,7 @@ async function commitCoverPreference(id,mode,path){
 }
 
 function recordList(p){return [...p.records].sort((a,b)=>b.date.localeCompare(a.date)).map(r=>`<div class="timeline-item" onclick="openRecordFromCloud('${p.id}','${r.id}')">${r.photos.length?`<img class="mini" src="${photoSrc(r.photos[r.coverIndex||0])}">`:'<div class="mini emptyimage">🌿</div>'}<div><strong>${esc(r.date)}</strong><span class="muted">${r.photos.length} фото · статус</span></div><span class="spacer"></span>›</div>`).join('')||'<p class="muted">Історія ще порожня. Додайте перше спостереження.</p>'}
-function uploadAssessmentPhotos(id){const p=get(id),draft=p.assessmentDraft;overlay(`<h2>Завантаження фото</h2><p class="muted">${esc(p.name)} · нове спостереження для оцінки динаміки</p><form onsubmit="stageAssessmentPhotos(event,'${id}')"><label class="field">Дата фотографування<input id="assessmentDate" type="date" required value="${draft?.date||new Date().toLocaleDateString('en-CA')}"></label><label class="field">Фото рослини (до 8 на спостереження)<input id="assessmentPhotos" type="file" accept="image/*" multiple required></label>${draft?.photos?.length?`<div class="draft-note">У чернетці вже є ${draft.photos.length} фото. Нові знімки буде додано до неї.</div>`:''}<p class="subtle">Оригінали фото завантажуються до приватного сховища Supabase.</p><div class="footer"><button class="secondary" type="button" onclick="closeDialog()">Скасувати</button><button class="primary">Додати фото</button></div></form>`)}
+function uploadAssessmentPhotos(id){if(!account)return visitorAddRecord(id);const p=get(id),draft=p.assessmentDraft;overlay(`<h2>Завантаження фото</h2><p class="muted">${esc(p.name)} · нове спостереження для оцінки динаміки</p><form onsubmit="stageAssessmentPhotos(event,'${id}')"><label class="field">Дата фотографування<input id="assessmentDate" type="date" required value="${draft?.date||new Date().toLocaleDateString('en-CA')}"></label><label class="field">Фото рослини (до 8 на спостереження)<input id="assessmentPhotos" type="file" accept="image/*" multiple required></label>${draft?.photos?.length?`<div class="draft-note">У чернетці вже є ${draft.photos.length} фото. Нові знімки буде додано до неї.</div>`:''}<p class="subtle">Оригінали фото завантажуються до приватного сховища Supabase.</p><div class="footer"><button class="secondary" type="button" onclick="closeDialog()">Скасувати</button><button class="primary">Додати фото</button></div></form>`)}
 async function stageAssessmentPhotos(e,id){
  e.preventDefault();
  const p=get(id),form=e.target,input=document.getElementById('assessmentPhotos'),files=[...input.files],date=document.getElementById('assessmentDate').value;
@@ -1282,6 +1309,13 @@ async function uploadPhotosNow(e,id,rid){
  const originals=controls.map(el=>el.textContent);
  input.disabled=true;controls.forEach(el=>{el.disabled=true;el.textContent='Завантажую…';});
  try{
+  if(!account){
+   if((record.photos||[]).length+files.length>8)throw Error('У цьому статусі вже '+(record.photos||[]).length+' із 8 фото.');
+   const paths=[];for(let i=0;i<files.length;i++){message('Завантажую фото '+(i+1)+' із '+files.length+'…');paths.push(await visitorUpload(files[i]));}
+   const {data:res,error:apErr}=await api.rpc('public_append_photos',{p_visitor:visitorId(),p_plant_id:id,p_record_id:rid,p_photos:paths});
+   if(apErr)throw apErr;
+   record.photos=res.photos;message('✓ Додано '+paths.length+' фото.');render();return;
+  }
   await writeChain;
   const {data:cloud,error:fetchErr}=await api.from('garden_state').select('data').eq('owner_id',account.id).single();
   if(fetchErr)throw fetchErr;
@@ -1509,6 +1543,11 @@ function chat(id){
   else log.scrollTop=log.scrollHeight;}
 }
 async function gardenAIRequest(body){
+ if(!account){
+  const hist=(state.chats[body.plantId||'general']||[]).slice(-6);
+  const r=await fetch(API_BASE+'/api/ai-public',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitor:visitorId(),plantId:body.plantId,message:body.message,history:hist})});
+  const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Помилка ШІ ('+r.status+').');return d;
+ }
  const session=await api.auth.getSession();
  const token=session?.data?.session?.access_token;
  if(!token)throw Error('Увійдіть до «Мій сад» повторно.');
