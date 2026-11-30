@@ -36,8 +36,9 @@ FIXES = [
     (r"\bFAP\b", "rural health post"),
     (r"\b([Cc])ivic initiative", lambda m: ("C" if m.group(1) == "C" else "c") + "ommunity initiative"),
     # Єдині назви по всьому сайту
-    (r"[“\"]?\b(?:12 Lines|12th Line|Line 12|12 Line)\b[”\"]?(?= team)", "Line 12"),
-    (r"\b12 Lines\b", "Line 12"),
+    # «12 лінія» — назва вулиці, тому «12th Line»
+    (r"\b(?:12 Lines|Line 12|12 Line|12th Lines)\b", "12th Line"),
+    (r"[“\"]12th Line[”\"](?= team)", "12th Line"),
     (r"\bKolonshchina\b", "Kolonshchyna"),
     (r"\bKolonshchyn(?:sky|skyi|ska)? (Lyceum|Starosta District)", r"Kolonshchyna \1"),
     (r"\bKolonshchyna [Aa]dministrative [Dd]istrict", "Kolonshchyna Starosta District"),
