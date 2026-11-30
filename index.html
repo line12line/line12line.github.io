@@ -179,7 +179,6 @@ header .sub{font-size:15px;line-height:1.45}
     <label>Що не так і що пропонуєте<span class="hint">Де саме, з якого часу, кого стосується, що могло б допомогти</span><textarea id="fText" required maxlength="3000"></textarea></label>
     <label>Ваше ім'я<input id="fName" maxlength="80" autocomplete="name"></label>
     <label>Телефон *<span class="hint">Обов'язкове поле. Бачать лише адміністратори сайту — щоб уточнити деталі</span><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="+380 __ ___ __ __"></label>
-    <label>Інший контакт<span class="hint">Необов'язково: Viber, Telegram або e-mail</span><input id="fContact" maxlength="120"></label>
     <label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" id="fHelp" style="width:22px;min-height:22px">Готовий(-а) долучитися до вирішення</label>
     <p class="hidden" id="fErr" style="color:var(--red);font-weight:700;margin:0"></p>
     <button class="btn" type="submit" id="fBtn" style="justify-self:start">Надіслати на розгляд</button>
@@ -419,11 +418,11 @@ $("#exitAdmin").addEventListener("click",exitAdmin);
 $("#navAdmin").addEventListener("click",e=>{if(adminMode){e.preventDefault();exitAdmin();scrollTo(0,0)}});
 
 /* submit form */
-function composed(d){return `Ініціатива для «${C.title}»\nТема: ${d.title}\nКатегорія: ${catName(d.cat)}\n\n${d.text}\n\nІм'я: ${d.name||"—"}\nТелефон: ${d.phone||"—"}\nКонтакт: ${d.contact||"—"}\nГотовий(-а) долучитися: ${d.help?"так":"ні"}`}
+function composed(d){return `Ініціатива для «${C.title}»\nТема: ${d.title}\nКатегорія: ${catName(d.cat)}\n\n${d.text}\n\nІм'я: ${d.name||"—"}\nТелефон: ${d.phone||"—"}\nГотовий(-а) долучитися: ${d.help?"так":"ні"}`}
 function renderMine(){if(!myItems.length){$("#mine").innerHTML="";return}
   $("#mine").innerHTML='<h3 style="font-size:18px;margin-bottom:10px">Ваші подані ініціативи</h3>'+myItems.slice().reverse().map(it=>{const r=(reviews[myId]||{})[it.k]||{};return `<div class="card" style="margin-bottom:10px"><strong>${esc(it.title)}</strong><span class="meta">${esc(new Date(it.at).toLocaleDateString("uk-UA"))} · ${esc(SUB[r.s]||SUB.new)}</span>${r.c?`<p>${esc(r.c)}</p>`:""}</div>`}).join("");}
 $("#form").addEventListener("submit",async e=>{e.preventDefault();
-  const d={title:$("#fTitle").value.trim(),cat:$("#fCat").value,text:$("#fText").value.trim(),name:$("#fName").value.trim(),phone:$("#fPhone").value.trim(),contact:$("#fContact").value.trim(),help:$("#fHelp").checked};
+  const d={title:$("#fTitle").value.trim(),cat:$("#fCat").value,text:$("#fText").value.trim(),name:$("#fName").value.trim(),phone:$("#fPhone").value.trim(),help:$("#fHelp").checked};
   const err=$("#fErr");if(!d.title||d.text.length<10){err.textContent="Вкажіть тему й опишіть ініціативу хоча б одним реченням.";err.classList.remove("hidden");return}{const n=d.phone.replace(/\D/g,"").length;if(n<10||n>13){err.textContent="Вкажіть номер телефону, щоб ми могли з вами зв'язатися.";err.classList.remove("hidden");$("#fPhone").focus();return}}
   err.classList.add("hidden");$("#fBtn").disabled=true;const done=$("#fDone");
   if(db&&myId){try{const it={...d,k:"i"+Date.now(),at:Date.now()};const next=[...myItems,it];
