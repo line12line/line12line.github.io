@@ -28,6 +28,7 @@ MAX_CHARS = 200_000  # запобіжник: не витратити місяч�
 
 # Виправлення типових скорочень після DeepL (лише цілі слова).
 FIXES = [
+    (r"\b([Cc])ivic initiative", lambda m: ("C" if m.group(1) == "C" else "c") + "ommunity initiative"),
     (r"\bOTG\b", "territorial community"),
     (r"\bOTH\b", "territorial community"),
     (r"\bKOVA\b", "Kyiv Regional Military Administration"),
