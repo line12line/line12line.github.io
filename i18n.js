@@ -40,7 +40,7 @@
     "Закрити": "Close",
     "Виконано": "Done",
     "В роботі": "In progress",
-    "Чекаємо рішення влади": "Awaiting authorities' decision",
+    "Чекаємо рішення влади": "Awaiting official decision",
     "Нове, готуємо": "New, in preparation",
     "Надійшла": "Received",
     "На розгляді": "Under review",
