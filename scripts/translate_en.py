@@ -46,7 +46,11 @@ FIXES = [
     (r"\b(?:Avenue|Alley) of Remembrance\b|\bMemorial (?:Walkway|Avenue)\b", "Memorial Alley"),
     (r"\bfuture Avenue\b", "future Memorial Alley"),
     (r"\b(?:Cultural|Culture) Center\b", "House of Culture"),
-    (r"\b(?:the )?[Mm]ayor of Makariv\b|\b(?:the )?Makariv (?:town mayor|village head|settlement head)\b|\bthe head of the Makariv settlement\b", "the head of the Makariv community"),
+    (r"\b(?:[Tt]he )?(?:[Mm]ayor of Makariv|Makariv (?:town mayor|village head|settlement head)|head of the Makariv settlement)\b",
+     lambda m: ("The" if m.group(0).startswith("The") else "the") + " head of the Makariv community"),
+    (r"\bamalgamated territorial community\b", "territorial community"),
+    (r"\bMaryanivka\b", "Marianivka"),
+    (r"(\d+(?:[.,]\d+)?) million hryvnias?\b", r"UAH \1 million"),
     (r"\bMakariv (?:Town|Village|town|village) Council\b", "Makariv Settlement Council"),
 ]
 
