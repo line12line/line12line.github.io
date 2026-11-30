@@ -154,7 +154,7 @@
   }
 
   var css = document.createElement("style");
-  css.textContent = "#langBtn{align-self:end;margin-left:auto;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;font-family:inherit;font-weight:800;font-size:14px;line-height:1;letter-spacing:.04em;padding:9px 14px;min-height:40px;min-width:52px;cursor:pointer}#langBtn:hover{background:rgba(255,255,255,.14)}#langBtn:focus-visible{outline:3px solid #fff;outline-offset:2px}";
+  css.textContent = "header .wrap{position:relative}header.band{padding-top:72px}#langBtn{position:absolute;left:0;top:-48px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;font-family:inherit;font-weight:800;font-size:14px;line-height:1;letter-spacing:.04em;padding:9px 14px;min-height:40px;min-width:52px;cursor:pointer}#langBtn:hover{background:rgba(255,255,255,.14)}#langBtn:focus-visible{outline:3px solid #fff;outline-offset:2px}@media(max-width:600px){header.band{padding-top:76px}#langBtn{top:-60px}}";
   document.head.appendChild(css);
 
   var ready = Promise.resolve();
@@ -172,7 +172,7 @@
       b.textContent = EN ? "UA" : "EN";
       b.setAttribute("aria-label", EN ? "Українська версія" : "English version");
       b.addEventListener("click", function () { setLang(EN ? "uk" : "en"); });
-      wrap.appendChild(b);
+      wrap.insertBefore(b, wrap.firstChild);
     }
     if (!EN) return;
     walk(document.body);
