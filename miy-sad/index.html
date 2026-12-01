@@ -410,7 +410,7 @@ async function addOriginal(file,opts={}){
  const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,12)||'jpg';
  let path=account.id+'/'+crypto.randomUUID()+'.'+ext,signedUrl=null;
  try{
-  const {data,error}=await api.storage.from(BUCKET).upload(path,file,{contentType:file.type||'application/octet-stream',upsert:false});
+  const {data,error}=await api.storage.from(BUCKET).upload(path,file,{contentType:file.type||'application/octet-stream',upsert:false,cacheControl:'31536000'});
   if(error)throw error;
   path=data?.path||path;
  }catch(firstError){
@@ -510,7 +510,7 @@ async function visitorUpload(file){
  const small=await compressPhoto(file,1600,0.8);
  if(small.size>6*1024*1024)throw Error('Фото завелике навіть після стискання.');
  const path=OWNER_UID+'/pub-'+crypto.randomUUID()+'.webp';
- const {error}=await api.storage.from(BUCKET).upload(path,small,{contentType:small.type||'image/webp',upsert:false});
+ const {error}=await api.storage.from(BUCKET).upload(path,small,{contentType:small.type||'image/webp',upsert:false,cacheControl:'31536000'});
  if(error)throw error;
  try{const {data}=await api.storage.from(BUCKET).createSignedUrl(path,86400);if(data?.signedUrl)photoLinks.set(path,data.signedUrl);}catch{}
  return 'cloud:'+path;
