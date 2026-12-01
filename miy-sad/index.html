@@ -239,7 +239,9 @@ const CLOUD_URL='https://pzeiqlvwhdnynejehwki.supabase.co',PUBLIC_KEY='sb_publis
 const API_BASE=/\.vercel\.app$/.test(location.hostname)?'':'https://miy-sad-kolonshchyna.vercel.app';
 let cloudStamp=null,baseItems=new Map(),baseChats={},baseRest='{}';
 let api=null,account=null,writeChain=Promise.resolve(),photoLinks=new Map(),loginMode='login',cloudMessage='☁️ Хмара';
-function photoSrc(v){return typeof v==='string'&&v.startsWith('cloud:')?(photoLinks.get(v.slice(6))||''):v||''}
+/* Фото віддаються напряму з публічного сховища: постійна адреса, кеш браузера й CDN, без підписування на старті. */
+function publicPhotoUrl(path){return CLOUD_URL+'/storage/v1/object/public/'+BUCKET+'/'+String(path).split('/').map(encodeURIComponent).join('/')}
+function photoSrc(v){return typeof v==='string'&&v.startsWith('cloud:')?publicPhotoUrl(v.slice(6)):v||''}
 /* Захист від перезапису між пристроями: зберігаємо лише якщо хмарна версія не змінилася; інакше зливаємо зміни по картках. */
 function restOf(v){const o={...(v||{})};delete o.items;delete o.chats;return JSON.stringify(o)}
 function setBase(data,stamp){cloudStamp=stamp||null;baseItems=new Map((data?.items||[]).map(x=>[x.id,JSON.stringify(x)]));baseChats=Object.fromEntries(Object.entries(data?.chats||{}).map(([k,v])=>[k,JSON.stringify(v)]));baseRest=restOf(data)}
@@ -546,6 +548,7 @@ async function enterPublic(){
  }catch(e){console.warn('Відкритий перегляд недоступний:',e);loginView();}
 }
 async function signPaths(list){
+ return; /* підписування більше не потрібне: сховище публічне */
  for(let i=0;i<list.length;i+=300){
   const chunk=list.slice(i,i+300);
   try{
