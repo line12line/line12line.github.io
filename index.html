@@ -312,8 +312,9 @@ const stOf=x=>ST[x.st]?x.st:"new";
 const catName=id=>(C.cats.find(c=>c.id===id)||{}).name||"Інше";
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.remove("hidden");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.add("hidden"),2200)}
 
+const fixCats=cs=>{if(!Array.isArray(cs))return cs;const ids=cs.map(c=>c.id).join(",");if(ids!=="c0,c3,c4,c5,c1,c2,c6")return cs;const o=["c0","c3","c6","c4","c5","c1","c2"];return o.map(id=>cs.find(c=>c.id===id))};
 async function freshContent(){try{const ref=db.doc("site/content");const s=ref.get?await ref.get():null;const d=clone(s&&typeof s.data==="function"?s.data():s);
-  if(d&&Array.isArray(d.items)&&Array.isArray(d.cats)){const b={...clone(DEF),...clone(d)};delete b.at;return b}}catch(x){}return clone(C)}
+  if(d&&Array.isArray(d.items)&&Array.isArray(d.cats)){const b={...clone(DEF),...clone(d)};delete b.at;b.cats=fixCats(b.cats);return b}}catch(x){}return clone(C)}
 async function saveContent(msg,fn){
   if(!db){toast("Немає зв'язку з базою");return false}
   try{let base=clone(C);if(fn){base=await freshContent();fn(base)}
@@ -558,12 +559,12 @@ function applyRole(){
   if(was!==isAdmin){renderAll();renderAdmins()}
   route();}
 
-renderAll();route();
+C.cats=fixCats(C.cats);renderAll();route();
 if(I18N.isEN())I18N.ready.then(()=>renderAll());
 (async()=>{try{db=await claude.use("db");user=await claude.use("user")}catch(x){}
   if(!db)return;
   db.doc("site/content").onSnapshot(s=>{const d=s&&s.data?clone(s.data()):null;
-    if(d&&Array.isArray(d.items)&&Array.isArray(d.cats)){C={...clone(DEF),...d};delete C.at;renderAll();if(editId&&!$("#edBody").contains(document.activeElement))renderIlist()}},()=>{});
+    if(d&&Array.isArray(d.items)&&Array.isArray(d.cats)){C={...clone(DEF),...d};delete C.at;C.cats=fixCats(C.cats);renderAll();if(editId&&!$("#edBody").contains(document.activeElement))renderIlist()}},()=>{});
   db.doc("site/photos").onSnapshot(s=>{const d=s&&s.data?clone(s.data()):null;if(d&&d.map&&typeof d.map==="object"){photos={...PH0,...d.map}}renderList();if(editId)renderEdPhoto()},()=>{});
   db.collection("votes").onSnapshot(q=>{const o={};(q.docs||[]).forEach(d=>{const v=clone(d.data());o[d.id]=(v&&v.m)||{}});votesAll=o;renderList();if(editId)renderVfix()},()=>{});
   db.doc("site/votefix").onSnapshot(s=>{const d=s&&s.data?clone(s.data()):null;voteFix=(d&&d.map)||{};renderList();if(editId)renderVfix()},()=>{});
