@@ -51,6 +51,8 @@
     "Інше": "Other",
     "Документ": "Document",
     "Що зроблено": "What has been done",
+    "Координатор проєкту:": "Project coordinator:",
+    "Координаторка проєкту:": "Project coordinator:",
     "Нічого не знайдено. Спробуйте інше слово або скиньте фільтр.": "Nothing found. Try another word or reset the filter.",
     "Голосування тимчасово недоступне. Оновіть сторінку": "Voting is temporarily unavailable. Please refresh the page",
     "Ваш голос враховано": "Your vote has been counted",

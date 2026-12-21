@@ -143,7 +143,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 header .sub{font-size:15px;line-height:1.45}
 .ctop{flex-wrap:wrap;row-gap:8px}.stsel{flex:none;max-width:100%}.ctop>.st{flex:none}
 .ph[data-ph*="shelter.jpg"] img{object-position:100% 50%}
-</style>
+.coord{margin:4px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}.coord strong{color:var(--ink)}#eCoordN:disabled{opacity:.5}</style>
 </head>
 <body>
 <header class="band"><div class="wrap">
@@ -210,6 +210,7 @@ header .sub{font-size:15px;line-height:1.45}
         <label>Що зроблено<span class="hint">Кожен пункт з нового рядка</span><textarea id="eNotes"></textarea></label>
         <div class="phedit"><span class="lbl" style="margin:0">Фото</span><div class="row" style="align-items:flex-start"><img id="ePhoto" class="hidden" alt="Фото ініціативи"><div class="row" style="flex-direction:column;align-items:flex-start;gap:8px"><label class="btn alt sm" id="ePhotoBtn" style="cursor:pointer">Додати фото<input type="file" accept="image/*" id="ePhotoFile" style="position:absolute;width:1px;height:1px;opacity:0"></label><button class="btn danger sm hidden" type="button" id="ePhotoDel">Прибрати фото</button><span class="hint" id="ePhotoNote">Одне фото на картку. Зберігається одразу.</span></div></div></div>
         <div class="vfix" id="vFix"><span class="lbl" style="margin:0">Голосування</span><span class="hint" id="vReal"></span><div class="row"><label>👍 Підтримую<input type="number" id="vU" min="0" step="1"></label><label>👎 Неактуальна<input type="number" id="vD" min="0" step="1"></label></div><div class="row"><button class="btn alt sm" type="button" id="vSave">Зберегти кількість голосів</button><button class="btn alt sm" type="button" id="vReset">Повернути справжні голоси</button></div><span class="hint">На випадок накруток: вкажіть, скільки голосів показувати. Зберігається одразу.</span></div>
+        <div class="row"><label style="flex:1 1 200px">Координатор проєкту<select id="eCoordR"><option value="">Без координатора</option><option value="m">Координатор</option><option value="f">Координаторка</option></select></label><label style="flex:2 1 260px">Ім'я та прізвище<input id="eCoordN" maxlength="80" placeholder="Наприклад: Олена Коваленко"></label></div>
         <label>Документи<span class="hint">Назва і посилання — в одному рядку або назва, а під нею посилання</span><textarea id="eDocs" style="min-height:80px"></textarea></label>
         <p class="hidden" id="eErr" style="color:var(--red);font-weight:700;margin:0"></p>
         <div class="row"><button class="btn" type="submit">Зберегти</button><button class="btn alt" type="button" id="eCancel">Скасувати</button><span style="flex:1"></span><button class="btn danger" type="button" id="eDel">Видалити</button></div>
@@ -249,7 +250,7 @@ header .sub{font-size:15px;line-height:1.45}
 <div class="toast hidden" id="toast" role="status"></div>
 <div class="lightbox hidden" id="lb" role="dialog" aria-label="Фото"><img id="lbImg" alt=""><button type="button" class="lbx" id="lbClose" aria-label="Закрити">×</button></div>
 
-<script src="i18n.js?v=8"></script>
+<script src="i18n.js?v=9"></script>
 <script>(function(){var r;var p=new Promise(function(x){r=x});window.__fbResolve=r;setTimeout(function(){r(null)},15000);window.claude={use:function(n){return p.then(function(m){return m?(m[n]||null):null})}};})();</script>
 <script type="module" src="fb.js"></script>
 <script>
@@ -369,7 +370,7 @@ function card(x){const k=stOf(x);
   const pu=phUrl(photos[x.id]);const ph=pu?`<button type="button" class="ph" data-ph="${esc(pu)}" aria-label="Відкрити фото: ${esc(x.title)}"><img src="${esc(pu)}" alt="" loading="lazy"></button>`:"";
   return `<article class="card" style="--c:${ST[k].c}"><div class="ctop">${badge}${voteHtml(x.id)}</div><h3>${esc(x.title)}</h3>${x.ask?`<p class="ask">${esc(x.ask)}</p>`:""}${ph}
   ${(x.notes||[]).length?`<div><div class="lbl">Що зроблено</div><ul class="notes">${x.notes.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}
-  ${docs?`<div class="docs">${docs}</div>`:""}${adm}</article>`;}
+  ${docs?`<div class="docs">${docs}</div>`:""}${x.coord&&x.coord.n&&(x.coord.r==="m"||x.coord.r==="f")?`<p class="coord"><span>${x.coord.r==="f"?"Координаторка проєкту:":"Координатор проєкту:"}</span> <strong>${esc(x.coord.n)}</strong></p>`:""}${adm}</article>`;}
 
 function renderList(){const C=I18N.view(getC(),adminMode);
   const n=counts();
@@ -456,7 +457,7 @@ function openEditor(id,draft){
   $("#eCat").innerHTML=C.cats.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
   $("#eSt").innerHTML=Object.keys(ST).map(s=>`<option value="${s}">${ST[s].t}</option>`).join("");
   $("#eTitle").value=x.title||"";$("#eCat").value=C.cats.some(c=>c.id===x.cat)?x.cat:(C.cats[0]||{}).id||"";$("#eSt").value=stOf(x);
-  renderEdPhoto();renderVfix();$("#eAsk").value=x.ask||"";$("#eNotes").value=(x.notes||[]).join("\n");$("#eDocs").value=(x.docs||[]).map(d=>d.t+" | "+d.u).join("\n");
+  renderEdPhoto();renderVfix();$("#eAsk").value=x.ask||"";$("#eNotes").value=(x.notes||[]).join("\n");$("#eDocs").value=(x.docs||[]).map(d=>d.t+" | "+d.u).join("\n");{const co=x.coord||{};$("#eCoordR").value=co.r==="m"||co.r==="f"?co.r:"";$("#eCoordN").value=co.n||"";$("#eCoordN").disabled=!$("#eCoordR").value;}
   $("#eDel").textContent="Видалити";$("#eDel").classList.toggle("hidden",!!draft);$("#vFix").classList.toggle("hidden",!!draft);delArm=false;
   renderIlist();$("#eTitle").focus({preventScroll:true});
   requestAnimationFrame(()=>{const h=$("#edHead");const y=h.getBoundingClientRect().top+scrollY-90;window.scrollTo({top:Math.max(0,y),behavior:"smooth"});h.classList.remove("flash");void h.offsetWidth;h.classList.add("flash")});
@@ -483,10 +484,11 @@ function parseDocs(txt){const out=[];let pend="";
 $("#editor").addEventListener("submit",async e=>{e.preventDefault();
   const title=$("#eTitle").value.trim();if(!title){$("#eErr").textContent="Вкажіть назву.";$("#eErr").classList.remove("hidden");return}
   const docs=parseDocs($("#eDocs").value);
-  const item={id:editId,title,cat:$("#eCat").value,st:$("#eSt").value,ask:$("#eAsk").value.trim(),notes:$("#eNotes").value.split("\n").map(s=>s.trim()).filter(Boolean),docs};
+  const item={id:editId,title,cat:$("#eCat").value,st:$("#eSt").value,ask:$("#eAsk").value.trim(),notes:$("#eNotes").value.split("\n").map(s=>s.trim()).filter(Boolean),docs};{const r=$("#eCoordR").value,n=$("#eCoordN").value.trim();if(r&&!n){$("#eErr").textContent="Вкажіть ім'я та прізвище координатора або оберіть «Без координатора».";$("#eErr").classList.remove("hidden");$("#eCoordN").focus();return}if(r)item.coord={r,n};}
   const i=C.items.findIndex(x=>x.id===editId);if(i>=0)C.items[i]=item;else C.items.push(item);
   $("#eErr").classList.add("hidden");$("#edHead").textContent="Редагування";$("#eDel").classList.remove("hidden");$("#vFix").classList.remove("hidden");
   renderList();renderIlist();await saveContent("Ініціативу збережено",c=>{const k=c.items.findIndex(x=>x.id===item.id);if(k>=0)c.items[k]=item;else c.items.push(item)});});
+$("#eCoordR").addEventListener("change",()=>{const on=!!$("#eCoordR").value;$("#eCoordN").disabled=!on;if(on)$("#eCoordN").focus()});
 $("#eDel").addEventListener("click",async()=>{if(!delArm){delArm=true;$("#eDel").textContent="Точно видалити? Натисніть ще раз";return}
   const did=editId;C.items=C.items.filter(x=>x.id!==did);editId=null;$("#edBody").classList.add("hidden");$("#edEmpty").classList.remove("hidden");renderList();renderIlist();await saveContent("Ініціативу видалено",c=>{c.items=c.items.filter(x=>x.id!==did)})});
 
