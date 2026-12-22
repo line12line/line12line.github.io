@@ -144,13 +144,13 @@ header .sub{font-size:15px;line-height:1.45}
 .ctop{flex-wrap:wrap;row-gap:8px}.stsel{flex:none;max-width:100%}.ctop>.st{flex:none}
 .ph[data-ph*="shelter.jpg"] img{object-position:100% 50%}
 .coord{margin:4px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}.coord strong{color:var(--ink)}#eCoordN:disabled{opacity:.5}
-/* рубрикатор: на широкому екрані — у шапці праворуч, під кнопкою; на вужчому — над списком (на телефоні — один рядок, що гортається вбік) */
+/* рубрикатор: на широкому екрані — у шапці праворуч, під кнопкою; на вужчому — над списком */
 .rubrics{margin-bottom:18px}
 #rubricsList{display:flex;flex-wrap:wrap;gap:6px}
-.rubrics a{flex:none;display:flex;gap:6px;align-items:center;min-height:38px;padding:4px 12px;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);font-weight:600;font-size:14px;line-height:1.25;text-decoration:none}
+.rubrics a{flex:0 1 auto;display:flex;gap:6px;align-items:center;min-height:38px;padding:4px 12px;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);font-weight:600;font-size:14px;line-height:1.25;text-decoration:none}
 .rubrics a small{flex:none;font-size:12px;color:var(--mute)}
 .rubrics a:focus-visible,.torub:focus-visible{outline:3px solid var(--red);outline-offset:1px}
-@media(max-width:600px){#rubricsList{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(5vw,16px));padding:3px max(5vw,16px)}#rubricsList::-webkit-scrollbar{display:none}}
+@media(max-width:600px){#rubricsList{gap:5px}.rubrics a{min-height:34px;padding:3px 9px;gap:5px;font-size:13px}}
 header .wrap:has(.rubrics){flex-wrap:nowrap}
 header .rubrics{flex:0 0 530px;margin:56px 0 0}
 header #rubricsList{display:block;columns:2;column-gap:22px}
