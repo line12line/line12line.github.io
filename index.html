@@ -144,20 +144,22 @@ header .sub{font-size:15px;line-height:1.45}
 .ctop{flex-wrap:wrap;row-gap:8px}.stsel{flex:none;max-width:100%}.ctop>.st{flex:none}
 .ph[data-ph*="shelter.jpg"] img{object-position:100% 50%}
 .coord{margin:4px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}.coord strong{color:var(--ink)}#eCoordN:disabled{opacity:.5}
-/* рубрикатор: на широкому екрані — у шапці праворуч, під кнопкою; на вужчому — над списком */
+/* рубрикатор: на широкому екрані — прозорий блок під кнопкою «Подати ініціативу», що рухається разом із нею праворуч від карток; на вужчому — над списком */
 .rubrics{margin-bottom:18px}
 #rubricsList{display:flex;flex-wrap:wrap;gap:6px}
 .rubrics a{flex:0 1 auto;display:flex;gap:6px;align-items:center;min-height:38px;padding:4px 12px;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);font-weight:600;font-size:14px;line-height:1.25;text-decoration:none}
 .rubrics a small{flex:none;font-size:12px;color:var(--mute)}
 .rubrics a:focus-visible,.torub:focus-visible{outline:3px solid var(--red);outline-offset:1px}
 @media(max-width:600px){#rubricsList{gap:5px}.rubrics a{min-height:34px;padding:3px 9px;gap:5px;font-size:13px}}
-header .wrap:has(.rubrics){flex-wrap:nowrap}
-header .rubrics{flex:0 0 530px;margin:56px 0 0}
-header #rubricsList{display:block;columns:2;column-gap:22px}
-header .rubrics a{break-inside:avoid;justify-content:space-between;min-height:30px;padding:4px 0;border:0;border-bottom:1px solid rgba(255,255,255,.28);border-radius:0;color:#fff}
-header .rubrics a small{color:inherit;opacity:.8}
-header .rubrics a:hover{border-bottom-color:#fff}
-header .rubrics a:focus-visible{outline-color:#fff}
+/* ширина — скільки лишається праворуч від карток (860px) з відступом 20px; --y — межа зеленої шапки: вище неї текст білий, нижче темний */
+header .rubrics{display:block;position:fixed;z-index:15;top:84px;right:max(16px,2vw);width:min(300px,calc(100vw - max(16px,2vw) - max(5vw,(100vw - 1240px)/2) - 880px));max-height:calc(100vh - 100px);overflow:auto;scrollbar-width:none;margin:0}
+header #rubricsList{display:block;background:linear-gradient(#fff var(--y,0px),var(--ink) var(--y,0px));-webkit-background-clip:text;background-clip:text}
+header .rubrics a{justify-content:space-between;min-height:28px;padding:3px 6px;border:0;border-radius:6px;color:transparent}
+header .rubrics a small{color:inherit}
+header .rubrics a:hover{color:var(--red)}
+header .rubrics a:focus-visible{outline-offset:-2px}
+body.in-admin header .rubrics{display:none}
+@media(min-width:1200px){.metro{max-width:860px}}
 .torub{position:fixed;right:12px;bottom:16px;z-index:8;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(15,20,40,.25)}</style>
 </head>
 <body>
@@ -408,15 +410,16 @@ function renderRubrics(groups){
   if(html!==rubricsHtml){rubricsHtml=html;$("#rubricsList").innerHTML=html}
   $("#rubrics").classList.toggle("hidden",!groups.length);
   if(catFromUrl)scrollToCat();
-  toggleToRub();
+  syncRubrics();
 }
 function scrollToCat(){let id="";try{id=decodeURIComponent(location.hash.slice(1))}catch(x){}
   const h=id.startsWith("cat-")&&document.getElementById(id);if(h)h.scrollIntoView()}
-/* кнопка «вгору до рубрик» з'являється, коли рубрики вже не видно */
-function toggleToRub(){const n=$("#rubrics");$("#toRub").classList.toggle("hidden",n.classList.contains("hidden")||n.getBoundingClientRect().bottom>0)}
-addEventListener("scroll",toggleToRub,{passive:true});addEventListener("resize",toggleToRub);
+/* кнопка «вгору до рубрик» з'являється, коли рубрики вже не видно; --y стежить за нижнім краєм шапки під рухомим блоком */
+function syncRubrics(){const n=$("#rubrics"),l=$("#rubricsList");$("#toRub").classList.toggle("hidden",n.classList.contains("hidden")||n.getBoundingClientRect().bottom>0);
+  l.style.setProperty("--y",Math.max(0,$("header").getBoundingClientRect().bottom-l.getBoundingClientRect().top)+"px")}
+addEventListener("scroll",syncRubrics,{passive:true});addEventListener("resize",syncRubrics);new ResizeObserver(syncRubrics).observe($("header"));
 const wideRub=matchMedia("(min-width:1200px)");
-function placeRubrics(){if(wideRub.matches)$("header .wrap").append($("#rubrics"));else $("#list").before($("#rubrics"));toggleToRub()}
+function placeRubrics(){if(wideRub.matches)$("header .wrap").append($("#rubrics"));else $("#list").before($("#rubrics"));syncRubrics()}
 wideRub.addEventListener("change",placeRubrics);placeRubrics();
 /* посилання на розділ відкрито ззовні: тримаємо розділ на місці, поки дані довантажуються, але не заважаємо людині гортати */
 ["wheel","touchstart","pointerdown","keydown"].forEach(t=>addEventListener(t,()=>{catFromUrl=false},{passive:true}));
@@ -446,7 +449,7 @@ const VIEWS=["initiatives","submit","admin","about","history","contacts"];
 function route(){let v=(location.hash||"#initiatives").slice(1);if(!VIEWS.includes(v)||(v==="admin"&&!isAdmin))v="initiatives";
   if(v==="admin"&&I18N.isEN()){I18N.set("uk");return}
   if(v==="admin"&&!adminMode){adminMode=true;try{sessionStorage.setItem("adm","1")}catch(x){}renderList();}
-  syncTop();
+  syncTop();document.body.classList.toggle("in-admin",v==="admin");
   VIEWS.forEach(n=>$("#v-"+n).classList.toggle("hidden",n!==v));
   $("#cta").toggleAttribute("aria-current",v==="submit");if(v==="submit")$("#cta").setAttribute("aria-current","page");
   document.querySelectorAll("nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
