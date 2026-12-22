@@ -47,6 +47,7 @@
     "Взято в роботу": "Accepted",
     "Відхилено": "Declined",
     "Усі категорії": "All categories",
+    "Розділи": "Sections",
     "Усі": "All",
     "Інше": "Other",
     "Документ": "Document",

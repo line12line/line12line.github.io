@@ -143,7 +143,20 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 header .sub{font-size:15px;line-height:1.45}
 .ctop{flex-wrap:wrap;row-gap:8px}.stsel{flex:none;max-width:100%}.ctop>.st{flex:none}
 .ph[data-ph*="shelter.jpg"] img{object-position:100% 50%}
-.coord{margin:4px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}.coord strong{color:var(--ink)}#eCoordN:disabled{opacity:.5}</style>
+.coord{margin:4px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}.coord strong{color:var(--ink)}#eCoordN:disabled{opacity:.5}
+/* рубрикатор: на широкому екрані — колонка, що лишається на місці під час прокручування; на вузькому — блок над списком */
+.ini{display:grid;gap:28px}
+.rubrics{background:var(--wheat);border-radius:16px;padding:16px}
+.rubrics h2{font-size:17px;padding:2px 12px 10px}
+.rubrics a{display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:44px;padding:8px 12px;border-radius:10px;color:var(--ink);font-weight:700;font-size:15px;line-height:1.3;text-decoration:none}
+.rubrics a+a{margin-top:2px}
+.rubrics a:hover{background:#fff}
+.rubrics a[aria-current]{background:var(--blue);color:#fff}
+.rubrics a small{flex:none;font:700 14px Manrope,sans-serif;opacity:.75}
+.rubrics a:focus-visible,.torub:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.torub{position:fixed;right:12px;bottom:16px;z-index:8;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 18px 8px 14px;border-radius:999px;border:2px solid #fff;background:var(--blue);color:#fff;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 6px 18px rgba(15,20,40,.3)}
+@media(min-width:960px){.ini{grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:start}.ini.solo{grid-template-columns:minmax(0,1fr)}.rubrics{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}.torub{display:none}}
+@media(max-width:959px){.rubrics a[aria-current]{background:none;color:var(--ink)}}</style>
 </head>
 <body>
 <header class="band"><div class="wrap">
@@ -161,8 +174,9 @@ header .sub{font-size:15px;line-height:1.45}
   <div class="band" style="padding-top:24px"><div class="wrap">
     <div class="tools hidden"><input class="search" id="q" type="search" placeholder="Пошук: озеро, освітлення, ліцей…" aria-label="Пошук ініціатив">
       <select id="catSel" aria-label="Категорія" style="flex:0 1 260px"></select></div>
-    <div id="list"></div>
+    <div class="ini" id="ini"><nav class="rubrics" id="rubrics" aria-labelledby="rubricsH"><h2 id="rubricsH">Розділи</h2><div id="rubricsList"></div></nav><div id="list"></div></div>
   </div></div>
+  <a href="#rubrics" class="torub hidden" id="toRub"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Розділи</span></a>
 </section>
 
 <section id="v-about" class="hidden"><div class="band"><div class="wrap prose"><h2>Про нас</h2><div id="aboutText"></div></div></div></section>
@@ -250,7 +264,7 @@ header .sub{font-size:15px;line-height:1.45}
 <div class="toast hidden" id="toast" role="status"></div>
 <div class="lightbox hidden" id="lb" role="dialog" aria-label="Фото"><img id="lbImg" alt=""><button type="button" class="lbx" id="lbClose" aria-label="Закрити">×</button></div>
 
-<script src="i18n.js?v=9"></script>
+<script src="i18n.js?v=10"></script>
 <script>(function(){var r;var p=new Promise(function(x){r=x});window.__fbResolve=r;setTimeout(function(){r(null)},15000);window.claude={use:function(n){return p.then(function(m){return m?(m[n]||null):null})}};})();</script>
 <script type="module" src="fb.js"></script>
 <script>
@@ -379,10 +393,32 @@ function renderList(){const C=I18N.view(getC(),adminMode);
   drawMetro();
   const q=$("#q").value.trim().toLowerCase(),c=$("#catSel").value;
   const hit=C.items.filter(x=>(filt==="all"||stOf(x)===filt)&&(c==="all"||x.cat===c)&&(!q||(x.title+" "+x.ask+" "+(x.notes||[]).join(" ")).toLowerCase().includes(q)));
-  const groups=[...C.cats,{id:"__none",name:"Інше"}].map(cat=>{const g=hit.filter(x=>cat.id==="__none"?!C.cats.some(k=>k.id===x.cat):x.cat===cat.id);
-    return g.length?`<h2 class="cat">${esc(cat.name)}<small>${g.length}</small></h2><div class="grid">${g.map(card).join("")}</div>`:""}).join("");
-  $("#list").innerHTML=groups||'<p class="empty">Нічого не знайдено. Спробуйте інше слово або скиньте фільтр.</p>';
+  const groups=[...C.cats,{id:"__none",name:"Інше"}].map(cat=>({id:"cat-"+cat.id,name:cat.name,items:hit.filter(x=>cat.id==="__none"?!C.cats.some(k=>k.id===x.cat):x.cat===cat.id)})).filter(g=>g.items.length);
+  $("#list").innerHTML=groups.map(g=>`<h2 class="cat" id="${esc(g.id)}">${esc(g.name)}<small>${g.items.length}</small></h2><div class="grid">${g.items.map(card).join("")}</div>`).join("")||'<p class="empty">Нічого не знайдено. Спробуйте інше слово або скиньте фільтр.</p>';
+  renderRubrics(groups);
 }
+
+/* рубрикатор: посилання на розділи списку */
+let rubricsHtml="",catFromUrl=location.hash.startsWith("#cat-");
+function renderRubrics(groups){
+  const html=groups.map(g=>`<a href="#${esc(encodeURIComponent(g.id))}" data-cat="${esc(g.id)}"><span>${esc(g.name)}</span><small>${g.items.length}</small></a>`).join("");
+  if(html!==rubricsHtml){rubricsHtml=html;$("#rubricsList").innerHTML=html}
+  $("#rubrics").classList.toggle("hidden",!groups.length);$("#ini").classList.toggle("solo",!groups.length);
+  if(catFromUrl)scrollToCat();
+  markRubric();
+}
+function scrollToCat(){let id="";try{id=decodeURIComponent(location.hash.slice(1))}catch(x){}
+  const h=id.startsWith("cat-")&&document.getElementById(id);if(h)h.scrollIntoView()}
+function markRubric(){const heads=[...document.querySelectorAll("#list .cat")];
+  const atEnd=innerHeight+scrollY>=document.documentElement.scrollHeight-2;
+  const cur=atEnd?heads[heads.length-1]:heads.filter(h=>h.getBoundingClientRect().top<=120).pop();
+  document.querySelectorAll("#rubricsList a").forEach(a=>{if(cur&&a.dataset.cat===cur.id)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
+  $("#toRub").classList.toggle("hidden",!heads.length||$("#rubrics").getBoundingClientRect().bottom>0)}
+let markQueued=false;
+function queueMark(){if(markQueued)return;markQueued=true;requestAnimationFrame(()=>{markQueued=false;markRubric()})}
+addEventListener("scroll",queueMark,{passive:true});addEventListener("resize",queueMark);
+/* посилання на розділ відкрито ззовні: тримаємо розділ на місці, поки дані довантажуються, але не заважаємо людині гортати */
+["wheel","touchstart","pointerdown","keydown"].forEach(t=>addEventListener(t,()=>{catFromUrl=false},{passive:true}));
 function renderAll(){renderTexts();renderList();if(isAdmin){renderIlist();renderCats();fillGeneral();renderInbox()}}
 
 $("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){filt=b.dataset.f;renderList()}});
@@ -412,12 +448,12 @@ function route(){let v=(location.hash||"#initiatives").slice(1);if(!VIEWS.includ
   syncTop();
   VIEWS.forEach(n=>$("#v-"+n).classList.toggle("hidden",n!==v));
   $("#cta").toggleAttribute("aria-current",v==="submit");if(v==="submit")$("#cta").setAttribute("aria-current","page");
-  document.querySelectorAll("nav a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  document.querySelectorAll("nav a:not([data-cat])").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   document.querySelectorAll("#menu a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(v!=="initiatives"&&v!==window.__lastView)scrollTo(0,0);window.__lastView=v;
   if(v==="initiatives")requestAnimationFrame(drawMetro);}
 
-addEventListener("hashchange",route);
+addEventListener("hashchange",()=>{const away=window.__lastView!=="initiatives";route();if(away)scrollToCat()});
 function syncTop(){const a=$("#navAdmin");a.textContent=adminMode?"Режим адміністратора · вийти":"Адмінпанель";a.classList.toggle("on",adminMode);a.setAttribute("href",adminMode?"#initiatives":"#admin")}
 function exitAdmin(){adminMode=false;try{sessionStorage.removeItem("adm")}catch(x){}syncTop();renderList();if(location.hash==="#admin")location.hash="#initiatives";}
 $("#exitAdmin").addEventListener("click",exitAdmin);
