@@ -144,19 +144,15 @@ header .sub{font-size:15px;line-height:1.45}
 .ctop{flex-wrap:wrap;row-gap:8px}.stsel{flex:none;max-width:100%}.ctop>.st{flex:none}
 .ph[data-ph*="shelter.jpg"] img{object-position:100% 50%}
 .coord{margin:4px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}.coord strong{color:var(--ink)}#eCoordN:disabled{opacity:.5}
-/* рубрикатор: на широкому екрані — колонка, що лишається на місці під час прокручування; на вузькому — блок над списком */
-.ini{display:grid;gap:28px}
-.rubrics{background:var(--wheat);border-radius:16px;padding:16px}
-.rubrics h2{font-size:17px;padding:2px 12px 10px}
-.rubrics a{display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:44px;padding:8px 12px;border-radius:10px;color:var(--ink);font-weight:700;font-size:15px;line-height:1.3;text-decoration:none}
-.rubrics a+a{margin-top:2px}
-.rubrics a:hover{background:#fff}
-.rubrics a[aria-current]{background:var(--blue);color:#fff}
-.rubrics a small{flex:none;font:700 14px Manrope,sans-serif;opacity:.75}
-.rubrics a:focus-visible,.torub:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.torub{position:fixed;right:12px;bottom:16px;z-index:8;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 18px 8px 14px;border-radius:999px;border:2px solid #fff;background:var(--blue);color:#fff;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 6px 18px rgba(15,20,40,.3)}
-@media(min-width:960px){.ini{grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:start}.ini.solo{grid-template-columns:minmax(0,1fr)}.rubrics{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}.torub{display:none}}
-@media(max-width:959px){.rubrics a[aria-current]{background:none;color:var(--ink)}}</style>
+/* рубрикатор: на вузькому екрані — один рядок, що гортається вбік; на широкому — вузька колонка, що лишається на місці під час прокручування */
+.ini{display:grid;gap:18px}
+#rubricsList{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(5vw,16px));padding:3px max(5vw,16px)}
+#rubricsList::-webkit-scrollbar{display:none}
+.rubrics a{flex:none;display:flex;gap:6px;align-items:center;min-height:38px;padding:4px 12px;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);font-weight:600;font-size:14px;line-height:1.25;text-decoration:none}
+.rubrics a small{flex:none;font-size:12px;color:var(--mute)}
+.rubrics a:focus-visible,.torub:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.torub{position:fixed;right:12px;bottom:16px;z-index:8;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(15,20,40,.25)}
+@media(min-width:960px){.ini{grid-template-columns:210px minmax(0,1fr);gap:28px;align-items:start}.ini.solo{grid-template-columns:minmax(0,1fr)}.rubrics{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}#rubricsList{display:block;margin:0;padding:3px}.rubrics a{min-height:0;padding:6px 10px;border:0;border-left:3px solid var(--line);border-radius:0;justify-content:space-between}.rubrics a:hover{color:var(--blue);border-left-color:var(--blue)}.rubrics a[aria-current]{color:var(--blue);border-left-color:var(--blue);font-weight:700}.torub{display:none}}</style>
 </head>
 <body>
 <header class="band"><div class="wrap">
@@ -174,9 +170,9 @@ header .sub{font-size:15px;line-height:1.45}
   <div class="band" style="padding-top:24px"><div class="wrap">
     <div class="tools hidden"><input class="search" id="q" type="search" placeholder="Пошук: озеро, освітлення, ліцей…" aria-label="Пошук ініціатив">
       <select id="catSel" aria-label="Категорія" style="flex:0 1 260px"></select></div>
-    <div class="ini" id="ini"><nav class="rubrics" id="rubrics" aria-labelledby="rubricsH"><h2 id="rubricsH">Розділи</h2><div id="rubricsList"></div></nav><div id="list"></div></div>
+    <div class="ini" id="ini"><nav class="rubrics" id="rubrics" aria-label="Розділи"><div id="rubricsList"></div></nav><div id="list"></div></div>
   </div></div>
-  <a href="#rubrics" class="torub hidden" id="toRub"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Розділи</span></a>
+  <a href="#rubrics" class="torub hidden" id="toRub" aria-label="Розділи"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </section>
 
 <section id="v-about" class="hidden"><div class="band"><div class="wrap prose"><h2>Про нас</h2><div id="aboutText"></div></div></div></section>
