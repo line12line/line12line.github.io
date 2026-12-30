@@ -1411,7 +1411,7 @@ function careSourcesHTML(p){
  const list=Array.isArray(p.careSources)?p.careSources.filter(s=>s&&typeof s.title==='string'&&typeof s.url==='string'&&/^https:\/\/[a-z0-9.-]+\//i.test(s.url)):[];
  if(!list.length)return '';
  return '<details class="care-sources"><summary>Фахові джерела рекомендацій ('+list.length+')</summary>'+
- '<p class="subtle">Календар орієнтований на Київщину. Терміни залежать від погоди, стану рослини та ґрунту. Препарати — тільки за потреби і з дотриманням чинної української реєстрації та етикетки.</p>'+
+ '<p class="subtle">Календар орієнтований на Київщину. Терміни залежать від погоди, стану рослини та ґрунту. Роботи з позначкою «Обов’язково» виконуйте за графіком, решту — за станом рослини. Усі препарати — з дотриманням чинної української реєстрації та етикетки.</p>'+
  '<ul>'+list.map(s=>'<li><a target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+esc(s.title)+'</a></li>').join('')+'</ul>'+
  '</details>';
 }
