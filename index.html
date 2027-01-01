@@ -459,7 +459,11 @@ function route(){let v=(location.hash||"#initiatives").slice(1);if(!VIEWS.includ
   if(v==="initiatives")requestAnimationFrame(drawMetro);}
 
 addEventListener("hashchange",()=>{const away=window.__lastView!=="initiatives";route();if(away)scrollToCat()});
-function syncTop(){const a=$("#navAdmin");a.textContent=adminMode?"Режим адміністратора · вийти":"Адмінпанель";a.classList.toggle("on",adminMode);a.setAttribute("href",adminMode?"#initiatives":"#admin")}
+/* після входу адміністратора червона кнопка веде в дашборд; для решти відвідувачів — «Подати ініціативу» */
+const CTA0=$("#cta").innerHTML;
+function syncCta(){const d=isAdmin&&!I18N.isEN(),a=$("#cta");if((a.dataset.dash==="1")===d)return;a.dataset.dash=d?"1":"";a.setAttribute("href",d?"dashboard/":"#submit");
+  a.innerHTML=d?'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5v14M12 5v9M19 5v11" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>Дашборд':CTA0}
+function syncTop(){syncCta();const a=$("#navAdmin");a.textContent=adminMode?"Режим адміністратора · вийти":"Адмінпанель";a.classList.toggle("on",adminMode);a.setAttribute("href",adminMode?"#initiatives":"#admin")}
 function exitAdmin(){adminMode=false;try{sessionStorage.removeItem("adm")}catch(x){}syncTop();renderList();if(location.hash==="#admin")location.hash="#initiatives";}
 $("#exitAdmin").addEventListener("click",exitAdmin);
 $("#navAdmin").addEventListener("click",e=>{if(adminMode){e.preventDefault();exitAdmin();scrollTo(0,0)}});

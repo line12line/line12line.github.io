@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<title>12 лінія: дашборд</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#27672d">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Дашборд"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101a13);--ink:light-dark(#17211a,#eef3ec);--dim:light-dark(#5a665d,#a5b3a8);--line:light-dark(#dfe5de,#2b3a2f);--card:light-dark(#f5f7f4,#18251c);--sand:light-dark(#f3e8d0,#2a2618);--green:light-dark(#2f7a35,#6cc274);--coral:#ff6b52;
+--idea:light-dark(#566379,#9aa4b6);--todo:light-dark(#6b7588,#9aa4b6);--doing:light-dark(#e07f0a,#f09a33);--wait:light-dark(#2150cf,#7ea0ff);--done:light-dark(#2f8a36,#5dba66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.2;margin:0}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.b{min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-weight:700}
+.go{background:var(--coral);border-color:var(--coral);color:#2b0a03}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body.locked>:not(#gate):not(#toast){display:none!important}body:not(.locked)>#gate{display:none}
+</style></head><body class="locked">
+<style>
+#gate{min-height:100vh;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;background:#27672d linear-gradient(150deg,#35803b,#1f5226);color:#fff}
+#gate img{width:104px;height:104px;border-radius:24px}#gate p{max-width:34ch;margin:0;font-size:17px;overflow-wrap:anywhere}#gate a,#gate .ln{color:#fff;background:none;border:0;text-decoration:underline;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<section id="gate"><img src="icons/icon.svg" alt=""><h1>12 лінія: дашборд</h1><p id="gMsg">Перевіряю вхід…</p><button class="b go" id="gIn" hidden>Увійти через Google</button><button class="ln" id="gOut" hidden>Увійти з іншою поштою</button><a href="../">На сайт «12 лінія»</a></section>
+<style>
+header{background:#27672d linear-gradient(120deg,#35803b,#1f5226);color:#fff;padding-block:24px}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+h1{font-size:clamp(25px,5vw,36px)}.hb{display:flex;gap:8px;flex-wrap:wrap}#mine{background:#fff;color:#1f5226;border-color:#fff}#mine[aria-pressed=true]{background:#1a431f;color:#fff}
+#scale{flex:1 0 100%;display:flex;gap:4px;margin-top:4px}#scale button{flex:var(--n) 1 0;min-width:112px;border:3px solid transparent;background:var(--c);color:#fff;padding:7px 7px;min-height:58px;text-align:left;font-size:13.5px;font-weight:700;line-height:1.2}
+#scale button:first-child{border-radius:16px 6px 6px 16px}#scale button:last-child{border-radius:6px 16px 16px 6px}#scale b{display:block;font:700 21px/1.15 Unbounded,sans-serif}#scale [aria-pressed=true]{border-color:#fff}
+.sand{background:var(--sand);padding-block:18px}
+#sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#sum button{border:2px solid transparent;border-radius:14px;background:var(--bg);padding:10px 8px;text-align:left;line-height:1.25;font-size:14px;font-weight:600}
+#sum b{display:block;font:700 26px/1.1 Unbounded,sans-serif;color:var(--c)}
+#sum button[aria-pressed=true]{border-color:var(--c)}
+@media(max-width:600px){#sum{grid-template-columns:1fr 1fr}}
+</style>
+<header><div class="in"><h1>12 лінія: дашборд</h1><div class="hb"><button class="b" id="mine" aria-pressed="false">Мої завдання</button><button class="b go" id="newT">Нове завдання</button><button class="b go" id="newP" hidden>Новий проєкт</button></div>
+<div id="scale" role="group" aria-label="Кількість завдань"></div></div></header>
+<div class="sand"><div class="in" id="sum"></div></div>
+<style>
+#bar{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px;padding-block:18px 4px}
+.tabs{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}
+.tabs button{border:0;background:none;border-radius:99px;min-height:40px;padding:0 18px;font-weight:700}
+.tabs [aria-pressed=true]{background:var(--green);color:var(--bg)}
+@media(max-width:680px){#bar{grid-template-columns:1fr 1fr}.tabs{grid-column:1/-1}.tabs button{flex:1}}
+</style>
+<div class="in" id="bar"><div class="tabs"><button id="tabT">Завдання</button><button id="tabP">Проєкти</button></div>
+<input id="q" type="search" placeholder="Пошук" aria-label="Пошук"><select id="who" aria-label="Людина"></select></div>
+<style>
+main{padding-block:14px 40px}footer{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;color:var(--dim);padding-block:0 90px;overflow-wrap:anywhere}footer button,footer a{border:0;background:none;color:var(--ink);text-decoration:underline;font-weight:700;min-height:44px;padding:0;display:inline-flex;align-items:center}
+h2{font-size:21px;margin:26px 0 10px}h2 small{font:500 15px Manrope;color:var(--dim);margin-left:6px}
+.p{display:grid;gap:6px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.p strong{font-size:17px;line-height:1.35;font-weight:700}.p:hover{border-color:var(--green)}
+.m{grid-column:1/-1;font-size:14px;color:var(--dim)}.m b{color:var(--c);font-weight:700}
+.late{color:light-dark(#b9270f,#ff8a75);font-weight:700}
+a.b{display:inline-flex;align-items:center;text-decoration:none;color:inherit}.top{display:flex;justify-content:space-between;gap:10px;margin:6px 0 16px}
+#det h2{font-size:clamp(21px,4vw,29px);margin:0 0 8px}.goal{max-width:68ch;margin:0 0 12px;color:var(--dim)}
+.big{margin-bottom:16px}.big .m{font-size:16px}
+.add{display:flex;gap:8px;margin-bottom:8px}.add input{flex:1}
+.pl{display:block;max-width:100%;border:0;background:var(--sand);border-radius:8px;padding:5px 9px;margin:0 0 9px;min-height:32px;font-size:14px;line-height:1.3;text-align:left}
+#more{width:100%;font-size:14px}
+#jump{display:flex;gap:6px;overflow-x:auto;padding:8px 0}#jump button{flex:1 0 auto;min-height:44px;border:1px solid var(--line);border-radius:99px;background:var(--bg);padding:4px 13px;font-size:14px;font-weight:600}#jump b{color:var(--c)}@media(min-width:760px){#jump{display:none}}
+#board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:6px 0 14px;align-items:stretch}
+@media(max-width:759px){#board{grid-template-columns:repeat(3,min(78vw,290px));overflow-x:auto;scroll-snap-type:x proximity}#board section{scroll-snap-align:center}}
+#board section{background:var(--card);border-top:5px solid var(--c);border-radius:14px;padding:12px 10px;min-height:190px}#board section.over{outline:3px dashed var(--c)}
+#board h3{font-size:15px;margin:0 4px 10px}#board h3 small{font:600 14px Manrope,sans-serif;color:var(--dim)}#board section>p{color:var(--dim);font-size:14px;margin:4px}
+#board article{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px 10px;margin-bottom:8px}
+.tt{display:block;width:100%;border:0;background:none;text-align:left;padding:4px 0 8px;min-height:44px;font-weight:600;line-height:1.35}.iam{margin:0 0 6px}.iam button{border:0;background:none;text-decoration:underline;font-weight:700;min-height:44px}.tt i{font-style:normal}.tt small span{color:var(--dim)}.tt small{display:block;color:var(--ink);font-size:14px;font-weight:500;margin-top:3px}
+#board article div{display:flex;gap:6px}#board article div button{min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:14px;font-weight:700;padding:4px 8px}#board .nx{flex:1;color:var(--c)}
+.empty{padding:36px 0;color:var(--dim);max-width:52ch}
+</style>
+<main class="in" id="out"></main>
+<footer class="in"><span id="iam"></span> <button id="chg">Змінити ім’я</button> <button id="exit">Вийти</button> <a href="../">На сайт</a></footer>
+<style>
+dialog{border:0;border-radius:20px;padding:20px;width:min(520px,calc(100vw - 24px));background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}
+dialog form{display:grid;gap:12px}dialog h3{font-size:19px}label{display:grid;gap:4px;font-weight:600;font-size:15px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.act{display:flex;gap:8px;flex-wrap:wrap}.act .del{margin-right:auto}
+#toast{position:fixed;inset:auto 12px 16px;margin:auto;width:fit-content;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 18px;z-index:9}
+#toast button{border:0;background:none;text-decoration:underline;font-weight:700;min-height:32px}
+</style>
+<dialog id="dT"><form id="fT"><h3 id="tH">Завдання</h3>
+<label>Заголовок<textarea id="tTitle" rows="3" required maxlength="400"></textarea></label>
+<div class="two"><label>Стан<select id="tState"></select></label><label>Дата виконання<input id="tDue" type="date"></label></div>
+<label>Проєкт<select id="tProj"></select></label>
+<label>Відповідальний<input id="tWho" list="people" maxlength="80"></label>
+<label>Нотатка<textarea id="tNote" rows="2" maxlength="2000"></textarea></label>
+<div class="act"><button type="button" class="b del" id="tDel">Видалити</button><button type="button" class="b" data-close>Скасувати</button><button class="b go">Зберегти</button></div></form></dialog>
+<dialog id="dP"><form id="fP"><h3>Проєкт</h3>
+<label>Назва<textarea id="pTitle" rows="2" required maxlength="300"></textarea></label>
+<div class="two"><label>Напрям<input id="pArea" list="areas" required maxlength="80"></label><label>Статус<select id="pStatus"></select></label></div>
+<label>Координатори<input id="pLead" maxlength="200"></label>
+<label>Мета або опис<textarea id="pGoal" rows="3" maxlength="2000"></textarea></label>
+<div class="act"><button type="button" class="b del" id="pDel">Видалити</button><button type="button" class="b" data-close>Скасувати</button><button class="b go">Зберегти</button></div></form></dialog>
+<dialog id="dM"><form id="fM"><h3>Ваше ім’я</h3><p style="margin:0">За цим ім’ям кнопка «Мої завдання» відбирає ваші завдання. Воно має збігатися з іменем у полі «Відповідальний».</p><label>Ім’я та прізвище<input id="mName" list="people" required maxlength="80"></label><div class="act"><button type="button" class="b" data-close>Скасувати</button><button class="b go">Зберегти</button></div></form></dialog>
+<datalist id="people"></datalist><datalist id="areas"></datalist>
+<div id="toast" role="status" hidden><span></span><button hidden>Повернути</button></div>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const PS={new:['Нове, готуємо','todo'],wait:['Чекаємо рішення влади','wait'],work:['В роботі','doing'],done:['Виконано','done']};
+const TS={idea:'Заплановано',doing:'В роботі',done:'Зроблено'},SK=Object.keys(TS),ord=['doing','idea','done'],dn=l=>l.filter(t=>t.state==='done').length;
+const opts=(o,v)=>Object.entries(o).map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${Array.isArray(n)?n[0]:n}</option>`).join('');
+const names=s=>String(s||'').split(/,|;|\sта\s/).map(x=>x.replace(/\(.*?\)/g,'').trim()).filter(Boolean);
+let db=null,P=[],T=[],SP=[],OP=[],HP=[],acc=null,gotS=false,gotP=false,gotT=false,msg='',st='',who='',q='',edit=null,me='',onlyLate=false,late=false;
+$('tState').innerHTML=opts(TS);$('pStatus').innerHTML=opts(PS);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const day=s=>{const a=String(s).split('-').map(Number);return new Date(a[0],a[1]-1,a[2]).toLocaleDateString('uk-UA',{day:'numeric',month:'short',year:a[0]===new Date().getFullYear()?undefined:'numeric'})};
+const by=(a,b)=>ord.indexOf(a.state)-ord.indexOf(b.state)||(a.due||'9').localeCompare(b.due||'9')||(b.doneAt||0)-(a.doneAt||0)||(a.order||0)-(b.order||0);
+const mine=id=>T.filter(t=>t.project===id).sort(by);
+const isLate=t=>t.due&&t.state!=='done'&&t.due<today();
+const hit=(...a)=>!q||a.join(' ').toLowerCase().includes(q.toLowerCase());
+const cur=()=>location.hash.startsWith('#p-')?P.find(p=>p.id===location.hash.slice(3)):null;
+const proj=t=>P.find(p=>p.id===t.project);
+let pos={},drag='';
+const jump=k=>{const B=$('board'),x=B?.querySelector(`[data-c="${k}"]`);if(x){B.scrollLeft=x.offsetLeft-B.offsetLeft-(B.clientWidth-x.offsetWidth)/2;pos.x=B.scrollLeft}};
+const board=(l,all)=>`<div id="jump">${SK.map(k=>`<button data-j="${k}" style="--c:var(--${k})">${TS[k]}</button>`).join('')}</div><div id="board" tabindex="0" aria-label="Дошка завдань">${SK.map(k=>{const x=l.filter(t=>t.state===k),n=all&&k==='done'&&!q?5:1e9;return `<section data-c="${k}" style="--c:var(--${k})"><h3>${TS[k]} <small>${x.length}</small></h3>${x.slice(0,more?1e9:n).map(t=>card(t,all)).join('')||'<p>Порожньо</p>'}${x.length>n?`<button class="b" id="more">${more?'Згорнути':'Показати ще '+(x.length-n)}</button>`:''}</section>`}).join('')}</div>`;
+let more=false;
+const place=(id,l)=>{const B=$('board');if(pos.id===id)B.scrollLeft=pos.x;else{pos={id,x:0};const f=ord.find(k=>l.some(t=>t.state===k));f&&jump(f)}B.onscroll=()=>pos.x=B.scrollLeft};
+const card=(t,all)=>{const p=all&&proj(t),i=SK.indexOf(t.state);return `<article draggable="true" data-d="${E(t.id)}"><button class="tt" data-t="${E(t.id)}">${E(t.title)}<small><span>Відповідальний:</span> ${E(t.who)||'не призначено'}</small><small><span>Дата виконання:</span> <i class="${isLate(t)?'late':''}">${t.due?E(day(t.due))+(isLate(t)?', прострочено':''):'не вказано'}</i></small></button>${p?`<button class="pl" data-p="${E(p.id)}">${E(p.title)}</button>`:''}<div>${i>0?`<button data-mv="${E(t.id)}" data-to="${SK[i-1]}" aria-label="Назад: ${TS[SK[i-1]]}">←</button>`:''}${i<2?`<button class="nx" data-mv="${E(t.id)}" data-to="${SK[i+1]}" style="--c:var(--${SK[i+1]})">${TS[SK[i+1]]} →</button>`:''}</div></article>`};
+function render(force){
+ if(!force&&$('out').contains(document.activeElement)&&/INPUT|SELECT/.test(document.activeElement.tagName)){late=true;return}late=false;
+ const ready=gotP&&gotT&&gotS,c=cur(),tasksView=!c&&location.hash!=='#projects';
+ const ppl=[...new Set([...P.flatMap(p=>names(p.lead)),...T.flatMap(t=>names(t.who)),...HP.map(h=>h.name).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,'uk'));
+ $('people').innerHTML=ppl.map(x=>`<option value="${E(x)}">`).join('');$('areas').innerHTML=[...new Set(P.map(p=>p.area))].map(x=>`<option value="${E(x)}">`).join('');
+ if(document.activeElement!==$('who'))$('who').innerHTML='<option value="">Усі люди</option>'+[...new Set([...ppl,who])].filter(Boolean).map(x=>`<option${x===who?' selected':''}>${E(x)}</option>`).join('');
+ $('sum').innerHTML=Object.entries(PS).map(([k,[n,col]])=>`<button data-s="${k}" aria-pressed="${st===k}" style="--c:var(--${col})"><b>${ready?P.filter(p=>p.status===k).length:'–'}</b>${n}</button>`).join('');
+ $('tabP').setAttribute('aria-pressed',!tasksView);$('tabT').setAttribute('aria-pressed',tasksView);$('bar').hidden=!!c;$('sum').parentElement.hidden=!!c||tasksView;$('newP').hidden=!!c||tasksView;$('newT').hidden=!$('newP').hidden;
+ if(!ready){$('out').innerHTML=`<p class="empty">${E(msg||'Завантажую…')}</p>`;return}
+ const sc=who?T.filter(t=>names(t.who).includes(who)):T,open=sc.filter(t=>t.state!=='done'&&!isLate(t));
+ $('mine').setAttribute('aria-pressed',!!me&&who===me&&tasksView);
+ $('scale').innerHTML=[['idea','Заплановано','#52627c',open.filter(t=>t.state==='idea').length],['doing','В роботі','#b55c00',open.filter(t=>t.state==='doing').length],['late','Прострочено','#b3261e',sc.filter(isLate).length]].map(([k,n,c,x])=>`<button data-sc="${k}" ${k==='late'?`aria-pressed="${onlyLate}"`:''} style="--c:${c};--n:${x||.01}"><b>${x}</b>${n}</button>`).join('');
+ if(c){const l=mine(c.id),S=PS[c.status]||PS.new;
+  $('out').innerHTML=`<div id="det"><div class="top"><button class="b" id="back">← Назад</button>${c.site?'<a class="b" href="../#admin">Змінити на сайті</a>':'<button class="b" id="editP">Змінити</button>'}</div><h2>${E(c.title)}</h2><p class="goal">${E(c.goal)}</p>
+  <div class="big"><div class="m"><b style="--c:var(--${S[1]})">${S[0]}</b>${c.lead?' · '+E(c.lead):''}</div></div>
+  ${board(l)}</div>`;place(c.id,l);return}
+
+ if(tasksView){const l=T.filter(t=>{const p=proj(t);return (!onlyLate||isLate(t))&&(!who||names(t.who).includes(who))&&hit(t.title,t.who,t.note,p?.title)}).sort(by);
+  $('out').innerHTML=(who&&!l.length&&!q?`<p class="empty">${onlyLate?'Прострочених завдань немає.':'Тут з’являться завдання, у яких відповідальний – '+E(who)+'. Відкрийте завдання й призначте відповідального.'}</p>`:'')+board(l,true);place('*',l);return}
+ pos={};
+ const l=P.filter(p=>(!st||p.status===st)&&(!who||names(p.lead).includes(who)||mine(p.id).some(t=>names(t.who).includes(who)))&&hit(p.title,p.goal,p.lead,p.area,...mine(p.id).map(t=>t.title)));
+ const A=[...new Set([...l].sort((a,b)=>(a.order||0)-(b.order||0)).map(p=>p.area))];
+ $('out').innerHTML=A.map(a=>{const x=l.filter(p=>p.area===a).sort((a,b)=>(a.order||0)-(b.order||0));return `<h2>${E(a)}<small>${x.length}</small></h2>`+x.map(p=>{const t=mine(p.id),S=PS[p.status]||PS.new,n=t.find(t=>t.state!=='done'),L=t.filter(isLate).length;return `<button class="p" data-p="${E(p.id)}"><strong>${E(p.title)}</strong><span class="m"><b style="--c:var(--${S[1]})">${S[0]}</b> · зроблено ${dn(t)} з ${t.length}${L?` · <span class="late">прострочено: ${L}</span>`:''}${n?`<br>Далі: ${E(n.title)}`:''}</span></button>`}).join('')}).join('')||`<p class="empty">${P.length?'За цим фільтром нічого не знайдено.':'Проєктів ще немає. Натисніть «Новий проєкт», щоб почати.'}</p>`;
+}
+let timer;function toast(s,undo){clearTimeout(timer);const t=$('toast');t.hidden=false;t.firstChild.textContent=s;t.lastChild.hidden=!undo;t.lastChild.onclick=()=>{t.hidden=true;undo&&undo()};timer=setTimeout(()=>t.hidden=true,undo?9000:5000)}
+async function save(f){if(!db){toast('Немає з’єднання з базою');return false}try{await f();return true}catch(e){toast('Не збережено. Перевірте зв’язок і право редагування');return false}}
+const nid=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const strip=o=>{const{id,...r}=o;return r};
+async function setState(id,s){const t=T.find(t=>t.id===id);if(!t||t.state===s)return;const old=t.state,at=s==='done'?Date.now():0;t.state=s;t.doneAt=at;render(true);jump(s);if(!await save(()=>db.doc('dashTasks/'+id).update({state:s,doneAt:at}))){t.state=old;render(true)}}
+function openT(t){edit={k:'t',id:t.id};$('tH').textContent=t.id?'Завдання':'Нове завдання';$('tDel').hidden=!t.id;$('tTitle').value=t.title;$('tState').value=t.state;$('tProj').innerHTML='<option value="">Без проєкту</option>'+[...P].sort((a,b)=>(a.order||0)-(b.order||0)).map(p=>`<option value="${E(p.id)}">${E(p.title)}</option>`).join('');$('tProj').value=proj(t)?t.project:'';$('tDue').value=t.due||'';$('tWho').value=t.who||'';$('tNote').value=t.note||'';$('dT').showModal()}
+function openP(p){edit={k:'p',id:p?.id};$('pTitle').value=p?.title||'';$('pArea').value=p?.area||'';$('pStatus').value=p?.status||'new';$('pLead').value=p?.lead||'';$('pGoal').value=p?.goal||'';$('pDel').hidden=!p;$('dP').showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if('close'in d)b.closest('dialog').close();
+ else if(d.mv)setState(d.mv,d.to);
+ else if(d.j)jump(d.j);
+ else if(d.p)location.hash='p-'+d.p;
+ else if(d.t){const t=T.find(t=>t.id===d.t);t&&openT(t)}
+ else if(d.s){st=st===d.s?'':d.s;render(true)}
+ else if(b.id==='back')location.hash=prev;
+ else if(b.id==='tabP')location.hash='projects';
+ else if(b.id==='tabT')location.hash='';
+ else if(b.id==='more'){more=!more;render(true)}
+ else if(b.id==='newP')openP();
+ else if(b.id==='newT')openT({title:'',state:'idea',who:who||'',project:cur()?.id||''});
+ else if(b.id==='chg'){$('mName').value=me;$('dM').showModal()}
+ else if(b.id==='exit'||b.id==='gOut')acc?.auth.signOut();
+ else if(b.id==='gIn')signIn();
+ else if(b.id==='mine'){onlyLate=false;who=who===me&&(!location.hash||location.hash==='#')?'':me;pos={};location.hash='';render(true)}
+ else if(d.sc){if(d.sc==='late')onlyLate=!onlyLate,pos={};else onlyLate=false;if(location.hash&&location.hash!=='#')location.hash='';render(true);if(d.sc!=='late')jump(d.sc)}
+ else if(b.id==='editP')openP(cur())});
+document.addEventListener('change',e=>{if(e.target.dataset.st)setState(e.target.dataset.st,e.target.value);if(e.target===$('who')){who=e.target.value;pos={};render(true)}});
+$('q').addEventListener('input',e=>{q=e.target.value.trim();render()});
+document.addEventListener('dragstart',e=>{const a=e.target.closest?.('[data-d]');if(a){drag=a.dataset.d;e.dataTransfer.setData('text/plain',drag);e.dataTransfer.effectAllowed='move'}});
+document.addEventListener('dragover',e=>{const c=drag&&e.target.closest?.('[data-c]');document.querySelectorAll('.over').forEach(x=>x!==c&&x.classList.remove('over'));if(c){e.preventDefault();c.classList.add('over')}});
+document.addEventListener('drop',e=>{const c=drag&&e.target.closest?.('[data-c]');if(c){e.preventDefault();setState(drag,c.dataset.c)}drag=''});
+document.addEventListener('dragend',()=>{drag='';document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'))});
+document.addEventListener('focusout',()=>setTimeout(()=>late&&render()));
+document.addEventListener('submit',async e=>{e.preventDefault();
+ if(e.target.id==='fM'){const v=$('mName').value.trim();if(!v)return;const was=who&&who===me;me=v;pos={};$('dM').close();who=was?v:who;render(true);save(()=>db.doc('dashPeople/'+acc.me.uid).set({name:v,email:acc.me.email}))}
+ if(e.target.id==='fT'){const v={title:$('tTitle').value.trim(),state:$('tState').value,due:$('tDue').value,who:$('tWho').value.trim(),note:$('tNote').value.trim(),project:$('tProj').value},o=T.find(t=>t.id===edit.id);v.doneAt=v.state!=='done'?0:o?.state==='done'?o.doneAt||0:Date.now();if(v.title&&await save(()=>edit.id?db.doc('dashTasks/'+edit.id).update(v):db.doc('dashTasks/'+nid()).set({...v,order:Date.now()}))){$('dT').close();jump(v.state)}}
+ if(e.target.id==='fP'){const v={title:$('pTitle').value.trim(),area:$('pArea').value.trim(),status:$('pStatus').value,lead:$('pLead').value.trim(),goal:$('pGoal').value.trim()},id=edit.id||nid(),isNew=!edit.id;if(v.title&&v.area&&await save(()=>isNew?db.doc('dashProjects/'+id).set({...v,order:Date.now()}):db.doc('dashProjects/'+id).update(v))){$('dP').close();if(isNew)location.hash='p-'+id}}});
+$('tDel').onclick=async()=>{const t=T.find(t=>t.id===edit.id);if(!t)return;const c=strip(t);if(await save(()=>db.doc('dashTasks/'+t.id).delete())){$('dT').close();toast('Завдання видалено',()=>save(()=>db.doc('dashTasks/'+t.id).set(c)))}};
+$('pDel').onclick=async()=>{const p=P.find(p=>p.id===edit.id);if(!p)return;const l=mine(p.id).map(t=>({...t}));if(await save(async()=>{for(const t of l)await db.doc('dashTasks/'+t.id).delete();await db.doc('dashProjects/'+p.id).delete()})){$('dP').close();location.hash='projects';toast('Проєкт видалено',()=>save(async()=>{await db.doc('dashProjects/'+p.id).set(strip(p));for(const t of l)await db.doc('dashTasks/'+t.id).set(strip(t))}))}};
+let prev='';addEventListener('hashchange',()=>{if(!location.hash.startsWith('#p-'))prev=location.hash.slice(1);render(true);scrollTo(0,0)});
+// Ініціативи сайту стають проєктами дашборда; назва, статус і координатори змінюються на сайті.
+const KNOWN={'syrovatka.serhii@gmail.com':'Сергій Сироватка','n.tashka@gmail.com':'Наталія Біда','maxym.lytvynenko@gmail.com':'Максим Литвиненко'};
+const person=/^\p{Lu}[\p{L}'’ʼ-]+(\s+\p{Lu}[\p{L}'’ʼ-]+)+$/u;
+const leads=n=>String(n||'').replace(/\(.*?\)/g,'').split(/[,;.]|\sта\s|\n/).map(x=>x.trim()).filter(x=>person.test(x)).join(', ');
+const fromSite=c=>{const cats=c?.cats||[];return (c?.items||[]).map((x,i)=>({id:'s-'+x.id,site:true,title:x.title||'',area:cats.find(k=>k.id===x.cat)?.name||'Інше',status:x.st==='prog'?'work':x.st,lead:leads(x.coord?.n),goal:x.ask||'',order:(cats.findIndex(k=>k.id===x.cat)+1||99)*1000+i}))};
+const gate=(t,a,b)=>{document.body.classList.add('locked');$('gMsg').textContent=t;$('gIn').hidden=!a;$('gOut').hidden=!b};
+async function signIn(){try{await acc.auth.signIn()}catch(e){const c=String(e?.code||'');if(/popup-closed|cancelled/.test(c))return;$('gMsg').textContent='Не вдалося увійти. Якщо ви відкрили посилання з Viber чи Facebook, відкрийте його в Chrome або Safari.'}}
+let stops=[];
+window.dashAuth=a=>{acc=a;stops.forEach(f=>f());stops=[];
+ if(a.state==='out')return gate('Увійдіть зі своєю поштою Google, щоб побачити завдання команди.',true);
+ if(a.state==='wait')return gate('Пошту '+a.me.email+' ще не підтверджено. Адміністратор може додати вас в адмінпанелі сайту, вкладка «Адміністратори». Після цього оновіть сторінку.',false,true);
+ if(a.state==='error')return gate('Немає зв’язку з базою. Оновіть сторінку.',false,true);
+ db=a.db;me=KNOWN[a.me.email.toLowerCase()]||a.me.name;document.body.classList.remove('locked');
+ const iam=()=>$('iam').textContent='Ви: '+(me||'без імені')+', '+a.me.email;iam();
+ const merge=()=>P=[...SP,...OP],err=()=>{msg='Немає доступу до завдань. Зверніться до адміністратора.';gotT=false;render(true)};
+ const sub=(n,f)=>stops.push(db.collection(n).onSnapshot(s=>{f(s.docs.map(d=>({...d.data(),id:d.id})));render()},err));
+ stops.push(db.doc('site/content').onSnapshot(s=>{SP=fromSite(s.exists&&s.data());gotS=true;merge();render()},()=>{gotS=true;render()}));
+ sub('dashProjects',l=>{OP=l.map(p=>({...p,order:p.order||1e9}));gotP=true;merge()});
+ sub('dashTasks',l=>{T=l.map(t=>({...t,state:TS[t.state]?t.state:'idea'}));gotT=true});
+ sub('dashPeople',l=>{HP=l;const m=l.find(x=>x.id===a.me.uid);if(m?.name)me=m.name;iam()});
+ db.doc('dashPeople/'+a.me.uid).get().then(x=>{if(!x.exists)return db.doc('dashPeople/'+a.me.uid).set({name:me,email:a.me.email})}).catch(()=>{});
+ render(true)};
+setTimeout(()=>{if(!acc)gate('База довго не відповідає. Перевірте зв’язок і оновіть сторінку.')},12000);
+}</script>
+<script type="module" src="fb.js"></script>
+</body></html>
