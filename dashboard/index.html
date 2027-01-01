@@ -5,8 +5,8 @@
 <meta name="theme-color" content="#27672d">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-title" content="Дашборд"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-title" content="Дашборд"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--paper:light-dark(#fff,#1d2b21);--bg:light-dark(#fff,#101a13);--ink:light-dark(#17211a,#eef3ec);--dim:light-dark(#5a665d,#a5b3a8);--line:light-dark(#e2e5ea,#2f4034);--card:light-dark(#f5f7f4,#18251c);--sand:light-dark(#f4ead3,#232314);--green:light-dark(#2f7a35,#6cc274);--coral:#ff6b52;
@@ -271,4 +271,15 @@ dialog{max-height:min(92dvh,820px);overscroll-behavior:contain}dialog form{gap:1
 </style><style>dialog #toast{inset:16px 12px auto}.hd{display:flex;justify-content:space-between;align-items:center;min-height:32px}#tDel{grid-column:auto;min-height:36px;padding:0;font-size:15px}
 .rw{grid-template-columns:128px 1fr;align-items:center;gap:10px}#dT form{gap:10px}#dT textarea{min-height:44px}#dT .act .b,#dD .act .b{min-height:46px}#seg{margin:4px 0 0}#seg button{min-height:54px}
 #dD{width:min(340px,calc(100vw - 32px));margin:auto;border-radius:20px;padding:18px}#dD:focus-visible{outline:0}#dD .act{display:grid;grid-template-columns:1fr 1fr}</style>
+<style>
+/* iPhone наближає сторінку, якщо шрифт у полі менший за 16px */
+input,select,textarea{font-size:16px}
+@media(max-width:759px){
+header{padding-block:calc(env(safe-area-inset-top) + 30px) 26px}header .in{gap:24px}
+header .in>div:first-child{width:100%}h1{font-size:calc((100vw - 2*max(16px,4vw))/11.26);white-space:nowrap}.ln{margin-top:12px}
+#jump{top:env(safe-area-inset-top)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:#27672d;z-index:5;opacity:0;transition:opacity .15s}body.sc::before{opacity:1}
+#gate h1{font-size:26px}}
+</style>
+<script>addEventListener('scroll',()=>document.body.classList.toggle('sc',scrollY>40),{passive:true})</script>
 </body></html>
