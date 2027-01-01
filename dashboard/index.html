@@ -178,8 +178,8 @@ function openT(t){edit={k:'t',id:t.id};$('tH').textContent=t.id?'Завданн�
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if('close'in d)b.closest('dialog').close();
- else if(b.id==='bell')toast('Сповіщення запрацюють після перенесення дашборда на сайт.');
- else if(b.id==='exit'||b.id==='gOut')acc?.auth.signOut();
+ else if(b.id==='bell')bell();
+ else if(b.id==='exit'||b.id==='gOut')unbell().finally(()=>acc?.auth.signOut());
  else if(b.id==='gIn')signIn();
  else if(b.id==='his'){drawHis();$('dH').showModal();$('dH').scrollTop=0}
  else if(d.back){const x=L.find(x=>x.id===d.back);if(x){const{id,...v}=x.was;save(()=>db.doc('dashTasks/'+id).set(v)).then(ok=>{if(ok){note('Завдання відновлено',x.title);toast('Завдання відновлено')}})}}
@@ -210,6 +210,24 @@ $('tDel').onclick=async()=>{const t=T.find(t=>t.id===edit.id);if(!t)return;const
 
 let prev='';addEventListener('hashchange',()=>{if(!location.hash.startsWith('#p-'))prev=location.hash.slice(1);render(true);scrollTo(0,0)});
 let acc=null,stops=[];
+// сповіщення: телефон питає дозвіл лише після натискання кнопки внизу; надсилає scripts/dash_push.mjs щоранку
+const PUSH_KEY='BA-y6roWoM8EwH7t3Yi1X254EOppOXJCkKiVrWAnZnasUl-5nWn1MpXx11lpsHQi2d5pri2y2odwgbkYorqmIe8';
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),app12=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+const canPush='serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
+const subNow=async()=>canPush?(await navigator.serviceWorker.getRegistration('./'))?.pushManager.getSubscription():null;
+const subId=async u=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(u)))].slice(0,16).map(x=>x.toString(16).padStart(2,'0')).join('');
+const keep=async s=>{const j=s.toJSON();await db.doc('dashPush/'+await subId(s.endpoint)).set({email:acc.me.email,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,at:Date.now()})};
+async function bellUI(){let on=false;try{const s=canPush&&Notification.permission==='granted'&&await subNow();if(s){await keep(s);on=true}}catch{}$('bell').hidden=on||!(canPush||(ios&&!app12))}
+async function bell(){
+ if(!canPush)return toast('Спершу додайте дашборд на екран: «Поділитися» → «На початковий екран». Потім відкрийте його зі значка й натисніть цю кнопку.');
+ const p=await Notification.requestPermission();
+ if(p==='denied')return toast(ios?'Сповіщення заборонено. Увімкніть їх у Параметрах iPhone: Сповіщення → Дашборд.':'Сповіщення заборонено. Дозвольте їх для цієї сторінки в налаштуваннях браузера.');
+ if(p!=='granted')return;
+ try{await navigator.serviceWorker.register('sw.js',{scope:'./'});const r=await navigator.serviceWorker.ready,k=Uint8Array.from(atob(PUSH_KEY.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  await keep(await r.pushManager.getSubscription()||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k}));$('bell').hidden=true;toast('Сповіщення ввімкнено. Нагадування надходитимуть уранці.')}
+ catch(e){console.warn(e);toast('Не вдалося ввімкнути сповіщення. Спробуйте ще раз.')}}
+// після виходу цей телефон більше не отримує чужих нагадувань
+async function unbell(){try{const s=await subNow();if(s&&db&&acc?.state==='in'){await db.doc('dashPush/'+await subId(s.endpoint)).delete();await s.unsubscribe()}}catch{}}
 const gate=(t,a,b)=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());document.body.classList.add('locked');$('gMsg').textContent=t;$('gIn').hidden=!a;$('gOut').hidden=!b};
 async function signIn(){try{await acc.auth.signIn()}catch(e){if(/popup-closed|cancelled/.test(String(e?.code||'')))return;$('gMsg').textContent='Не вдалося увійти. Якщо ви відкрили посилання з Viber чи Facebook, відкрийте його в Chrome або Safari.'}}
 // fb.js повідомляє стан входу
@@ -217,7 +235,7 @@ window.dashAuth=a=>{acc=a;stops.forEach(f=>f());stops=[];gotT=false;T=[];M=[];L=
  if(a.state==='out')return gate('Увійдіть зі своєю поштою Google, щоб побачити завдання команди.',true);
  if(a.state==='wait')return gate('Для пошти '+a.me.email+' доступ ще не відкрито. Попросіть адміністратора надати його: кнопка «Надати доступ до дашборда» внизу дашборда. Після цього оновіть сторінку.',false,true);
  if(a.state==='error')return gate('Немає зв’язку з базою. Оновіть сторінку.',false,true);
- db=a.db;me=a.me.name;gotP=true;$('acc').hidden=!a.admin;document.body.classList.remove('locked');render(true);
+ db=a.db;me=a.me.name;gotP=true;$('acc').hidden=!a.admin;document.body.classList.remove('locked');render(true);bellUI();
  const sub=(n,f)=>stops.push(db.collection(n).onSnapshot(s=>{f(s.docs.map(d=>({...d.data(),id:d.id})));render()},()=>{if(acc===a)gate('Немає доступу до завдань. Оновіть сторінку або ввійдіть ще раз.',false,true)}));
  sub('dashMembers',l=>{M=l.sort((a,b)=>a.name.localeCompare(b.name,'uk'));const m=M.find(x=>x.id===a.me.email);if(m)me=m.name;if($('dA').open)drawAcc()});
  sub('dashLog',l=>{L=l.sort((a,b)=>b.at-a.at);if($('dH').open)drawHis()});

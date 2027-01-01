@@ -1,0 +1,51 @@
+name: Сповіщення дашборда
+# Щоранку о 8:17 за Києвом. Два рядки, бо влітку й узимку різниця з UTC інша; зайвий запуск нічого не надсилає.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/dash_push.mjs", ".github/workflows/dash-push.yml"]
+permissions:
+  contents: read
+  id-token: write
+  actions: write
+concurrency: dash-push
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Що робимо
+        env:
+          EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          MODE=dry; OFF=$(TZ=Europe/Kyiv date +%z)
+          if [ "$EVENT" = schedule ]; then
+            MODE=skip
+            if [ "$CRON" = "17 6 * * *" ] && [ "$OFF" = "+0200" ]; then MODE=send; fi
+            if [ "$CRON" = "17 5 * * *" ] && [ "$OFF" = "+0300" ]; then MODE=send; fi
+          elif [ "$EVENT" = push ]; then
+            case "$MSG" in *"[перевірка сповіщень]"*) MODE=test;; esac
+          fi
+          echo "MODE=$MODE" >> "$GITHUB_ENV"; echo "$MODE"
+      - name: Надсилання
+        if: env.MODE != 'skip'
+        env:
+          TEST_TO: syrovatka.serhii@gmail.com
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts --silent web-push@3.6.7
+          node scripts/dash_push.mjs
+      # GitHub вимикає розклад після 60 днів без змін у репозиторії; це його подовжує
+      - name: Не дати розкладу вимкнутися
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/dash-push.yml/enable"
