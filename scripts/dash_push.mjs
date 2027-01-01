@@ -37,7 +37,7 @@ async function token() {
 
 async function main() {
   const t = await token(), base = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/`;
-  const get = async p => { const r = await fetch(base + p, { headers: { Authorization: "Bearer " + t } }); if (!r.ok) throw new Error(`База відповіла ${r.status} (${p.split("?")[0]})`); return r.json(); };
+  const get = async p => { const r = await fetch(base + p, { headers: { Authorization: "Bearer " + t } }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(`База відповіла ${r.status} (${p.split("?")[0]}): ${j.error?.status || ""} ${j.error?.message || ""}`); return j; };
   const list = async c => { let out = [], page = ""; do { const j = await get(`${c}?pageSize=300${page && "&pageToken=" + encodeURIComponent(page)}`); out.push(...(j.documents || []).map(plain)); page = j.nextPageToken || ""; } while (page); return out; };
   const [tasks, members, subs, keys] = [await list("dashTasks"), await list("dashMembers"), await list("dashPush"), plain(await get("dashKeys/push"))];
   const mode = process.env.MODE || "dry", test = (process.env.TEST_TO || "").toLowerCase(), today = kyivDay();
