@@ -386,7 +386,8 @@ async function castVote(id,v){if(!db||!myId){toast("Голосування ти�
   try{await db.doc("votes/"+myId).set({m:cur});toast(cur[id]?"Ваш голос враховано":"Голос скасовано")}catch(x){votesAll={...votesAll,[myId]:prev};renderList();toast("Не вдалося проголосувати")}voteBusy=false}
 function card(x){const k=stOf(x);
   const docs=(x.docs||[]).filter(d=>safeUrl(d.u)).map(d=>`<a href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.t||"Документ")}</a>`).join("");
-  const adm=isAdmin&&adminMode?`<div class="row"><button class="btn alt sm" type="button" data-edit="${esc(x.id)}">Редагувати</button></div>`:"";
+  /* кнопка є завжди, коли ввійшов адміністратор; в англійській версії редагують лише в режимі адміністратора */
+  const adm=isAdmin&&(adminMode||!I18N.isEN())?`<div class="row"><button class="btn alt sm" type="button" data-edit="${esc(x.id)}">Редагувати</button></div>`:"";
   const badge=isAdmin&&adminMode?`<label class="st stsel"><span class="dot"></span><select data-id="${esc(x.id)}" aria-label="Змінити статус">${Object.keys(ST).map(s=>`<option value="${s}"${s===k?" selected":""}>${ST[s].t}</option>`).join("")}</select><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></label>`:`<span class="st"><span class="dot"></span>${ST[k].t}</span>`;
   const pu=phUrl(photos[x.id]);const ph=pu?`<button type="button" class="ph" data-ph="${esc(pu)}" aria-label="Відкрити фото: ${esc(x.title)}"><img src="${esc(pu)}" alt="" loading="lazy"></button>`:"";
   return `<article class="card" style="--c:${ST[k].c}"><div class="ctop">${badge}${voteHtml(x.id)}</div><h3>${esc(x.title)}</h3>${x.ask?`<p class="ask">${esc(x.ask)}</p>`:""}${ph}
